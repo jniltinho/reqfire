@@ -2,7 +2,7 @@
 
 ## Purpose
 Owns the life of a load-test run — start, queue, progress, cancel, store, compare — identically whether it was started
-from the web console, the HTTP API or the CLI.
+from the web console, the desktop window, the HTTP API or the CLI.
 
 ## Requirements
 
@@ -27,28 +27,26 @@ A run SHALL keep a copy of the scenario and settings it used, so later edits to 
 
 ### Requirement: Queued execution
 
-Runs SHALL be queued and executed one at a time per worker by default, with a configurable worker concurrency, and
-queued runs SHALL survive a restart of the application.
+Runs started from the console or the HTTP API SHALL be queued in the application database and executed inside the
+process that serves the console (`serve` or the desktop window), one at a time by default, with a configurable
+concurrency, with no queue server and no separate worker process. A run started by the CLI against the local database
+SHALL execute in the CLI's own process. Queued runs SHALL survive a restart of the application, and starting the
+application SHALL NOT wait for them.
 
 #### Scenario: Second run while one is running
 
-- **WHEN** a run is started while another is running on the only worker slot
+- **WHEN** a run is started while another is running on the only execution slot
 - **THEN** it waits with the status "queued" and its position, and starts when the first ends
 
 #### Scenario: Restart with queued runs
 
-- **WHEN** the container restarts with two runs queued
+- **WHEN** the application restarts with two runs queued
 - **THEN** both runs are still queued afterwards and execute in order
 
-### Requirement: Execution without a queue server
+#### Scenario: Nothing else to start
 
-When no queue server is configured the system SHALL execute runs inside the running process, so the CLI and the
-Windows binary work without Redis.
-
-#### Scenario: Windows standalone
-
-- **WHEN** the console runs on Windows with no Redis address
-- **THEN** a run started from the console executes in the same process and reports progress normally
+- **WHEN** `reqfire serve` is the only program running, on Linux, on Windows or in the container
+- **THEN** a run started from the console executes in that process and reports progress normally
 
 ### Requirement: Live progress
 
@@ -72,13 +70,19 @@ keep the results measured until then, with the status "cancelled".
 
 ### Requirement: Interrupted runs
 
-A run that was running when its worker died SHALL be marked "interrupted" with its partial results on the next start
-and SHALL not be re-executed automatically.
+A run that was running when the process executing it died SHALL be marked "interrupted" with its partial results on
+the next start and SHALL not be re-executed automatically. A run that another live process is still executing SHALL
+NOT be marked interrupted.
 
 #### Scenario: Worker killed
 
-- **WHEN** the worker process is killed during a run
+- **WHEN** the process executing a run (`serve`, the desktop window or the CLI) is killed during it
 - **THEN** after restart the run shows "interrupted" and is not started again
+
+#### Scenario: Window opened during a CLI run
+
+- **WHEN** `reqfire run` is executing a run locally and the desktop window or `serve` is started on the same data
+- **THEN** the run stays "running" and finishes normally
 
 ### Requirement: History and retention
 
@@ -108,3 +112,19 @@ A run SHALL accept a label and free-text notes (for example a build version) tha
 
 - **WHEN** a run is labelled "release 2.3"
 - **THEN** the label appears in its history row and on the report cover
+
+### Requirement: Results stored before the process exits
+
+When `serve` or the desktop window is asked to stop, it SHALL stop taking runs, stop the running ones, and exit only
+after their status and partial results are stored, without reading server logs for them.
+
+#### Scenario: Stop during a run
+
+- **WHEN** `serve` receives SIGTERM in the middle of a run's second level
+- **THEN** after the process exits the run shows "cancelled" with the first level's summary and the partial second
+  level
+
+#### Scenario: Queued runs at stop
+
+- **WHEN** `serve` is stopped with one run running and two queued
+- **THEN** the two stay "queued" and execute at the next start
