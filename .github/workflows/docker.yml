@@ -1,6 +1,6 @@
 name: Docker image
 
-# Publishes the all-in-one image to GitHub Packages: ghcr.io/<owner>/reqfire
+# Publishes the container image (the console, one process) to GitHub Packages: ghcr.io/<owner>/reqfire
 on:
   push:
     tags:

@@ -3,7 +3,7 @@
 // shown as "stored", never sent back to the browser, and only sent to the hosts it is bound to.
 import { computed, onMounted, ref } from 'vue'
 import { Plus, Copy, Trash2, Save, Lock, Globe2 } from 'lucide-vue-next'
-import { api, can } from '../../api'
+import { api, can, download } from '../../api'
 import { t } from '../../i18n'
 import { toast } from '../../toasts'
 import { askConfirm } from '../../dialogs'
@@ -90,7 +90,7 @@ async function duplicate() {
   }
 }
 function exportEnv(fmt) {
-  window.location.href = '/api/client/environments/' + env.value.id + '/export?format=' + fmt
+  download('/client/environments/' + env.value.id + '/export?format=' + fmt, 'environment.json').catch(toast.error)
 }
 const add = () => env.value.variables.push({ name: '', value: '', secret: false, stored: false, hostsText: '', description: '' })
 function retype(x) {

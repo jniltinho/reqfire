@@ -107,7 +107,88 @@ const palettes = {
       green: '#73dc8c',
     },
   },
+  'orange-light': {
+    text: '#505050',
+    grid: '#e6e6e6',
+    font: "'Inter Variable', 'Inter', system-ui, sans-serif",
+    c: {
+      teal: '#ff6c37',
+      navy: '#212121',
+      blue: '#0265d2',
+      amber: '#d98e00',
+      red: '#d23f31',
+      violet: '#7b4fb5',
+      gray: '#8f8f8f',
+      green: '#1a9e4b',
+    },
+  },
+  'orange-dark': {
+    text: '#b3b3b3',
+    grid: '#333333',
+    font: "'Inter Variable', 'Inter', system-ui, sans-serif",
+    c: {
+      teal: '#ff6c37',
+      navy: '#c0a8e1',
+      blue: '#74aef6',
+      amber: '#ffe47e',
+      red: '#f79a8e',
+      violet: '#e59ad9',
+      gray: '#a6a6a6',
+      green: '#6bdd9a',
+    },
+  },
+  'purple-light': {
+    text: '#505050',
+    grid: '#e4e1f0',
+    font: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', system-ui, sans-serif",
+    c: {
+      teal: '#695eb8',
+      navy: '#2d2466',
+      blue: '#1b8fb3',
+      amber: '#ec8702',
+      red: '#e15251',
+      violet: '#b05cc9',
+      gray: '#8a86a3',
+      green: '#5e9a17',
+    },
+  },
+  'purple-dark': {
+    text: '#b5b5b5',
+    grid: '#3a3a3a',
+    font: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', system-ui, sans-serif",
+    c: {
+      teal: '#a896ff',
+      navy: '#46c1e6',
+      blue: '#6aa9ff',
+      amber: '#ff9a1f',
+      red: '#ff5631',
+      violet: '#e58cff',
+      gray: '#999999',
+      green: '#7ecf2b',
+    },
+  },
 }
+
+// the themes below take the series of a light or dark set, with their own accent first, text, grid and font; `more`
+// replaces the series that would be under 3:1 on that theme's surface
+const set = (base, text, grid, font, teal, navy, more) => ({ text, grid, font, c: { ...palettes[base].c, teal, navy, ...more } })
+const segoe = "'Segoe UI', 'Inter Variable', system-ui, sans-serif"
+const amber = { amber: '#cc8500' }
+Object.assign(palettes, {
+  'windows-98': set('windows-xp', '#000000', '#a0a0a0', 'Tahoma, Verdana, sans-serif', '#007474', '#000080', {
+    amber: '#965a1d',
+    red: '#be382b',
+    gray: '#696969',
+    green: '#327627',
+  }),
+  'windows-vista': set('orange-light', '#454545', '#c3d6e7', segoe, '#3c7fb1', '#16436e', amber),
+  'windows-10': set('orange-light', '#4c4c4c', '#e5e5e5', segoe, '#0078d7', '#00538f', amber),
+  'windows-10-dark': set('orange-dark', '#bababa', '#333333', segoe, '#3a96dd', '#a6d2ff'),
+  'windows-11': set('orange-light', '#505050', '#e4ecf5', segoe, '#0067c0', '#09468f', amber),
+  'windows-11-dark': set('orange-dark', '#c2c2c2', '#434343', segoe, '#4bc8ff', '#c2e0ff'),
+  ubuntu: set('orange-light', '#4f4e52', '#e3dfdb', "'Ubuntu', 'Inter Variable', system-ui, sans-serif", '#e95420', '#5e2750', amber),
+  'high-contrast': set('orange-dark', '#ffffff', '#8c8c8c', "'Inter Variable', system-ui, sans-serif", '#ffff00', '#ffffff'),
+})
 
 export const colors = reactive({ ...palettes.navy.c })
 export const palette = reactive([])

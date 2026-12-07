@@ -31,6 +31,12 @@ func newSvc(t *testing.T) *Service {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Windows does not delete an open file: close the database before the temporary folder goes
+	t.Cleanup(func() {
+		if c, err := db.DB(); err == nil {
+			c.Close()
+		}
+	})
 	box, err := secret.Load(filepath.Join(dir, "k"), true)
 	if err != nil {
 		t.Fatal(err)

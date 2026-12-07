@@ -101,6 +101,7 @@ func (srv *Server) clientRealtimeRoutes() {
 			return err
 		}
 		defer s.RealtimeDone(sess)
+		defer srv.trackRealtime(r, sess)()
 		browser, err := websocket.Accept(c.Response(), r, &websocket.AcceptOptions{InsecureSkipVerify: true}) // Origin checked above
 		if err != nil {
 			return nil
@@ -128,6 +129,7 @@ func (srv *Server) clientRealtimeRoutes() {
 			return err
 		}
 		defer s.RealtimeDone(sess)
+		defer srv.trackRealtime(c.Request(), sess)()
 		srv.relaySSE(c, sess, p, prep)
 		return nil
 	})

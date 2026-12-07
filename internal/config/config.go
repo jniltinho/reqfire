@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 
@@ -22,7 +23,8 @@ const Prefix = "REQFIRE_"
 type Config struct {
 	Addr    string `toml:"addr"`
 	DataDir string `toml:"data_dir"`
-	// RedisAddr enables the Asynq queue (the container). Empty runs the tests inside the serving process.
+	// RedisAddr and RedisPassword are retired: runs execute inside the serving process. They are still accepted,
+	// so a configuration of an earlier version keeps loading, and ignored (see Retired).
 	RedisAddr     string `toml:"redis_addr"`
 	RedisPassword string `toml:"redis_password"`
 	SecretKeyFile string `toml:"secret_key_file"`
@@ -40,7 +42,7 @@ type Config struct {
 
 // Load reads path (optional) and applies the environment.
 func Load(path string) (Config, error) {
-	c := Config{Addr: "127.0.0.1:8080", DataDir: "data", SessionHours: 12, LogLevel: "info"}
+	c := Config{Addr: "127.0.0.1:8080", SessionHours: 12, LogLevel: "info"}
 	if path != "" {
 		b, err := os.ReadFile(path)
 		if err != nil {
@@ -78,6 +80,9 @@ func Load(path string) (Config, error) {
 	if v, ok := os.LookupEnv(Prefix + "SECURE_COOKIE"); ok {
 		c.SecureCookie = v == "1" || strings.EqualFold(v, "true")
 	}
+	if c.DataDir == "" {
+		c.DataDir = defaultDataDir()
+	}
 	if c.SecretKeyFile == "" {
 		c.SecretKeyFile = filepath.Join(c.DataDir, "reqfire.key")
 	}
@@ -99,8 +104,56 @@ func Load(path string) (Config, error) {
 	return c, nil
 }
 
+// defaultDataDir is the data directory when none is configured: ./data where it exists (an installation of an
+// earlier version, a development tree), else the user's own folder, so the desktop window and the command line
+// find the same data wherever they are started.
+func defaultDataDir() string {
+	if st, err := os.Stat("data"); err == nil && st.IsDir() {
+		return "data"
+	}
+	home, _ := os.UserHomeDir()
+	if d := userDataDir(runtime.GOOS, os.Getenv, home); d != "" {
+		return d
+	}
+	return "data"
+}
+
+// userDataDir is the user's application-data folder for reqfire on goos; empty when it cannot be told.
+func userDataDir(goos string, env func(string) string, home string) string {
+	switch goos {
+	case "windows":
+		if d := env("LocalAppData"); d != "" {
+			return filepath.Join(d, "reqfire")
+		}
+		if home != "" {
+			return filepath.Join(home, "AppData", "Local", "reqfire")
+		}
+	case "darwin":
+		if home != "" {
+			return filepath.Join(home, "Library", "Application Support", "reqfire")
+		}
+	default:
+		if d := env("XDG_DATA_HOME"); filepath.IsAbs(d) {
+			return filepath.Join(d, "reqfire")
+		}
+		if home != "" {
+			return filepath.Join(home, ".local", "share", "reqfire")
+		}
+	}
+	return ""
+}
+
 // DBPath is the SQLite file of the application.
 func (c Config) DBPath() string { return filepath.Join(c.DataDir, "reqfire.db") }
 
-// Queued tells whether runs go through Redis (a separate worker) or run in-process.
-func (c Config) Queued() bool { return c.RedisAddr != "" }
+// Retired names the settings that are set but no longer used.
+func (c Config) Retired() []string {
+	var names []string
+	if c.RedisAddr != "" {
+		names = append(names, "redis_addr ("+Prefix+"REDIS_ADDR)")
+	}
+	if c.RedisPassword != "" {
+		names = append(names, "redis_password ("+Prefix+"REDIS_PASSWORD)")
+	}
+	return names
+}

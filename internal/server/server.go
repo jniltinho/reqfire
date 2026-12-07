@@ -26,7 +26,8 @@ var Version = "0.1.0-dev"
 
 func init() { Version = strings.TrimPrefix(Version, "v") }
 
-const cookieName = "ovt_session"
+// sessionCookie is the name of the session cookie; a desktop window adds its port (see NewDesktop).
+const sessionCookie = "reqfire_session"
 
 // Permissions. Every route names exactly one.
 const (
@@ -60,7 +61,9 @@ type Route struct {
 	Audit                      bool
 	// SelfAudit: the handler audits each outbound attempt itself (sanitized), so the route is not audited again.
 	SelfAudit bool
-	h         echo.HandlerFunc
+	// Window: the route belongs to a desktop window and does not exist for the network (nor in `serve`).
+	Window bool
+	h      echo.HandlerFunc
 }
 
 // Server wires the HTTP API to the service.
@@ -69,16 +72,32 @@ type Server struct {
 	Cfg    config.Config
 	E      *echo.Echo
 	Routes []Route
+
+	cookieName string
+	desktop    *desktopMode // nil for `serve`
 }
 
 // New builds the server and its routes.
-func New(s *service.Service, cfg config.Config) *Server {
-	srv := &Server{S: s, Cfg: cfg, E: echo.New()}
+func New(s *service.Service, cfg config.Config) *Server { return build(s, cfg, nil, sessionCookie) }
+
+func build(s *service.Service, cfg config.Config, d *desktopMode, cookieName string) *Server {
+	srv := &Server{S: s, Cfg: cfg, E: echo.New(), cookieName: cookieName, desktop: d}
 	srv.E.HTTPErrorHandler = errorHandler
 	srv.E.Use(securityHeaders)
 	srv.routes()
+	if d != nil {
+		srv.E.Use(d.onlyHost)
+		srv.window("GET", "/auth/desktop", permNone, "auth.desktop", srv.desktopLogin)
+		srv.window("POST", "/auth/setup", permSelf, "auth.setup", srv.desktopSetup)
+		srv.window("POST", "/desktop/open", permSelf, "desktop.open", srv.desktopOpen)
+		srv.networkRoutes()
+	}
 	for _, r := range srv.Routes {
-		srv.E.Add(r.Method, r.Path, srv.guard(r))
+		h := srv.guard(r)
+		if r.Window {
+			h = d.windowOnly(h)
+		}
+		srv.E.Add(r.Method, r.Path, h)
 	}
 	srv.E.Any("/api/*", func(*echo.Context) error { return service.NotFound("route") })
 	srv.spa()
@@ -187,7 +206,7 @@ func (srv *Server) guard(rt Route) echo.HandlerFunc {
 				u = user
 				p = &service.Principal{UserID: u.ID, Username: u.Username, Role: u.Role, IP: clientIP(r), Token: tok.Name}
 			} else {
-				ck, _ := c.Cookie(cookieName)
+				ck, _ := c.Cookie(srv.cookieName)
 				token := ""
 				if ck != nil {
 					token = ck.Value
@@ -232,6 +251,11 @@ func (srv *Server) add(method, path, perm, action string, h echo.HandlerFunc) {
 
 func (srv *Server) audited(method, path, perm, action string, h echo.HandlerFunc) {
 	srv.Routes = append(srv.Routes, Route{Method: method, Path: "/api" + path, Perm: perm, Action: action, Audit: true, h: h})
+}
+
+// window registers a route of the desktop window: it answers only through the window's own listener.
+func (srv *Server) window(method, path, perm, action string, h echo.HandlerFunc) {
+	srv.Routes = append(srv.Routes, Route{Method: method, Path: "/api" + path, Perm: perm, Action: action, Window: true, h: h})
 }
 
 // selfAudited registers a route whose handler audits what it does (the API client's sends).

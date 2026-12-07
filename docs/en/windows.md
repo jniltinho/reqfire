@@ -1,7 +1,10 @@
 # Running on Windows without Docker
 
-Reqfire is a single file, `reqfire.exe`, with the web console embedded. On Windows it runs without Docker and
-without Redis: tests run inside the process itself. All it needs is Windows 10/11 or Windows Server 2016+ (64-bit).
+Reqfire is a single file, `reqfire.exe`, with the web console embedded. On Windows it runs without Docker: one
+process serves the console and runs the tests. All it needs is Windows 10/11 or Windows Server 2016+ (64-bit).
+
+This guide is about running it as a server (`reqfire serve`), for a browser and for other machines. To use it as a
+desktop app, double-click `reqfire.exe`: [desktop.md](desktop.md).
 
 ## 1. Download
 
@@ -41,6 +44,7 @@ digitally signed.
 In PowerShell, inside `C:\reqfire`:
 
 ```powershell
+mkdir data                        # keeps the data beside the program (see below)
 $env:REQFIRE_ADMIN_PASSWORD = "choose-a-strong-password"
 .\reqfire.exe serve
 ```
@@ -51,7 +55,9 @@ it, the console generates one and writes it to `C:\reqfire\data\admin-password.t
 
 The console runs while the window is open. Press **Ctrl+C** to stop it.
 
-Everything lives in `C:\reqfire\data`:
+Everything lives in `C:\reqfire\data`, because that folder exists: reqfire uses a `data` folder in the folder it
+is started from when there is one, and `%LocalAppData%\reqfire` otherwise (which is what the desktop window uses
+by default). `.\reqfire.exe version --paths` prints the folder in use; `data_dir` in the configuration file fixes it.
 
 | File | What it is |
 |---|---|

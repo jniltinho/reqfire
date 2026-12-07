@@ -116,7 +116,7 @@ func DefaultSettings() Settings {
 	}
 }
 
-// Settings returns the current settings (read from the database on every call in the worker, cached in the web
+// Settings returns the current settings (read from the database on every call in the CLI, cached in the web
 // process and refreshed on save).
 func (s *Service) Settings() Settings {
 	s.setMu.Lock()

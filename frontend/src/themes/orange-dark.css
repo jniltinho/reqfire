@@ -1,0 +1,271 @@
+/* "Orange Dark" theme (dark): the look of the Postman app's dark theme, recreated from its appearance with this
+ * project's role contract (no Postman file, icon or logo is used; Postman is a trademark of Postman, Inc. and this
+ * theme is not affiliated with it). Neutral charcoal panels (#212121 on #1a1a1a, lines #3d3d3d), white and grey
+ * text, light blue links and primary actions, pastel state colours, and the orange #ff6c37 kept for what marks the
+ * current thing: the sidebar item, the tab underline, the sign-in button. Inter at 12px, 4px corners.
+ * Only role values and recipe parameters of the contract in style.css, plus a few hooks. */
+
+/* palette: page #1a1a1a, panels #212121 / #272727 / #303030, lines #3d3d3d, text #e3e3e3, blue #74aef6, orange #ff6c37 */
+:root[data-theme='orange-dark'] {
+  --color-fg: #e3e3e3;
+  --color-on-page: #e3e3e3;
+  --color-fg-strong: #ffffff;
+  --color-fg-muted: #b3b3b3;
+  --color-fg-subtle: #a6a6a6;
+  --color-link: #74aef6;
+  --color-link-hover: #9cc5f9;
+  --color-page: #1a1a1a;
+  --color-page-dots: transparent;
+  --color-surface: #212121;
+  --color-surface-2: #272727;
+  --color-surface-3: #303030;
+  --color-row-alt: #242424;
+  --color-row-hover: #2b2b2b;
+  --color-line: #3d3d3d;
+  --color-line-soft: #303030;
+  --color-field: #1a1a1a;
+  --color-on-field: #ffffff;
+  --color-field-line: #666666;
+  --color-field-focus: #74aef6;
+  --color-check-line: #7a7a7a;
+  --color-autofill: #ffffff;
+  --color-action: #74aef6;
+  --color-action-top: #74aef6;
+  --color-action-line: #74aef6;
+  --color-on-action: #06162b;
+  --color-action-2: #303030;
+  --color-action-2-top: #303030;
+  --color-action-2-line: #4a4a4a;
+  --color-action-2-hover-line: #6b6b6b;
+  --color-on-action-2: #e3e3e3;
+  --color-danger: #f79a8e;
+  --color-danger-top: #f79a8e;
+  --color-danger-line: #f79a8e;
+  --color-on-danger: #2b0703;
+  --color-brand-action: #ff6c37;
+  --color-brand-action-top: #ff6c37;
+  --color-brand-action-hover: #ff8257;
+  --color-on-brand-action: #0d0400;
+  --color-accent: #ff6c37;
+  --color-accent-strong: #ff9166;
+  --color-selection: #4a2a1c;
+  --color-on-selection: #ffffff;
+  --color-focus: #74aef6;
+  --color-ok: #6bdd9a;
+  --color-err: #f79a8e;
+  --color-warn: #ffe47e;
+  --color-ok-fill: #6bdd9a;
+  --color-err-fill: #f79a8e;
+  --color-warn-fill: #ffe47e;
+  --color-on-ok-fill: #06210f;
+  --color-on-err-fill: #2b0703;
+  --color-on-warn-fill: #2b2200;
+  --color-on-neutral-fill: #1a1a1a;
+  --color-on-strong-fill: #1a1a1a;
+  --color-on-toast: #1a1a1a;
+  --color-on-toast-warn: #1a1a1a;
+  --color-err-soft: #3d1f1b;
+  --color-on-err-soft: #ffc2ba;
+  --color-neutral-fill: #a6a6a6;
+  --color-strong-fill: #c0a8e1;
+  --color-ok-soft: #173524;
+  --color-on-ok-soft: #a3ecc0;
+  --color-warn-soft: #3a3115;
+  --color-on-warn-soft: #ffeb9c;
+  --color-toast-ok: #6bdd9a;
+  --color-toast-err: #f79a8e;
+  --color-toast-warn: #ffe47e;
+  --color-header-top: #1f1f1f;
+  --color-header: #1f1f1f;
+  --color-on-header: #ffffff;
+  --color-on-header-muted: #b3b3b3;
+  --color-on-header-subtle: #a6a6a6;
+  --color-header-ctl-line: rgba(255, 255, 255, 0.25);
+  --color-header-bar: #3d3d3d;
+  --color-header-link: #e3e3e3;
+  --color-header-link-hover: #ffffff;
+  --color-tabs-top: #1f1f1f;
+  --color-tabs: #1f1f1f;
+  --color-tab: #1f1f1f;
+  --color-on-tab: #b3b3b3;
+  --color-tab-hover: #2b2b2b;
+  --color-on-tab-hover: #ffffff;
+  --color-tab-divider: transparent;
+  --color-on-tab-aux: #a6a6a6;
+  --color-on-tab-aux-hover: #e3e3e3;
+  --color-tab-on-top: #212121;
+  --color-tab-on: #212121;
+  --color-on-tab-on: #ffffff;
+  --color-tab-on-icon: #ff6c37;
+  --color-footer-top: #1f1f1f;
+  --color-footer: #1f1f1f;
+  --color-footer-bar: #3d3d3d;
+  --color-on-footer: #a6a6a6;
+  --color-footer-strong: #e3e3e3;
+  --color-nav-on: #303030;
+  --color-on-nav-on: #ffffff;
+  --color-nav-on-line: transparent;
+  --color-card-head-top: #212121;
+  --color-card-head: #212121;
+  --color-card-head-bar: #ff6c37;
+  --color-on-card-head: #ffffff;
+  --color-table-head-top: #272727;
+  --color-table-head: #272727;
+  --color-on-table-head: #cfcfcf;
+  --color-dialog-line: #4a4a4a;
+  --color-on-dialog: #e3e3e3;
+  --color-dialog-head-top: #272727;
+  --color-dialog-head: #272727;
+  --color-dialog-head-bar: #ff6c37;
+  --color-on-dialog-head: #ffffff;
+  --color-backdrop: rgba(0, 0, 0, 0.6);
+  --color-pop-line: #4a4a4a;
+  --color-tooltip: #3d3d3d;
+  --color-on-tooltip: #ffffff;
+  --color-tooltip-bar: #ff6c37;
+  --color-on-pop: #e3e3e3;
+  --color-on-selection-muted: rgba(255, 255, 255, 0.78);
+  --color-card-hover-line: #6b6b6b;
+  --color-subtab-line: #3d3d3d;
+  --color-cardtabs: #212121;
+  --color-cardtabs-line: #3d3d3d;
+  --color-cardtab: #212121;
+  --color-on-cardtab: #b3b3b3;
+  --color-cardtab-hover: #272727;
+  --color-cardtab-on: #212121;
+  --color-on-cardtab-on: #ffffff;
+  --color-cardtab-bar: #ff6c37;
+  --color-subtab: #212121;
+  --color-on-subtab: #b3b3b3;
+  --color-subtab-hover: #272727;
+  --color-subtab-on: #212121;
+  --color-on-subtab-on: #ffffff;
+  --color-chart-1: #74aef6;
+  --color-decor-ok: #6bdd9a;
+  --color-decor-err: #f79a8e;
+  --color-decor-warn: #ffe47e;
+  --color-decor-muted: #6b6b6b;
+  --color-decor-strong: #ff6c37;
+  --color-scroll-thumb: #4a4a4a;
+  --color-scroll-track: #1a1a1a;
+  --color-login-page: #1a1a1a;
+  --color-login-box: #212121;
+  --color-login-box-line: #3d3d3d;
+  --color-login-box-bar: #ff6c37;
+  --color-on-login-box: #e3e3e3;
+  --color-on-login-box-strong: #ffffff;
+  --color-on-login-box-muted: #b3b3b3;
+  --color-on-login-box-faint: #a6a6a6;
+  --color-login-title: #ffffff;
+  --color-login-field-line: #666666;
+  --color-login-focus: rgba(116, 174, 246, 0.4);
+  --color-logo-plate: #f4f5f5;
+  --bg-page: none;
+  --bg-header: none;
+  --bg-tabs: none;
+  --bg-tab-on: none;
+  --bg-action: linear-gradient(var(--color-action) 0%, var(--color-action) 100%);
+  --bg-action-hover: linear-gradient(var(--color-link-hover) 0%, var(--color-link-hover) 100%);
+  --bg-action-2: linear-gradient(var(--color-action-2) 0%, var(--color-action-2) 100%);
+  --bg-danger: linear-gradient(var(--color-danger) 0%, var(--color-danger) 100%);
+  --bg-brand-action: linear-gradient(var(--color-brand-action) 0%, var(--color-brand-action) 100%);
+  --bg-table-head: none;
+  --bg-card-head: none;
+  --bg-dialog-head: none;
+  --bg-dialog-foot: none;
+  --bg-footer: none;
+  --bg-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23b3b3b3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-btn: none;
+  --shadow-btn-2: none;
+  --shadow-brand-action: none;
+  --shadow-btn-danger: none;
+  --shadow-field-focus: 0 0 0 1px #74aef6;
+  --shadow-invalid: 0 0 0 1px #f79a8e;
+  --shadow-card: 0 0 0 1px #303030;
+  --shadow-field: none;
+  --shadow-table-head: inset 0 -1px 0 #3d3d3d;
+  --shadow-dialog: 0 0 0 1px #4a4a4a, 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-tip: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-app: none;
+  --shadow-tabs: inset 0 -1px #3d3d3d;
+  --shadow-tab-on: inset 0 -2px #ff6c37;
+  --shadow-subtab-on: inset 0 -2px #ff6c37;
+  --shadow-card-hover: 0 0 0 1px #6b6b6b;
+  --shadow-nav-on: inset 2px 0 0 #ff6c37;
+  --shadow-login-box: 0 0 0 1px #3d3d3d, 0 20px 50px rgba(0, 0, 0, 0.5);
+  --font-sans: 'Inter Variable', 'Inter', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-size-base: 12px;
+  --card-head-bar-w: 0px;
+  --card-head-size: 12px;
+  --card-head-weight: 600;
+  --card-head-transform: none;
+  --card-stripe: 2px;
+  --btn-hover-filter: none;
+  --shadow-btn-active: none;
+  --shadow-tab: none;
+  --tab-gap: 0px;
+  --tab-inset-top: 0px;
+  --tabs-pad: 6px;
+  --subtabs-line-w: 1px;
+  --subtabs-gap: 0px;
+  --subtabs-pad: 0px;
+  --shadow-subtab: none;
+  --subtab-inset-top: 0px;
+  --subtab-on-overlap: 1px;
+  --cardtabs-pad: 6px;
+  --cardtabs-gap: 0px;
+  --shadow-cardtab: none;
+  --shadow-cardtab-on: inset 0 -2px #ff6c37;
+  --cardtab-inset-top: 0px;
+  --cardtab-on-overlap: 1px;
+  --cardtab-bar-w: 0px;
+  --cardtab-transform: none;
+  --placeholder-color: #8a8a8a;
+  --preview-logo-dark-ink: none;
+  --preview-logo-light-ink: block;
+  --dialog-line-w: 1px;
+  --dialog-head-bar-w: 0px;
+  --dialog-head-size: 14px;
+  --dialog-head-pad: 0.75rem 1rem;
+  --toast-head-mix: 0%;
+  --toast-line-w: 1px;
+  --toast-bar-w: 3px;
+  --logo-plate-pad: 4px 6px;
+  --header-logo-dark-ink: none;
+  --header-logo-light-ink: block;
+  --login-logo-dark-ink: none;
+  --login-logo-light-ink: block;
+  /* JSON in the response viewer */
+  --json-key: #c0a8e1;
+  --json-str: #6bdd9a;
+  --json-num: #ffe47e;
+  --json-bool: #74aef6;
+  --json-null: #f79a8e;
+  --r: 4px;
+  --r-card: 4px;
+  --r-dialog: 8px;
+}
+
+/* flat buttons: no relief, a lighter fill on hover */
+:root[data-theme='orange-dark'] .btn-ghost:hover {
+  background: var(--color-surface-3);
+}
+
+/* API Client submenu: a quiet grey guide line */
+:root[data-theme='orange-dark'] .side-sub {
+  border-left-color: #4a4a4a;
+}
+
+/* empty state: the icon of its button takes the button's ink (the recipe paints every icon in the accent) */
+:root[data-theme='orange-dark'] .empty .btn svg {
+  color: inherit;
+  opacity: 1;
+}
+
+/* sign-in page: the product mark in the orange (it takes the header bar's colour, a grey line in this theme) */
+:root[data-theme='orange-dark'] .login-mark {
+  color: #ff6c37;
+  border-color: rgba(255, 108, 55, 0.55);
+  background: rgba(255, 108, 55, 0.12);
+}

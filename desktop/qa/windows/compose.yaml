@@ -1,0 +1,28 @@
+# The Windows 11 window check: a Windows 11 VM in a container (dockur/windows over KVM). See README.md.
+#
+#   sh desktop/qa/windows/run.sh dist/reqfire.exe
+services:
+  windows:
+    image: dockurr/windows
+    container_name: reqfire-qa-win11
+    environment:
+      VERSION: "11"
+      RAM_SIZE: "8G"
+      CPU_CORES: "4"
+      DISK_SIZE: "64G"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      # the VM's screen in a browser; loopback only
+      - "127.0.0.1:8006:8006"
+    volumes:
+      # the VM's disk: the installed Windows is kept between runs (about 30 GB)
+      - ./storage:/storage
+      # \\host.lan\Data in the VM: the executable goes in, result.json and the screenshots come out
+      - ./shared:/shared
+      # copied to C:\OEM; install.bat runs once, at the end of the installation
+      - ./oem:/oem
+    stop_grace_period: 2m

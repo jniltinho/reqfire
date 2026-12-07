@@ -19,7 +19,7 @@ import {
   Download,
   ChevronRight,
 } from 'lucide-vue-next'
-import { api, can } from '../../api'
+import { api, can, download } from '../../api'
 import { t } from '../../i18n'
 import { toast } from '../../toasts'
 import { askConfirm } from '../../dialogs'
@@ -257,8 +257,8 @@ function keyMove(e, x) {
     .then(loadTree)
     .catch(toast.error)
 }
-async function exportColl(fmt) {
-  window.location.href = '/api/client/collections/' + coll.value + '/export?format=' + fmt
+function exportColl(fmt) {
+  download('/client/collections/' + coll.value + '/export?format=' + fmt, 'collection.json').catch(toast.error)
 }
 const sections = [
   { id: 'auth', label: 'Authorization' },

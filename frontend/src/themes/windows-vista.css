@@ -1,0 +1,328 @@
+/* "Windows Vista" theme (light): the Aero look of Windows Vista, recreated with this project's role contract from the
+ * vista palette of painel-golang (no Microsoft file, icon or font is used; Windows is a trademark of Microsoft and this
+ * theme is not affiliated with it). Glossy steel-blue glass on the title bars (a light reflection on the top edge only,
+ * the text area #264769 so white is 9:1), light blue glass bands, two-halves grey buttons with a cyan hover line, a
+ * glass navigation pane, a translucent frame around dialogs, Segoe UI. With volume: the glass, the gloss and the
+ * shadows; the flat look keeps the palette and removes them. Every text pair is WCAG AAA (7:1). Only role values and
+ * recipe parameters, plus the side-* hooks. */
+
+:root[data-theme='windows-vista'] {
+  --color-fg: #000000;
+  --color-on-page: #000000;
+  --color-fg-strong: #16436e;
+  --color-fg-muted: #454545;
+  --color-fg-subtle: #454545;
+  --color-link: #0b4e8e;
+  --color-link-hover: #073a6b;
+  --color-page: #e2edf7;
+  --color-page-dots: transparent;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef5fb;
+  --color-surface-3: #dcebf6;
+  --color-row-alt: #f6fafd;
+  --color-row-hover: #d9f0fc;
+  --color-line: #a4c2dd;
+  --color-line-soft: #c3d6e7;
+  --color-field: #ffffff;
+  --color-on-field: #000000;
+  --color-field-line: #6f8fae;
+  --color-field-focus: #3c7fb1;
+  --color-check-line: #6f8fae;
+  --color-autofill: #000000;
+  --color-action: #16436e;
+  --color-action-top: #1f5286;
+  --color-action-line: #0c2238;
+  --color-on-action: #ffffff;
+  --color-action-2: #dddddd;
+  --color-action-2-top: #f2f2f2;
+  --color-action-2-line: #707070;
+  --color-action-2-hover-line: #3c7fb1;
+  --color-on-action-2: #000000;
+  --color-danger: #9b1c1c;
+  --color-danger-top: #a82424;
+  --color-danger-line: #9b1c1c;
+  --color-on-danger: #ffffff;
+  --color-brand-action: #16436e;
+  --color-brand-action-top: #1f5286;
+  --color-brand-action-hover: #1f5a92;
+  --color-on-brand-action: #ffffff;
+  --color-accent: #3c7fb1;
+  --color-accent-strong: #16436e;
+  --color-selection: #a9d9f7;
+  --color-on-selection: #000000;
+  --color-focus: #3c7fb1;
+  --color-ok: #005c25;
+  --color-err: #8e1a10;
+  --color-warn: #6e4300;
+  --color-ok-fill: #00662a;
+  --color-err-fill: #a3211a;
+  --color-warn-fill: #ffb400;
+  --color-on-ok-fill: #ffffff;
+  --color-on-err-fill: #ffffff;
+  --color-on-warn-fill: #212121;
+  --color-on-neutral-fill: #ffffff;
+  --color-on-strong-fill: #ffffff;
+  --color-on-toast: #ffffff;
+  --color-on-toast-warn: #212121;
+  --color-err-soft: #fbe9e7;
+  --color-on-err-soft: #8e1a10;
+  --color-neutral-fill: #505050;
+  --color-strong-fill: #16436e;
+  --color-ok-soft: #e3f3e8;
+  --color-on-ok-soft: #005223;
+  --color-warn-soft: #fff4d6;
+  --color-on-warn-soft: #6b4100;
+  --color-toast-ok: #00662a;
+  --color-toast-err: #a3211a;
+  --color-toast-warn: #ffb400;
+  --color-header-top: #264769;
+  --color-header: #264769;
+  --color-on-header: #ffffff;
+  --color-on-header-muted: #eaf4ff;
+  --color-on-header-subtle: #eaf4ff;
+  --color-header-ctl-line: rgba(255, 255, 255, 0.45);
+  --color-header-bar: #6f9cc8;
+  --color-header-link: #ffffff;
+  --color-header-link-hover: #ffffff;
+  --color-tabs-top: #e6f0f9;
+  --color-tabs: #c9dbec;
+  --color-tab: #d8e7f4;
+  --color-on-tab: #102a44;
+  --color-tab-hover: #d7eefc;
+  --color-on-tab-hover: #0c2238;
+  --color-tab-divider: transparent;
+  --color-on-tab-aux: #102a44;
+  --color-on-tab-aux-hover: #0c2238;
+  --color-tab-on-top: #ffffff;
+  --color-tab-on: #ffffff;
+  --color-on-tab-on: #0c2238;
+  --color-tab-on-icon: #16436e;
+  --color-footer-top: #d8e7f4;
+  --color-footer: #b9d0e6;
+  --color-footer-bar: #8fb2d4;
+  --color-on-footer: #102a44;
+  --color-footer-strong: #0c2238;
+  --color-nav-on: #a9d9f7;
+  --color-on-nav-on: #0c2238;
+  --color-nav-on-line: transparent;
+  --color-card-head-top: #eef5fb;
+  --color-card-head: #dcebf6;
+  --color-card-head-bar: #3c7fb1;
+  --color-on-card-head: #102a44;
+  --color-table-head-top: #eef5fb;
+  --color-table-head: #dcebf6;
+  --color-on-table-head: #102a44;
+  --color-dialog-line: #264769;
+  --color-on-dialog: #000000;
+  --color-dialog-head-top: #264769;
+  --color-dialog-head: #264769;
+  --color-dialog-head-bar: #6f9cc8;
+  --color-on-dialog-head: #ffffff;
+  --color-backdrop: rgba(0, 0, 0, 0.45);
+  --color-pop-line: #86a7c8;
+  --color-tooltip: #f4f9fe;
+  --color-on-tooltip: #102a44;
+  --color-tooltip-bar: #3c7fb1;
+  --color-on-pop: #000000;
+  --color-on-selection-muted: #303030;
+  --color-card-hover-line: #6f8fae;
+  --color-subtab-line: #a4c2dd;
+  --color-cardtabs: #ffffff;
+  --color-cardtabs-line: #a4c2dd;
+  --color-cardtab: #ffffff;
+  --color-on-cardtab: #454545;
+  --color-cardtab-hover: #dcebf6;
+  --color-cardtab-on: #ffffff;
+  --color-on-cardtab-on: #16436e;
+  --color-cardtab-bar: #3c7fb1;
+  --color-subtab: #ffffff;
+  --color-on-subtab: #454545;
+  --color-subtab-hover: #dcebf6;
+  --color-subtab-on: #ffffff;
+  --color-on-subtab-on: #16436e;
+  --color-chart-1: #16436e;
+  --color-decor-ok: #0cbb52;
+  --color-decor-err: #eb2013;
+  --color-decor-warn: #ffb400;
+  --color-decor-muted: #a6a6a6;
+  --color-decor-strong: #3c7fb1;
+  --color-scroll-thumb: #8fafcc;
+  --color-scroll-track: #e2edf7;
+  --color-login-page: #e2edf7;
+  --color-login-box: #ffffff;
+  --color-login-box-line: #264769;
+  --color-login-box-bar: #3c7fb1;
+  --color-on-login-box: #000000;
+  --color-on-login-box-strong: #16436e;
+  --color-on-login-box-muted: #454545;
+  --color-on-login-box-faint: #454545;
+  --color-login-title: #16436e;
+  --color-login-field-line: #6f8fae;
+  --color-login-focus: color-mix(in srgb, var(--color-focus) 40%, transparent);
+  --color-logo-plate: transparent;
+  --bg-page: none;
+  --bg-header: linear-gradient(to bottom, #8fb2d4 0%, #264769 8%, #264769 86%, #1e3b5c 92%, #122940 100%);
+  --bg-tabs: linear-gradient(to bottom in oklab, var(--color-tabs-top) 0%, var(--color-tabs) 100%);
+  --bg-tab-on: none;
+  --bg-action: linear-gradient(
+    to bottom,
+    #7fa9d6 0%,
+    var(--color-action-top) 10%,
+    var(--color-action-top) 48%,
+    var(--color-action) 52%,
+    #1b4b7c 100%
+  );
+  --bg-action-hover: linear-gradient(to bottom, #8fc4ee 0%, #1f5a92 10%, #1f5a92 48%, #174c80 52%, #1d5a94 100%);
+  --bg-action-2: linear-gradient(to bottom, var(--color-action-2-top) 0%, #ebebeb 48%, var(--color-action-2) 52%, #cfcfcf 100%);
+  --bg-danger: linear-gradient(
+    to bottom,
+    #d98080 0%,
+    var(--color-danger-top) 10%,
+    var(--color-danger-top) 48%,
+    var(--color-danger) 52%,
+    #8a1616 100%
+  );
+  --bg-brand-action: linear-gradient(
+    to bottom,
+    #7fa9d6 0%,
+    var(--color-brand-action-top) 10%,
+    var(--color-brand-action-top) 48%,
+    var(--color-brand-action) 52%,
+    #1b4b7c 100%
+  );
+  --bg-table-head: linear-gradient(to bottom in oklab, var(--color-table-head-top) 0%, var(--color-table-head) 100%);
+  --bg-card-head: linear-gradient(to bottom in oklab, var(--color-card-head-top) 0%, var(--color-card-head) 100%);
+  --bg-dialog-head: linear-gradient(to bottom, #8fb2d4 0%, #264769 8%, #264769 86%, #1e3b5c 92%, #122940 100%);
+  --bg-dialog-foot: linear-gradient(to bottom in oklab, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  --bg-footer: linear-gradient(to bottom in oklab, var(--color-footer-top) 0%, var(--color-footer) 100%);
+  --bg-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23454545' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(12, 34, 56, 0.4);
+  --shadow-btn-2: inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 1px 1px rgba(0, 0, 0, 0.14);
+  --shadow-brand-action: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(12, 34, 56, 0.4);
+  --shadow-btn-danger: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(60, 0, 0, 0.4);
+  --shadow-field-focus: 0 0 0 2px color-mix(in srgb, var(--color-field-focus) 32%, transparent);
+  --shadow-invalid: 0 0 0 2px color-mix(in srgb, var(--color-err) 30%, transparent);
+  --shadow-card: 0 1px 3px rgba(12, 34, 56, 0.2);
+  --shadow-field: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-table-head: inset 0 1px 0 #ffffff, inset 0 -1px 0 var(--color-line-soft);
+  --shadow-dialog: 0 0 0 1px rgba(16, 42, 68, 0.4), 0 0 0 4px rgba(165, 200, 235, 0.35), 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 6px 16px rgba(0, 0, 0, 0.16);
+  --shadow-tip: 0 3px 10px rgba(0, 0, 0, 0.2);
+  --shadow-app: 0 0 0 1px rgba(16, 42, 68, 0.3), 0 2px 10px rgba(12, 34, 56, 0.25);
+  --shadow-tabs: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px var(--color-line);
+  --shadow-tab-on: inset 0 2px 0 var(--color-accent);
+  --shadow-subtab-on: inset 0 2px 0 var(--color-accent);
+  --shadow-card-hover: 0 0 0 1px var(--color-field-line);
+  --shadow-nav-on: inset 0 0 0 1px #3c7fb1;
+  --shadow-login-box: 0 0 0 1px rgba(16, 42, 68, 0.4), 0 0 0 4px rgba(165, 200, 235, 0.35), 0 14px 40px rgba(0, 0, 0, 0.4);
+  --font-sans: 'Segoe UI', 'Inter Variable', 'Inter', system-ui, Roboto, Arial, sans-serif;
+  --font-size-base: 12px;
+  --card-head-bar-w: 0px;
+  --card-head-size: 12px;
+  --card-head-weight: 600;
+  --card-head-transform: none;
+  --card-stripe: 2px;
+  --btn-hover-filter: none;
+  --shadow-btn-active: none;
+  --shadow-tab: none;
+  --tab-gap: 0px;
+  --tab-inset-top: 0px;
+  --tabs-pad: 6px;
+  --subtabs-line-w: 1px;
+  --subtabs-gap: 0px;
+  --subtabs-pad: 0px;
+  --shadow-subtab: none;
+  --subtab-inset-top: 0px;
+  --subtab-on-overlap: 1px;
+  --cardtabs-pad: 6px;
+  --cardtabs-gap: 0px;
+  --shadow-cardtab: none;
+  --shadow-cardtab-on: inset 0 2px 0 var(--color-accent);
+  --cardtab-inset-top: 0px;
+  --cardtab-on-overlap: 1px;
+  --cardtab-bar-w: 0px;
+  --cardtab-transform: none;
+  --placeholder-color: #767676;
+  --preview-logo-dark-ink: block;
+  --preview-logo-light-ink: none;
+  --dialog-line-w: 1px;
+  --dialog-head-bar-w: 0px;
+  --dialog-head-size: 13px;
+  --dialog-head-pad: 0.5rem 0.75rem;
+  --toast-head-mix: 0%;
+  --toast-line-w: 1px;
+  --toast-bar-w: 3px;
+  --logo-plate-pad: 0px;
+  --header-logo-dark-ink: none;
+  --header-logo-light-ink: block;
+  --login-logo-dark-ink: block;
+  --login-logo-light-ink: none;
+  /* JSON in the response viewer */
+  --json-key: #8e1a10;
+  --json-str: #004a9f;
+  --json-num: #005c25;
+  --json-bool: #623497;
+  --json-null: #505050;
+  --r: 3px;
+  --r-card: 4px;
+  --r-dialog: 6px;
+  --login-shadow-y: 5px;
+}
+
+/* controls inside the glass title bar keep light ink and a white focus ring */
+:root[data-theme='windows-vista'] .app-header {
+  --color-focus: #ffffff;
+}
+:root[data-theme='windows-vista'] .app-header .btn-ghost {
+  color: #ffffff;
+}
+:root[data-theme='windows-vista'] .app-header .btn-ghost:hover {
+  background-color: #1e3b5c;
+}
+/* flat: the hover of the primary button is a plain fill too (its glossy hover is a parameter the flat rule keeps) */
+:root[data-theme='windows-vista'][data-flat='true'] {
+  --bg-action-hover: linear-gradient(#1f5a92 0%, #1f5a92 100%);
+}
+/* Aero: title-bar text carries a soft dark glow */
+:root[data-theme='windows-vista']:not([data-flat='true']) .app-header {
+  text-shadow: 0 1px 2px rgba(6, 16, 31, 0.7);
+}
+
+/* navigation pane: closed blue glass (a gradient with volume), dark steel titles (10:1 on #c3d8ec) */
+:root[data-theme='windows-vista'] .side {
+  background-color: #cfe0ef;
+  border-right-color: #8fb2d4;
+}
+:root[data-theme='windows-vista']:not([data-flat='true']) .side {
+  background-image: linear-gradient(180deg, #dbe8f4 0%, #c3d8ec 100%);
+}
+:root[data-theme='windows-vista'] .side-title {
+  color: #0c2238;
+}
+:root[data-theme='windows-vista'] .side-link .side-icon {
+  color: #16436e;
+}
+:root[data-theme='windows-vista'] .side-link:not(.is-on):hover {
+  background-color: #e3f1fb;
+}
+:root[data-theme='windows-vista'] .side-sub {
+  border-left-color: #8fb2d4;
+}
+
+/* header icon buttons: the hover ink is the accent, which is dark on this bar; they turn white instead */
+:root[data-theme='windows-vista'] .app-header .hdr-icon:hover,
+:root[data-theme='windows-vista'] .app-header .hdr-icon[aria-expanded='true'] {
+  color: #ffffff;
+}
+
+/* empty state: the icon of its button takes the button's ink (the recipe paints every icon in the accent) */
+:root[data-theme='windows-vista'] .empty .btn svg {
+  color: inherit;
+  opacity: 1;
+}
+
+/* the avatar of the header: the header bar's colour is only a line in this theme, so it takes its own pair */
+:root[data-theme='windows-vista'] .user-btn .user-av {
+  background: #eaf4ff;
+  color: #16436e;
+}

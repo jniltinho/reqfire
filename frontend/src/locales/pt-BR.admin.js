@@ -129,4 +129,38 @@ export default {
     'Nenhum token ainda. Crie um para que um script ou a linha de comando use o console.',
   'Create token': 'Criar token',
   Copy: 'Copiar',
+  // desktop window: first password, remembered sign-in, network serving
+  'Choose the administrator password': 'Escolha a senha do administrador',
+  'Choose the password of the administrator account. You sign in with it from now on.':
+    'Escolha a senha da conta de administrador. É com ela que você entra daqui em diante.',
+  'Keep me signed in on this computer': 'Manter-me conectado neste computador',
+  'Save and continue': 'Salvar e continuar',
+  Network: 'Rede',
+  'The console is being served on the network at {urls}, without encryption.':
+    'O console está sendo servido na rede em {urls}, sem criptografia.',
+  'The console is not being served on the network: {why}': 'O console não está sendo servido na rede: {why}',
+  'The console is no longer served on the network': 'O console não é mais servido na rede',
+  'port {port} is in use by another program': 'a porta {port} está em uso por outro programa',
+  'the address {host} is not on this computer now': 'o endereço {host} não está neste computador agora',
+  'the system does not allow this program to use port {port}': 'o sistema não permite que este programa use a porta {port}',
+  'the administrator password is not chosen yet': 'a senha do administrador ainda não foi escolhida',
+  'Choose the administrator password before serving on the network: close and open this window again.':
+    'Escolha a senha do administrador antes de servir na rede: feche e abra esta janela de novo.',
+  'Serve this console on the local network': 'Servir este console na rede local',
+  'Other people on the same network open the address below in a browser and sign in with their own accounts (Users). It is served while this window is open.':
+    'Outras pessoas da mesma rede abrem o endereço abaixo em um navegador e entram com as próprias contas (Usuários). O console é servido enquanto esta janela estiver aberta.',
+  'Address of this computer': 'Endereço deste computador',
+  'All addresses of this computer': 'Todos os endereços deste computador',
+  'With all addresses the console goes with this computer to every network it joins: a café or a hotel included.':
+    'Com todos os endereços, o console acompanha este computador em toda rede em que ele entrar: inclusive a de um café ou de um hotel.',
+  Port: 'Porta',
+  'The traffic is not encrypted, passwords included: use it on a network you trust. Whoever reaches this port can try to sign in. To serve the console encrypted, use reqfire serve behind HTTPS.':
+    'O tráfego não é criptografado, nem as senhas: use em uma rede em que você confia. Quem alcançar esta porta pode tentar entrar. Para servir o console com criptografia, use o reqfire serve atrás de HTTPS.',
+  'Being served. Give people this address:': 'Sendo servido. Passe este endereço às pessoas:',
+  'Address to open in a browser': 'Endereço para abrir em um navegador',
+  'If another computer cannot open it, allow port {port} in the firewall of this computer.':
+    'Se outro computador não conseguir abrir, libere a porta {port} no firewall deste computador.',
+  'Not being served: {why}': 'Não está sendo servido: {why}',
+  'Try again': 'Tentar de novo',
+  'Off: only this window reaches the console.': 'Desligado: só esta janela alcança o console.',
 }

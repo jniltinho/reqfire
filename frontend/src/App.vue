@@ -29,7 +29,8 @@ import { t, lang, setLang, useDefaultLang } from './i18n'
 import { cancelDialogs } from './dialogs'
 import { toast } from './toasts'
 import { forgetClientTabs } from './clientStore'
-import { theme } from './themes'
+import { theme, useDefaultTheme } from './themes'
+import { networkReason } from './network'
 import PrefMenus from './components/PrefMenus.vue'
 import UserMenu from './components/UserMenu.vue'
 import { setChartLocale } from './charts'
@@ -114,18 +115,34 @@ async function boot() {
   try {
     session.user = await api.get('/auth/me')
     useDefaultLang(session.user.lang)
+    useDefaultTheme(session.user.theme)
   } catch {
     session.user = null
     useDefaultLang(session.health?.lang)
   }
   session.ready = true
+  tellNetwork()
 }
 onMounted(boot)
+// the desktop window, once per start, to the first administrator seen: whether the console is on the network
+let toldNetwork = false
+async function tellNetwork() {
+  if (toldNetwork || !session.health?.desktop || !can('admin') || session.user.setup) return
+  toldNetwork = true
+  try {
+    const n = await api.get('/desktop/network')
+    if (!n.enabled) return
+    if (n.serving) toast.info(t('The console is being served on the network at {urls}, without encryption.', { urls: n.urls.join(', ') }))
+    else toast.error(t('The console is not being served on the network: {why}', { why: networkReason(n) }))
+  } catch {
+    /* Settings shows it */
+  }
+}
 // the browser tab: the page (or "Sign in") in the console's language
 watch(
-  () => [route.meta.title, appName.value, lang.value, !!session.user, session.ready],
+  () => [route.meta.title, appName.value, lang.value, !!session.user, !!session.user?.setup, session.ready],
   () => {
-    const page = !session.user ? t('Sign in') : route.meta.title ? t(route.meta.title) : ''
+    const page = !session.user || session.user.setup ? t('Sign in') : route.meta.title ? t(route.meta.title) : ''
     document.title = page ? `${page} · ${appName.value}` : appName.value
     setChartLocale(lang.value)
   },
@@ -148,8 +165,9 @@ watch(
 async function logout() {
   try {
     await api.post('/auth/logout')
-  } catch {
-    /* already out */
+  } catch (e) {
+    // already out (401) is fine; anything else is worth reading: the window may still open signed in
+    if (e.status !== 401) toast.error(e)
   }
   cancelDialogs()
   forgetClientTabs()
@@ -164,7 +182,7 @@ async function changeLang(l) {
 
 <template>
   <div v-if="!session.ready" class="grid h-full place-items-center text-fg-muted">…</div>
-  <Login v-else-if="!session.user" :app-name="appName" @done="boot" />
+  <Login v-else-if="!session.user || session.user.setup" :app-name="appName" :setup="!!session.user?.setup" @done="boot" />
   <div v-else class="flex h-full flex-col">
     <header class="app-header flex h-12 shrink-0 items-center gap-3 border-b-[3px] border-header-bar bg-header px-4 text-on-header">
       <Activity :size="20" class="text-accent" />

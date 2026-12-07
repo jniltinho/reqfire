@@ -15,8 +15,8 @@
 
 # Reqfire (`reqfire`)
 
-**Testes de carga e cliente de API para APIs HTTP, num único binário Go — pela linha de comando ou por um console
-web. Envie uma requisição como no Postman ou no HTTPie e depois coloque carga nela: latência, jitter, critérios de
+**Testes de carga e cliente de API para APIs HTTP, num único binário Go — aplicativo desktop, console web e linha
+de comando. Envie uma requisição como no Postman ou no HTTPie e depois coloque carga nela: latência, jitter, critérios de
 aprovação, correlação com os logs do servidor e relatórios PDF/CSV.**
 
 Um único binário Go com o console embutido. Cadastre as requisições a testar, escolha quantos usuários simultâneos e por quanto
@@ -48,7 +48,23 @@ tempo, e receba um veredito: **APROVADO** ou **REPROVADO** pelos limites que voc
 
 ## 🚀 Início rápido
 
-### Docker (console + worker + Redis num container)
+### Desktop (Linux e Windows)
+
+Baixe o arquivo do seu sistema na [última release](https://github.com/jniltinho/reqfire/releases/latest) e inicie
+sem nenhum comando: o console abre na sua própria janela, servindo só esta máquina. A primeira partida pede que você
+escolha a senha do administrador; Configurações → Rede pode servir o console para a rede local.
+
+| Sistema | Arquivo | Iniciar |
+|---|---|---|
+| Linux x86-64 | `reqfire-<versão>-x86_64.AppImage` | `chmod +x reqfire-*.AppImage && ./reqfire-*.AppImage` |
+| Linux x86-64 | `reqfire_<versão>_linux_amd64.tar.gz` | `./reqfire` |
+| Windows 10/11 | `reqfire_<versão>_windows_amd64.zip` | duplo clique em `reqfire.exe` |
+
+No Linux a janela usa o GTK 4 e o WebKitGTK 6.0 do sistema (`sudo apt install libgtk-4-1 libwebkitgtk-6.0-4`); no
+Windows, o WebView2 que o Windows 11 já traz. Mais detalhes, e onde ficam os dados:
+[docs/pt-BR/desktop.md](docs/pt-BR/desktop.md).
+
+### Docker (um console para a equipe)
 
 ```bash
 docker run -d --name reqfire -p 127.0.0.1:8080:8080 -v reqfire-data:/data ghcr.io/jniltinho/reqfire:latest
@@ -58,11 +74,11 @@ docker exec reqfire cat /data/admin-password.txt     # a senha gerada do "admin"
 Abra <http://localhost:8080> e entre como `admin`. Ou use o [`docker-compose.yaml`](docker-compose.yaml):
 `docker compose up -d`.
 
-### Binário (Linux ou Windows)
+### Binário como servidor (Linux ou Windows)
 
-Baixe o arquivo do seu sistema na [última release](https://github.com/jniltinho/reqfire/releases/latest)
-(`linux_amd64`, `linux_arm64`, `windows_amd64`) e confira com o `checksums.txt`. Sem Redis, o console roda os testes
-no próprio processo:
+O mesmo arquivo é o console web e a linha de comando: baixe o arquivo do seu sistema na
+[última release](https://github.com/jniltinho/reqfire/releases/latest) (`linux_amd64`, `linux_arm64`,
+`windows_amd64`) e confira com o `checksums.txt`. Um único processo serve o console e roda os testes:
 
 ```bash
 tar -xzf reqfire_*_linux_amd64.tar.gz
@@ -106,7 +122,7 @@ reqfire http POST api.example.org/users name=ana age:=30 X-Trace:7   # uma requi
 reqfire collection run Loja --env staging                            # uma coleção uma vez; sai com 1 se um teste falhar
 ```
 
-`reqfire --help` lista todos os comandos: `serve`, `worker`, `run`, `probe`, `http`, `collection`, `scenario`, `plan`, `runs`, `report`,
+`reqfire --help` lista todos os comandos: `desktop`, `serve`, `run`, `probe`, `http`, `collection`, `scenario`, `plan`, `runs`, `report`,
 `user`, `token`, `target`, `conn`, `seed`, `mock`, `healthcheck`, `version`. Modo taxa, perfis, PDFs, JUnit e
 Prometheus: [docs/pt-BR/taxa-ci-e-metricas.md](docs/pt-BR/taxa-ci-e-metricas.md). `http` e `collection`:
 [docs/pt-BR/cliente-de-api.md](docs/pt-BR/cliente-de-api.md#9-linha-de-comando-http-e-collection).
@@ -119,9 +135,7 @@ conexões de log, limites, padrões, marca do relatório) é editado em **Config
 | Variável | Padrão | Significado |
 |---|---|---|
 | `REQFIRE_ADDR` | `127.0.0.1:8080` | Endereço do console. |
-| `REQFIRE_DATA_DIR` | `data` | Banco SQLite, chave de criptografia e arquivos gerados. |
-| `REQFIRE_REDIS_ADDR` | — | Redis da fila e do `worker` separado (o container). Vazio: os testes rodam dentro do `serve`. |
-| `REQFIRE_REDIS_PASSWORD` | — | Senha do Redis. |
+| `REQFIRE_DATA_DIR` | `./data` se existir; senão, a pasta do seu usuário | Banco SQLite, chave de criptografia e arquivos gerados. `reqfire version --paths` mostra qual é. |
 | `REQFIRE_SECRET_KEY_FILE` | `<data>/reqfire.key` | Chave que criptografa os segredos. Faça backup junto com o banco. |
 | `REQFIRE_ADMIN_PASSWORD` | gerada | Só na primeira partida: senha do `admin`. |
 | `REQFIRE_SESSION_HOURS` | `12` | Duração da sessão. |
@@ -129,16 +143,23 @@ conexões de log, limites, padrões, marca do relatório) é editado em **Config
 | `REQFIRE_LOG_LEVEL` | `info` | `debug`, `info`, `warn` ou `error`. |
 | `REQFIRE_TOKEN` | — | Token de API para o modo `--server` da linha de comando. |
 
+A pasta do usuário é `~/.local/share/reqfire` no Linux (`$XDG_DATA_HOME/reqfire`) e `%LocalAppData%\reqfire` no
+Windows. Atualizando da 0.4 ou anterior: o Redis e o comando `worker` deixaram de existir (os testes rodam dentro do
+`serve`, e o container tem um único processo); `REQFIRE_REDIS_ADDR` e `REQFIRE_REDIS_PASSWORD` são ignoradas e
+podem ser removidas.
+
 ## 🛠️ Compilar
 
 Precisa de Go 1.27 e Node 24 (ou só Docker para o `make dist`).
 
 ```bash
 make deps          # módulos Go e pacotes do frontend
-make build-prod    # frontend + bin/reqfire com o console embutido
+make build-prod    # frontend + bin/reqfire com o console embutido (sem a janela desktop, estático)
+make build-desktop # bin/reqfire com a janela desktop (Linux amd64)
 make check         # gofmt, vet, lint/formatação do frontend, testes Go
-make dist          # arquivos da release em dist/ (Linux amd64/arm64, Windows amd64), dentro do Docker
-make docker        # a imagem tudo-em-um
+make check-desktop # a janela abre e autentica, dentro do Docker (GTK, WebKitGTK, display virtual)
+make dist          # arquivos da release e o AppImage em dist/ (Linux amd64/arm64, Windows amd64), dentro do Docker
+make docker        # a imagem do container
 ```
 
 Uma release sai ao enviar uma tag `vX.Y.Z`: o [`release.yml`](.github/workflows/release.yml) anexa os arquivos à

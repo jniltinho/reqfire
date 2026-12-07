@@ -1,0 +1,280 @@
+/* "Windows 10" theme (light): the light look of Windows 10, recreated with this project's role contract from the
+ * win10 palette of painel-golang (no Microsoft file, icon or font is used; Windows is a trademark of Microsoft and this
+ * theme is not affiliated with it). Square corners, a title bar in the accent blue (darkened to #00538f so white text
+ * is 7:1), grey Win32 buttons #e1e1e1 with a blue hover line, list rows and the current item in the light blues
+ * #e5f1fb / #cce8ff, Segoe UI. Drawn flat, as the system is; "with volume" adds the shared relief of style.css.
+ * Every text pair is WCAG AAA (7:1). Only role values and recipe parameters, plus a few hooks. */
+
+:root[data-theme='windows-10'] {
+  --color-fg: #1a1a1a;
+  --color-on-page: #1a1a1a;
+  --color-fg-strong: #000000;
+  --color-fg-muted: #4c4c4c;
+  --color-fg-subtle: #4c4c4c;
+  --color-link: #00538f;
+  --color-link-hover: #003a70;
+  --color-page: #f2f2f2;
+  --color-page-dots: transparent;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7f7f7;
+  --color-surface-3: #ededed;
+  --color-row-alt: #fafafa;
+  --color-row-hover: #eaf4fc;
+  --color-line: #d9d9d9;
+  --color-line-soft: #e5e5e5;
+  --color-field: #ffffff;
+  --color-on-field: #1a1a1a;
+  --color-field-line: #7a7a7a;
+  --color-field-focus: #0078d7;
+  --color-check-line: #7a7a7a;
+  --color-autofill: #1a1a1a;
+  --color-action: #00538f;
+  --color-action-top: #00538f;
+  --color-action-line: #00447a;
+  --color-on-action: #ffffff;
+  --color-action-2: #e1e1e1;
+  --color-action-2-top: #e1e1e1;
+  --color-action-2-line: #8e8e8e;
+  --color-action-2-hover-line: #0078d7;
+  --color-on-action-2: #000000;
+  --color-danger: #9b1c1c;
+  --color-danger-top: #9b1c1c;
+  --color-danger-line: #9b1c1c;
+  --color-on-danger: #ffffff;
+  --color-brand-action: #00538f;
+  --color-brand-action-top: #00538f;
+  --color-brand-action-hover: #003f6e;
+  --color-on-brand-action: #ffffff;
+  --color-accent: #0078d7;
+  --color-accent-strong: #00538f;
+  --color-selection: #cce8ff;
+  --color-on-selection: #000000;
+  --color-focus: #0078d7;
+  --color-ok: #005c25;
+  --color-err: #8e1a10;
+  --color-warn: #6e4300;
+  --color-ok-fill: #00662a;
+  --color-err-fill: #a3211a;
+  --color-warn-fill: #ffb400;
+  --color-on-ok-fill: #ffffff;
+  --color-on-err-fill: #ffffff;
+  --color-on-warn-fill: #212121;
+  --color-on-neutral-fill: #ffffff;
+  --color-on-strong-fill: #ffffff;
+  --color-on-toast: #ffffff;
+  --color-on-toast-warn: #212121;
+  --color-err-soft: #fbe9e7;
+  --color-on-err-soft: #8e1a10;
+  --color-neutral-fill: #505050;
+  --color-strong-fill: #00538f;
+  --color-ok-soft: #e3f3e8;
+  --color-on-ok-soft: #005223;
+  --color-warn-soft: #fff4d6;
+  --color-on-warn-soft: #6b4100;
+  --color-toast-ok: #00662a;
+  --color-toast-err: #a3211a;
+  --color-toast-warn: #ffb400;
+  --color-header-top: #00538f;
+  --color-header: #00538f;
+  --color-on-header: #ffffff;
+  --color-on-header-muted: #eaf4fd;
+  --color-on-header-subtle: #eaf4fd;
+  --color-header-ctl-line: rgba(255, 255, 255, 0.45);
+  --color-header-bar: #00447a;
+  --color-header-link: #ffffff;
+  --color-header-link-hover: #ffffff;
+  --color-tabs-top: #f0f0f0;
+  --color-tabs: #f0f0f0;
+  --color-tab: #ededed;
+  --color-on-tab: #333333;
+  --color-tab-hover: #d5ecff;
+  --color-on-tab-hover: #003a70;
+  --color-tab-divider: transparent;
+  --color-on-tab-aux: #333333;
+  --color-on-tab-aux-hover: #003a70;
+  --color-tab-on-top: #ffffff;
+  --color-tab-on: #ffffff;
+  --color-on-tab-on: #000000;
+  --color-tab-on-icon: #00538f;
+  --color-footer-top: #f0f0f0;
+  --color-footer: #f0f0f0;
+  --color-footer-bar: #d9d9d9;
+  --color-on-footer: #4c4c4c;
+  --color-footer-strong: #1a1a1a;
+  --color-nav-on: #cce8ff;
+  --color-on-nav-on: #000000;
+  --color-nav-on-line: transparent;
+  --color-card-head-top: #f7f7f7;
+  --color-card-head: #f7f7f7;
+  --color-card-head-bar: #0078d7;
+  --color-on-card-head: #1a1a1a;
+  --color-table-head-top: #ffffff;
+  --color-table-head: #ffffff;
+  --color-on-table-head: #1a1a1a;
+  --color-dialog-line: #00538f;
+  --color-on-dialog: #1a1a1a;
+  --color-dialog-head-top: #00538f;
+  --color-dialog-head: #00538f;
+  --color-dialog-head-bar: #00447a;
+  --color-on-dialog-head: #ffffff;
+  --color-backdrop: rgba(0, 0, 0, 0.45);
+  --color-pop-line: #adadad;
+  --color-tooltip: #f2f2f2;
+  --color-on-tooltip: #1a1a1a;
+  --color-tooltip-bar: #0078d7;
+  --color-on-pop: #1a1a1a;
+  --color-on-selection-muted: #404040;
+  --color-card-hover-line: #7a7a7a;
+  --color-subtab-line: #d9d9d9;
+  --color-cardtabs: #ffffff;
+  --color-cardtabs-line: #d9d9d9;
+  --color-cardtab: #ffffff;
+  --color-on-cardtab: #4c4c4c;
+  --color-cardtab-hover: #ededed;
+  --color-cardtab-on: #ffffff;
+  --color-on-cardtab-on: #000000;
+  --color-cardtab-bar: #0078d7;
+  --color-subtab: #ffffff;
+  --color-on-subtab: #4c4c4c;
+  --color-subtab-hover: #ededed;
+  --color-subtab-on: #ffffff;
+  --color-on-subtab-on: #000000;
+  --color-chart-1: #00538f;
+  --color-decor-ok: #0cbb52;
+  --color-decor-err: #eb2013;
+  --color-decor-warn: #ffb400;
+  --color-decor-muted: #a6a6a6;
+  --color-decor-strong: #0078d7;
+  --color-scroll-thumb: #999999;
+  --color-scroll-track: #f2f2f2;
+  --color-login-page: #f2f2f2;
+  --color-login-box: #ffffff;
+  --color-login-box-line: #00538f;
+  --color-login-box-bar: #0078d7;
+  --color-on-login-box: #1a1a1a;
+  --color-on-login-box-strong: #000000;
+  --color-on-login-box-muted: #4c4c4c;
+  --color-on-login-box-faint: #4c4c4c;
+  --color-login-title: #00538f;
+  --color-login-field-line: #7a7a7a;
+  --color-login-focus: color-mix(in srgb, var(--color-focus) 40%, transparent);
+  --color-logo-plate: transparent;
+  --bg-page: none;
+  --bg-header: none;
+  --bg-tabs: none;
+  --bg-tab-on: none;
+  --bg-action: linear-gradient(var(--color-action) 0%, var(--color-action) 100%);
+  --bg-action-hover: linear-gradient(#003f6e 0%, #003f6e 100%);
+  --bg-action-2: linear-gradient(var(--color-action-2) 0%, var(--color-action-2) 100%);
+  --bg-danger: linear-gradient(var(--color-danger) 0%, var(--color-danger) 100%);
+  --bg-brand-action: linear-gradient(var(--color-brand-action) 0%, var(--color-brand-action) 100%);
+  --bg-table-head: none;
+  --bg-card-head: none;
+  --bg-dialog-head: none;
+  --bg-dialog-foot: none;
+  --bg-footer: none;
+  --bg-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%234c4c4c' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-btn: none;
+  --shadow-btn-2: none;
+  --shadow-brand-action: none;
+  --shadow-btn-danger: none;
+  --shadow-field-focus: 0 0 0 2px color-mix(in srgb, var(--color-field-focus) 32%, transparent);
+  --shadow-invalid: 0 0 0 2px color-mix(in srgb, var(--color-err) 30%, transparent);
+  --shadow-card: none;
+  --shadow-field: none;
+  --shadow-table-head: inset 0 -1px 0 var(--color-line);
+  --shadow-dialog: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 6px 16px rgba(0, 0, 0, 0.16);
+  --shadow-tip: 0 3px 10px rgba(0, 0, 0, 0.2);
+  --shadow-app: none;
+  --shadow-tabs: inset 0 -1px var(--color-line);
+  --shadow-tab-on: inset 0 2px 0 var(--color-accent);
+  --shadow-subtab-on: inset 0 2px 0 var(--color-accent);
+  --shadow-card-hover: 0 0 0 1px var(--color-field-line);
+  --shadow-nav-on: inset 3px 0 0 var(--color-accent);
+  --shadow-login-box: 0 0 0 1px rgba(0, 0, 0, 0.22), 0 12px 32px rgba(0, 0, 0, 0.3);
+  --font-sans: 'Segoe UI', 'Inter Variable', 'Inter', system-ui, Roboto, Arial, sans-serif;
+  --font-size-base: 12px;
+  --card-head-bar-w: 0px;
+  --card-head-size: 12px;
+  --card-head-weight: 600;
+  --card-head-transform: none;
+  --card-stripe: 2px;
+  --btn-hover-filter: none;
+  --shadow-btn-active: none;
+  --shadow-tab: none;
+  --tab-gap: 0px;
+  --tab-inset-top: 0px;
+  --tabs-pad: 6px;
+  --subtabs-line-w: 1px;
+  --subtabs-gap: 0px;
+  --subtabs-pad: 0px;
+  --shadow-subtab: none;
+  --subtab-inset-top: 0px;
+  --subtab-on-overlap: 1px;
+  --cardtabs-pad: 6px;
+  --cardtabs-gap: 0px;
+  --shadow-cardtab: none;
+  --shadow-cardtab-on: inset 0 2px 0 var(--color-accent);
+  --cardtab-inset-top: 0px;
+  --cardtab-on-overlap: 1px;
+  --cardtab-bar-w: 0px;
+  --cardtab-transform: none;
+  --placeholder-color: #767676;
+  --preview-logo-dark-ink: block;
+  --preview-logo-light-ink: none;
+  --dialog-line-w: 1px;
+  --dialog-head-bar-w: 0px;
+  --dialog-head-size: 13px;
+  --dialog-head-pad: 0.5rem 0.75rem;
+  --toast-head-mix: 0%;
+  --toast-line-w: 1px;
+  --toast-bar-w: 3px;
+  --logo-plate-pad: 0px;
+  --header-logo-dark-ink: none;
+  --header-logo-light-ink: block;
+  --login-logo-dark-ink: block;
+  --login-logo-light-ink: none;
+  /* JSON in the response viewer */
+  --json-key: #8e1a10;
+  --json-str: #004a9f;
+  --json-num: #005c25;
+  --json-bool: #623497;
+  --json-null: #505050;
+  --r: 0px;
+  --r-card: 0px;
+  --r-dialog: 0px;
+}
+
+/* the navigation pane one tone off the white panels */
+:root[data-theme='windows-10'] .side {
+  background-color: #f2f2f2;
+}
+/* controls inside the blue title bar keep light ink and a white focus ring */
+:root[data-theme='windows-10'] .app-header {
+  --color-focus: #ffffff;
+}
+:root[data-theme='windows-10'] .app-header .btn-ghost {
+  color: #ffffff;
+}
+:root[data-theme='windows-10'] .app-header .btn-ghost:hover {
+  background-color: #003f6e;
+}
+
+/* header icon buttons: the hover ink is the accent, which is dark on this bar; they turn white instead */
+:root[data-theme='windows-10'] .app-header .hdr-icon:hover,
+:root[data-theme='windows-10'] .app-header .hdr-icon[aria-expanded='true'] {
+  color: #ffffff;
+}
+
+/* empty state: the icon of its button takes the button's ink (the recipe paints every icon in the accent) */
+:root[data-theme='windows-10'] .empty .btn svg {
+  color: inherit;
+  opacity: 1;
+}
+
+/* the avatar of the header: the header bar's colour is only a line in this theme, so it takes its own pair */
+:root[data-theme='windows-10'] .user-btn .user-av {
+  background: #ffffff;
+  color: #00538f;
+}

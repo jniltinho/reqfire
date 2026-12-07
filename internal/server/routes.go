@@ -41,10 +41,23 @@ func (srv *Server) routes() {
 			s.Logout(t)
 			s.CloseRealtime(service.SessionKey(t), "signed out")
 		}
+		// signing out in the desktop window also ends its being remembered
 		srv.cookie(c, "", -1)
+		if srv.desktop != nil && srv.desktop.window(c.Request()) {
+			if err := s.ForgetWindow(principal(c).UserID); err != nil {
+				return fmt.Errorf("signed out, but the window may still open signed in: %w", err)
+			}
+		}
 		return c.NoContent(http.StatusNoContent)
 	})
-	srv.add("GET", "/auth/me", permSelf, "auth.me", func(c *echo.Context) error { return c.JSON(200, srv.me(c.Get("user").(*model.User))) })
+	srv.add("GET", "/auth/me", permSelf, "auth.me", func(c *echo.Context) error {
+		v := srv.me(c.Get("user").(*model.User))
+		// the desktop window, started while the administrator password is still the generated one, must choose it
+		if t, _ := c.Get("token").(string); srv.desktop != nil && srv.desktop.window(c.Request()) {
+			v.Setup = srv.desktop.isSetup(t)
+		}
+		return c.JSON(200, v)
+	})
 	srv.add("POST", "/auth/password", permSelf, "auth.password", func(c *echo.Context) error {
 		var in struct{ Current, Password string }
 		if err := c.Bind(&in); err != nil {
@@ -59,6 +72,13 @@ func (srv *Server) routes() {
 			return err
 		}
 		return noContent(c, s.SetLang(principal(c).UserID, in.Lang))
+	})
+	srv.add("PUT", "/auth/theme", permSelf, "auth.theme", func(c *echo.Context) error {
+		var in struct{ Theme string }
+		if err := c.Bind(&in); err != nil {
+			return err
+		}
+		return noContent(c, s.SetTheme(principal(c).UserID, in.Theme))
 	})
 	srv.add("GET", "/tokens", permSelf, "token.list", func(c *echo.Context) error { return c.JSON(200, s.Tokens(principal(c).UserID)) })
 	srv.add("POST", "/tokens", permSelf, "token.create", func(c *echo.Context) error {
@@ -595,8 +615,7 @@ func (srv *Server) routes() {
 			}
 		}
 		return c.JSON(200, map[string]any{"presets": presets, "max_agents": limit, "version": Version,
-			"rate_presets": engine.RatePresets, "max_rate": engine.MaxRate, "profiles": plan.ProfileNames(),
-			"queue": map[bool]string{true: "redis", false: "in-process"}[srv.Cfg.Queued()]})
+			"rate_presets": engine.RatePresets, "max_rate": engine.MaxRate, "profiles": plan.ProfileNames()})
 	})
 }
 
@@ -709,7 +728,7 @@ func noContent(c *echo.Context, err error) error {
 }
 
 func (srv *Server) cookie(c *echo.Context, value string, maxAge int) {
-	c.SetCookie(&http.Cookie{Name: cookieName, Value: value, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode,
+	c.SetCookie(&http.Cookie{Name: srv.cookieName, Value: value, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode,
 		Secure: srv.Cfg.SecureCookie, MaxAge: maxAge})
 }
 
@@ -719,8 +738,10 @@ type meView struct {
 	FullName string   `json:"full_name"`
 	Role     string   `json:"role"`
 	Lang     string   `json:"lang"`
+	Theme    string   `json:"theme,omitempty"`
 	Perms    []string `json:"perms"`
 	Version  string   `json:"version"`
+	Setup    bool     `json:"setup,omitempty"`
 }
 
 func (srv *Server) me(u *model.User) meView {
@@ -728,11 +749,14 @@ func (srv *Server) me(u *model.User) meView {
 	if lang == "" {
 		lang = srv.S.Settings().DefaultLang
 	}
-	return meView{u.ID, u.Username, u.FullName, u.Role, lang, rolePerms[u.Role], Version}
+	return meView{ID: u.ID, Username: u.Username, FullName: u.FullName, Role: u.Role, Lang: lang, Theme: u.Theme, Perms: rolePerms[u.Role], Version: Version}
 }
 
 func (srv *Server) login(c *echo.Context) error {
-	var in struct{ Username, Password string }
+	var in struct {
+		Username, Password string
+		Remember           bool // desktop window only: open signed in from now on
+	}
 	if err := c.Bind(&in); err != nil {
 		return err
 	}
@@ -740,24 +764,23 @@ func (srv *Server) login(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
+	srv.rememberWindow(c, u, in.Remember)
 	srv.cookie(c, token, 0)
 	return c.JSON(http.StatusOK, srv.me(u))
 }
 
-// health is healthy with the database readable and something to execute the queued runs.
+// health is healthy with the database readable: the runs execute in this same process.
 func (srv *Server) health(c *echo.Context) error {
 	st := srv.S.Settings()
 	cause := ""
 	if db, err := srv.S.DB.DB(); err != nil || db.Ping() != nil {
 		cause = "database"
-	} else if srv.S.Queue == nil {
-		cause = "queue"
-	} else if up, err := srv.S.Queue.WorkerAlive(); err != nil {
-		cause = "redis"
-	} else if !up {
-		cause = "worker"
 	}
-	body := map[string]string{"status": "ok", "version": Version, "name": st.AppName, "lang": st.DefaultLang}
+	body := map[string]any{"status": "ok", "version": Version, "name": st.AppName, "lang": st.DefaultLang}
+	// only the window's own listener is told so: a browser of the network gets the plain web console
+	if srv.desktop != nil && srv.desktop.window(c.Request()) {
+		body["desktop"] = true
+	}
 	if cause != "" {
 		body["status"], body["cause"] = "unhealthy", cause
 		return c.JSON(http.StatusServiceUnavailable, body)

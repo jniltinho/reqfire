@@ -1,27 +1,45 @@
 <script setup>
-// Sign-in: a card 10% of the window height below the top, over the navy band of the brand.
-import { ref } from 'vue'
-import { Activity, Eye, EyeOff, Gauge, KeyRound, LogIn, Timer, User, Waves } from 'lucide-vue-next'
+// Sign-in: a card 10% of the window height below the top, over the navy band of the brand. In the desktop window
+// the same card asks for the administrator password to be chosen, while it is still the generated one (setup).
+import { computed, ref } from 'vue'
+import { Activity, Eye, EyeOff, Gauge, KeyRound, LogIn, Save, Timer, User, Waves } from 'lucide-vue-next'
 import { api, session } from '../api'
 import { t, setLang } from '../i18n'
+import { fieldErr } from '../format'
 import PrefMenus from '../components/PrefMenus.vue'
 
-defineProps({ appName: String })
+const props = defineProps({ appName: String, setup: Boolean })
 const emit = defineEmits(['done'])
 const username = ref('')
 const password = ref('')
+const confirm = ref('')
 const show = ref(false)
 const busy = ref(false)
 const error = ref('')
+const fields = ref(null)
+// only the desktop window offers to stay signed in: a browser never sees the option
+const desktop = computed(() => !!session.health?.desktop)
+const remember = ref(true)
 
 async function submit() {
-  busy.value = true
   error.value = ''
+  fields.value = null
+  if (props.setup && password.value !== confirm.value) {
+    fields.value = { fields: { confirm: t('The passwords differ') } }
+    return
+  }
+  busy.value = true
   try {
-    session.user = await api.post('/auth/login', { username: username.value, password: password.value })
+    const keep = desktop.value && remember.value
+    if (props.setup) await api.post('/auth/setup', { password: password.value, remember: keep })
+    else session.user = await api.post('/auth/login', { username: username.value, password: password.value, remember: keep })
     emit('done')
   } catch (e) {
-    error.value = e.status === 401 ? t('Invalid username or password') : e.message
+    fields.value = e
+    if (fieldErr(e, 'password')) return
+    error.value = e.status === 401 && !props.setup ? t('Invalid username or password') : e.message
+    // the password was chosen somewhere else meanwhile: this session is over, the sign-in page takes its place
+    if (props.setup && (e.status === 409 || e.status === 403)) emit('done')
   } finally {
     busy.value = false
   }
@@ -47,26 +65,57 @@ async function submit() {
       </div>
 
       <form class="login-card" @submit.prevent="submit">
-        <h1 class="text-[15px] font-semibold text-fg-strong">{{ t('Sign in to the console') }}</h1>
+        <h1 class="text-[15px] font-semibold text-fg-strong">
+          {{ setup ? t('Choose the administrator password') : t('Sign in to the console') }}
+        </h1>
+        <p v-if="setup" class="hint">
+          {{ t('Choose the password of the administrator account. You sign in with it from now on.') }}
+        </p>
         <div>
           <label class="lbl" for="u">{{ t('Username') }}</label>
           <div class="login-field">
             <User :size="15" />
-            <input id="u" v-model="username" class="inp" autocomplete="username" autofocus required />
+            <input v-if="setup" id="u" :value="session.user?.username" class="inp" autocomplete="username" readonly />
+            <input v-else id="u" v-model="username" class="inp" autocomplete="username" autofocus required />
           </div>
         </div>
         <div>
-          <label class="lbl" for="p">{{ t('Password') }}</label>
+          <label class="lbl" for="p">{{ setup ? t('New password') : t('Password') }}</label>
           <div class="login-field">
             <KeyRound :size="15" />
-            <input id="p" v-model="password" class="inp" :type="show ? 'text' : 'password'" autocomplete="current-password" required />
+            <input
+              id="p"
+              v-model="password"
+              class="inp"
+              :type="show ? 'text' : 'password'"
+              :autocomplete="setup ? 'new-password' : 'current-password'"
+              :autofocus="setup"
+              :aria-describedby="setup ? 'p-hint' : undefined"
+              required
+            />
             <button type="button" class="login-eye" :aria-label="show ? t('Hide password') : t('Show password')" @click="show = !show">
               <EyeOff v-if="show" :size="15" /><Eye v-else :size="15" />
             </button>
           </div>
+          <p v-if="setup" id="p-hint" class="hint">{{ t('At least 8 characters') }}</p>
+          <p v-if="fieldErr(fields, 'password')" class="err-text" role="alert">{{ fieldErr(fields, 'password') }}</p>
         </div>
-        <p v-if="error" class="login-error">{{ error }}</p>
-        <button class="login-btn" :disabled="busy"><LogIn :size="15" />{{ busy ? t('Please wait…') : t('Sign in') }}</button>
+        <div v-if="setup">
+          <label class="lbl" for="p2">{{ t('Repeat the new password') }}</label>
+          <div class="login-field">
+            <KeyRound :size="15" />
+            <input id="p2" v-model="confirm" class="inp" :type="show ? 'text' : 'password'" autocomplete="new-password" required />
+          </div>
+          <p v-if="fieldErr(fields, 'confirm')" class="err-text" role="alert">{{ fieldErr(fields, 'confirm') }}</p>
+        </div>
+        <label v-if="desktop" class="flex items-center gap-2 text-[12px]">
+          <input v-model="remember" type="checkbox" />{{ t('Keep me signed in on this computer') }}
+        </label>
+        <p v-if="error" class="login-error" role="alert">{{ error }}</p>
+        <button class="login-btn" :disabled="busy">
+          <Save v-if="setup" :size="15" /><LogIn v-else :size="15" />
+          {{ busy ? t('Please wait…') : setup ? t('Save and continue') : t('Sign in') }}
+        </button>
         <ul class="login-feats">
           <li><Gauge :size="13" />{{ t('10 to 500 agents per level') }}</li>
           <li><Timer :size="13" />{{ t('p50, p95, p99 and jitter') }}</li>

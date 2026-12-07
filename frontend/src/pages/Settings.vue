@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { CheckCircle2, Download, Globe, Pencil, Plus, Save, ScrollText, SearchCheck, Trash2, Upload, Wifi } from 'lucide-vue-next'
-import { api, can, download } from '../api'
+import { api, can, download, session } from '../api'
 import { t } from '../i18n'
 import { ago } from '../format'
 import { toast } from '../toasts'
@@ -11,6 +11,7 @@ import EmptyState from '../components/EmptyState.vue'
 import ConnectionDialog from '../components/dialogs/ConnectionDialog.vue'
 import LogSearchModal from '../components/LogSearchModal.vue'
 import TargetDialog from '../components/dialogs/TargetDialog.vue'
+import NetworkSettings from '../components/NetworkSettings.vue'
 
 const tab = ref('general')
 const st = ref(null)
@@ -133,6 +134,8 @@ const tabs = computed(() => [
   { id: 'report', label: 'Report' },
   { id: 'retention', label: 'Retention' },
   { id: 'backup', label: 'Export / import' },
+  // the desktop window only (a browser, the window's network address included, is not told it is one)
+  ...(admin && session.health?.desktop ? [{ id: 'network', label: 'Network' }] : []),
 ])
 // the error limit is kept as a fraction (0..1) and shown as a percentage
 const abortPct = computed({
@@ -592,6 +595,8 @@ function srvMsg(text) {
         <button class="btn" :disabled="busy"><Save :size="14" />{{ busy ? t('Please wait…') : t('Save') }}</button>
       </div>
     </form>
+
+    <NetworkSettings v-else-if="tab === 'network'" />
 
     <!-- export / import -->
     <div v-else class="card scroll-body page-fill fit-content">

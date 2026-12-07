@@ -1,6 +1,6 @@
 ---
 name: create-release
-description: Create a version tag and a GitHub Release for reqfire (release archives for Linux amd64/arm64 and Windows amd64, and the Docker image on GitHub Packages), with structured release notes. Use when asked to release, tag a version, publish a new version or write release notes.
+description: Create a version tag and a GitHub Release for reqfire (release archives for Linux amd64/arm64 and Windows amd64, the Linux AppImage, and the Docker image on GitHub Packages), with structured release notes. Use when asked to release, tag a version, publish a new version or write release notes.
 ---
 
 # Releasing reqfire
@@ -30,7 +30,12 @@ git fetch origin
 git checkout main
 git pull --ff-only
 make check              # gofmt, vet, frontend lint/format, Go tests — a release never goes out red
+make check-desktop      # Docker: the desktop window opens and signs in; the same binary serves without GTK
 ```
+
+The Windows window is checked by hand before a release that touches `internal/desktop`, `cmd/desktop.go` or the
+Wails version: `desktop/qa/windows/README.md` (a Windows 11 VM with `dockur/windows`; needs `/dev/kvm`). Ask the
+user whether it was run; it is not part of CI.
 
 Never release a tree that contains `base/` (real request payloads and live cookies), `data/`, `data-local/`,
 `config.toml`, `*.key`, `*.pem` or `dist/`:
@@ -85,6 +90,16 @@ Use these sections in this exact order. Omit any section that has no items.
 Write each item for someone who runs the tests, not for someone who reads the diff. Call out, at the top,
 anything an upgrade needs (a new configuration key, a changed default).
 
+The first release with the desktop window (the one after v0.4.0) needs these three upgrade notes at the top:
+
+- **Redis is gone.** Tests run inside `reqfire serve`; the `worker` command no longer exists and the image has one
+  process. `redis_addr`, `redis_password`, `REQFIRE_REDIS_ADDR` and `REQFIRE_REDIS_PASSWORD` are ignored (one
+  warning at start); remove them, the `worker` service and the Redis service from your own compose or unit files.
+  Runs that were waiting are kept and start after the upgrade; `./data/redis` can be deleted.
+- **Everyone signs in once more**: the session cookie was renamed to `reqfire_session`.
+- **The Linux amd64 binary needs glibc** (it has the desktop window): on Alpine use the container image, or build
+  without the `desktop` tag. Linux arm64 and the image stay static.
+
 ### 3. Create an annotated tag
 
 ```bash
@@ -103,10 +118,11 @@ git push origin $NEXT
 2. run `make check`;
 3. build the archives inside Docker (`make dist`, which is `Dockerfile.build`):
    `reqfire_X.Y.Z_linux_amd64.tar.gz`, `reqfire_X.Y.Z_linux_arm64.tar.gz`, `reqfire_X.Y.Z_windows_amd64.zip`,
-   `checksums.txt`;
-4. create the GitHub Release and attach the four files.
+   `reqfire-X.Y.Z-x86_64.AppImage`, `checksums.txt` (Linux amd64, the AppImage and Windows have the desktop
+   window; Linux arm64 does not);
+4. create the GitHub Release and attach the five files.
 
-`docker.yml` will build the all-in-one image for `linux/amd64` and `linux/arm64` and push it to GitHub Packages:
+`docker.yml` will build the container image (one process, `reqfire serve`; no desktop window) for `linux/amd64` and `linux/arm64` and push it to GitHub Packages:
 `ghcr.io/jniltinho/reqfire:X.Y.Z`, `:X.Y` and `:latest` (stable tags only).
 
 ### 5. Monitor CI
@@ -180,7 +196,7 @@ docker run --rm ghcr.io/jniltinho/reqfire:${NEXT#v} reqfire version
 Check:
 
 - the title matches `$NEXT` and the structured sections are present;
-- four assets are attached: two `.tar.gz`, one `.zip` and `checksums.txt`;
+- five assets are attached: two `.tar.gz`, one `.zip`, one `.AppImage` and `checksums.txt`;
 - the image exists under Packages and `reqfire version` prints `$NEXT`;
 - the Full Changelog link points to the correct range.
 
@@ -214,6 +230,7 @@ gh release view $NEXT
 |---|---|
 | `linux/amd64` and `linux/arm64` archives (`.tar.gz`) | ✅ `release.yml`, built by `Dockerfile.build` |
 | `windows/amd64` archive (`.zip`) | ✅ `release.yml`, built by `Dockerfile.build` |
+| `reqfire-X.Y.Z-x86_64.AppImage` (desktop window; uses the system's GTK 4 and WebKitGTK 6.0) | ✅ `release.yml`, built by `Dockerfile.build` |
 | `checksums.txt` (SHA-256) | ✅ |
 | Docker image `linux/amd64` + `linux/arm64` on GitHub Packages | ✅ `docker.yml` |
 | `.deb` / `.rpm` packages | ❌ Not implemented |

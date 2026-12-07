@@ -6,6 +6,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"path/filepath"
 	"runtime"
 	"time"
 
@@ -16,7 +17,7 @@ import (
 
 func init() {
 	root.AddCommand(&cobra.Command{
-		Use: "healthcheck", Short: "Exit 0 when the console, the database and the queue are up",
+		Use: "healthcheck", Short: "Exit 0 when the console and its database are up",
 		RunE: func(*cobra.Command, []string) error {
 			cfg, err := loadConfig()
 			if err != nil {
@@ -39,10 +40,23 @@ func init() {
 			return nil
 		},
 	})
-	root.AddCommand(&cobra.Command{
+	var paths bool
+	version := &cobra.Command{
 		Use: "version", Short: "Print the version",
-		Run: func(*cobra.Command, []string) {
+		RunE: func(*cobra.Command, []string) error {
 			fmt.Printf("reqfire %s %s/%s %s\n", server.Version, runtime.GOOS, runtime.GOARCH, runtime.Version())
+			if !paths {
+				return nil
+			}
+			cfg, err := loadConfig()
+			if err != nil {
+				return err
+			}
+			dir, _ := filepath.Abs(cfg.DataDir)
+			fmt.Printf("data directory: %s\ndatabase:       %s\n", dir, filepath.Join(dir, filepath.Base(cfg.DBPath())))
+			return nil
 		},
-	})
+	}
+	version.Flags().BoolVar(&paths, "paths", false, "also print the data directory in use")
+	root.AddCommand(version)
 }

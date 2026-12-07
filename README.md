@@ -15,8 +15,8 @@
 
 # Reqfire (`reqfire`)
 
-**Load tests and an API client for HTTP APIs, in one Go binary — from the command line or a web console. Send a
-request like Postman or HTTPie, then load it: latency, jitter, pass/fail criteria, server-log correlation and PDF/CSV
+**Load tests and an API client for HTTP APIs, in one Go binary — a desktop app, a web console and a command line.
+Send a request like Postman or HTTPie, then load it: latency, jitter, pass/fail criteria, server-log correlation and PDF/CSV
 reports.**
 
 One Go binary with the console embedded. Register the requests you want to test, choose how many simultaneous users and for how
@@ -48,7 +48,23 @@ long, and get a verdict: **PASSED** or **FAILED** against the limits you set.
 
 ## 🚀 Quick start
 
-### Docker (console + worker + Redis in one container)
+### Desktop (Linux and Windows)
+
+Download the file of your system from the [latest release](https://github.com/jniltinho/reqfire/releases/latest)
+and start it with no command: the console opens in its own window, serving this machine only. The first start asks
+you to choose the administrator password; Settings → Network can serve the console to the local network.
+
+| System | File | Start |
+|---|---|---|
+| Linux x86-64 | `reqfire-<version>-x86_64.AppImage` | `chmod +x reqfire-*.AppImage && ./reqfire-*.AppImage` |
+| Linux x86-64 | `reqfire_<version>_linux_amd64.tar.gz` | `./reqfire` |
+| Windows 10/11 | `reqfire_<version>_windows_amd64.zip` | double-click `reqfire.exe` |
+
+On Linux the window uses the system's GTK 4 and WebKitGTK 6.0 (`sudo apt install libgtk-4-1 libwebkitgtk-6.0-4`);
+on Windows, the WebView2 that Windows 11 already has. More, and where the data is kept:
+[docs/en/desktop.md](docs/en/desktop.md).
+
+### Docker (a console for the team)
 
 ```bash
 docker run -d --name reqfire -p 127.0.0.1:8080:8080 -v reqfire-data:/data ghcr.io/jniltinho/reqfire:latest
@@ -58,11 +74,11 @@ docker exec reqfire cat /data/admin-password.txt     # the generated password of
 Open <http://localhost:8080> and sign in as `admin`. Or use [`docker-compose.yaml`](docker-compose.yaml):
 `docker compose up -d`.
 
-### Binary (Linux or Windows)
+### Binary as a server (Linux or Windows)
 
-Download the archive of your system from the [latest release](https://github.com/jniltinho/reqfire/releases/latest)
-(`linux_amd64`, `linux_arm64`, `windows_amd64`) and check it against `checksums.txt`. Without Redis the console
-runs the tests inside its own process:
+The same file is the web console and the command line: download the archive of your system from the
+[latest release](https://github.com/jniltinho/reqfire/releases/latest) (`linux_amd64`, `linux_arm64`,
+`windows_amd64`) and check it against `checksums.txt`. One process serves the console and runs the tests:
 
 ```bash
 tar -xzf reqfire_*_linux_amd64.tar.gz
@@ -106,7 +122,7 @@ reqfire http POST api.example.org/users name=ana age:=30 X-Trace:7   # one manua
 reqfire collection run Shop --env staging                            # a collection once, exit 1 on a failed check
 ```
 
-`reqfire --help` lists every command: `serve`, `worker`, `run`, `probe`, `http`, `collection`, `scenario`, `plan`, `runs`, `report`,
+`reqfire --help` lists every command: `desktop`, `serve`, `run`, `probe`, `http`, `collection`, `scenario`, `plan`, `runs`, `report`,
 `user`, `token`, `target`, `conn`, `seed`, `mock`, `healthcheck`, `version`. Rate mode, profiles, PDFs, JUnit and
 Prometheus: [docs/en/rate-ci-and-metrics.md](docs/en/rate-ci-and-metrics.md). `http` and `collection`:
 [docs/en/api-client.md](docs/en/api-client.md#9-command-line-http-and-collection).
@@ -119,9 +135,7 @@ log connections, limits, defaults, report branding) is edited in **Settings**.
 | Variable | Default | Meaning |
 |---|---|---|
 | `REQFIRE_ADDR` | `127.0.0.1:8080` | Listen address of the console. |
-| `REQFIRE_DATA_DIR` | `data` | SQLite database, encryption key and generated files. |
-| `REQFIRE_REDIS_ADDR` | — | Redis for the queue and the separate `worker` (the container). Empty: tests run inside `serve`. |
-| `REQFIRE_REDIS_PASSWORD` | — | Redis password. |
+| `REQFIRE_DATA_DIR` | `./data` if it exists, else your user's folder | SQLite database, encryption key and generated files. `reqfire version --paths` prints it. |
 | `REQFIRE_SECRET_KEY_FILE` | `<data>/reqfire.key` | Key that encrypts the stored secrets. Back it up with the database. |
 | `REQFIRE_ADMIN_PASSWORD` | generated | First start only: password of `admin`. |
 | `REQFIRE_SESSION_HOURS` | `12` | Session length. |
@@ -129,16 +143,22 @@ log connections, limits, defaults, report branding) is edited in **Settings**.
 | `REQFIRE_LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error`. |
 | `REQFIRE_TOKEN` | — | API token for the CLI `--server` mode. |
 
+The user's folder is `~/.local/share/reqfire` on Linux (`$XDG_DATA_HOME/reqfire`) and `%LocalAppData%\reqfire` on
+Windows. Upgrading from 0.4 or earlier: Redis and the `worker` command are gone (tests run inside `serve`, and the
+container has one process); `REQFIRE_REDIS_ADDR` and `REQFIRE_REDIS_PASSWORD` are ignored and can be removed.
+
 ## 🛠️ Build from source
 
 Needs Go 1.27 and Node 24 (or only Docker for `make dist`).
 
 ```bash
 make deps          # Go modules and frontend packages
-make build-prod    # frontend + bin/reqfire with the console embedded
+make build-prod    # frontend + bin/reqfire with the console embedded (no desktop window, static)
+make build-desktop # bin/reqfire with the desktop window (Linux amd64)
 make check         # gofmt, vet, frontend lint/format, Go tests
-make dist          # release archives in dist/ (Linux amd64/arm64, Windows amd64), inside Docker
-make docker        # the all-in-one image
+make check-desktop # the window opens and signs in, inside Docker (GTK, WebKitGTK, a virtual display)
+make dist          # release archives and the AppImage in dist/ (Linux amd64/arm64, Windows amd64), inside Docker
+make docker        # the container image
 ```
 
 Releases are made by pushing a `vX.Y.Z` tag: [`release.yml`](.github/workflows/release.yml) attaches the archives

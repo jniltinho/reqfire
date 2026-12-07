@@ -1,8 +1,10 @@
 # syntax=docker/dockerfile:1
 # Builds the release archives with nothing but Docker on the machine (no Go, no Node):
 #
-#   make dist  →  dist/reqfire_<version>_linux_{amd64,arm64}.tar.gz, dist/reqfire_<version>_windows_amd64.zip
-#                 and dist/checksums.txt
+#   make dist  →  dist/reqfire_<version>_linux_{amd64,arm64}.tar.gz, dist/reqfire_<version>_windows_amd64.zip,
+#                 dist/reqfire-<version>-x86_64.AppImage and dist/checksums.txt
+#
+# The Linux amd64 and Windows binaries have the desktop window compiled in (no CGO either way); arm64 does not.
 #
 # which is: docker build -f Dockerfile.build --build-arg VERSION=<version> --output dist .
 
@@ -14,14 +16,17 @@ COPY frontend/ ./
 RUN mkdir -p ../web/dist && npx vp build
 
 FROM golang:1.27-bookworm AS build
-RUN apt-get update && apt-get install -y --no-install-recommends zip && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends zip squashfs-tools && rm -rf /var/lib/apt/lists/*
+# the AppImage runtime (the small program at the head of every AppImage), a dated release pinned by its checksum
+ADD --checksum=sha256:2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d \
+    https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64 /opt/appimage-runtime
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 COPY --from=frontend /src/web/dist ./web/dist
 ARG VERSION=dev
-RUN make archives VERSION=${VERSION}
+RUN make archives VERSION=${VERSION} APPIMAGE_RUNTIME=/opt/appimage-runtime
 
 # only the archives leave the build
 FROM scratch

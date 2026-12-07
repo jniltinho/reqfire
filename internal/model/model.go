@@ -30,11 +30,14 @@ const (
 
 // User is a console account.
 type User struct {
-	ID           uint       `gorm:"primaryKey" json:"id"`
-	Username     string     `gorm:"uniqueIndex;not null" json:"username"`
-	FullName     string     `json:"full_name"`
-	Role         string     `gorm:"not null" json:"role"`
-	Lang         string     `json:"lang"`
+	ID       uint   `gorm:"primaryKey" json:"id"`
+	Username string `gorm:"uniqueIndex;not null" json:"username"`
+	FullName string `json:"full_name"`
+	Role     string `gorm:"not null" json:"role"`
+	Lang     string `json:"lang"`
+	// Theme is the look the user picked for the console, as the page writes it ("navy", "navy:flat"). It is kept on
+	// the account because the desktop window has no browser storage that outlives it.
+	Theme        string     `json:"theme"`
 	Enabled      bool       `gorm:"not null" json:"enabled"`
 	PasswordHash string     `json:"-"`
 	CreatedAt    time.Time  `json:"created_at"`

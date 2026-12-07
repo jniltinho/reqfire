@@ -1,0 +1,307 @@
+/* "Purple Light" theme (light), after the "Purple" theme of Insomnia: white panes on a lavender page (#f3f2fa), grey
+ * text, a purple sidebar with white links, purple primary actions and dialog titles, and violet #6030bf links. The
+ * sidebar and the filled buttons use #564ba3, a shade darker than Insomnia's #695eb8 (white on it is 5.4:1), so white
+ * text is WCAG AAA (7:1); #695eb8 stays on the bars and marks. System typeface, 3px corners.
+ *
+ * Colour values come from Insomnia (https://github.com/Kong/insomnia, packages/insomnia/src/plugins/themes/purple.ts
+ * and the base theme in packages/insomnia/src/ui/plugins/misc.ts), Copyright Kong Inc., licensed under the Apache
+ * License 2.0 (http://www.apache.org/licenses/LICENSE-2.0); some are changed here for contrast. Insomnia is a
+ * trademark of Kong Inc.; this theme is not affiliated with it.
+ * Only role values and recipe parameters of the contract in style.css, plus the side-* hooks. */
+
+/* palette: page #f3f2fa, panes #ffffff / #f8f7fc / #eeecf8, lines #cfcbe3, text #444444, purple #564ba3 / #695eb8 */
+:root[data-theme='purple-light'] {
+  --color-fg: #444444;
+  --color-on-page: #444444;
+  --color-fg-strong: #222222;
+  --color-fg-muted: #505050;
+  --color-fg-subtle: #505050;
+  --color-link: #6030bf;
+  --color-link-hover: #48228f;
+  --color-page: #f3f2fa;
+  --color-page-dots: transparent;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8f7fc;
+  --color-surface-3: #eeecf8;
+  --color-row-alt: #faf9fd;
+  --color-row-hover: #f0eef9;
+  --color-line: #cfcbe3;
+  --color-line-soft: #e4e1f0;
+  --color-field: #ffffff;
+  --color-on-field: #333333;
+  --color-field-line: #8a86a3;
+  --color-field-focus: #6030bf;
+  --color-check-line: #757191;
+  --color-autofill: #333333;
+  --color-action: #564ba3;
+  --color-action-top: #564ba3;
+  --color-action-line: #564ba3;
+  --color-on-action: #ffffff;
+  --color-action-2: #eeecf8;
+  --color-action-2-top: #eeecf8;
+  --color-action-2-line: #b9b4d6;
+  --color-action-2-hover-line: #564ba3;
+  --color-on-action-2: #3b3380;
+  --color-danger: #a8201f;
+  --color-danger-top: #a8201f;
+  --color-danger-line: #a8201f;
+  --color-on-danger: #ffffff;
+  --color-brand-action: #564ba3;
+  --color-brand-action-top: #564ba3;
+  --color-brand-action-hover: #473d8f;
+  --color-on-brand-action: #ffffff;
+  --color-accent: #695eb8;
+  --color-accent-strong: #564ba3;
+  --color-selection: #e6e0ff;
+  --color-on-selection: #2d2466;
+  --color-focus: #6030bf;
+  --color-ok: #2a6100;
+  --color-err: #981b1a;
+  --color-warn: #7a4300;
+  --color-ok-fill: #75ba24;
+  --color-err-fill: #a8201f;
+  --color-warn-fill: #ec8702;
+  --color-on-ok-fill: #0f1f00;
+  --color-on-err-fill: #ffffff;
+  --color-on-warn-fill: #1f1000;
+  --color-on-neutral-fill: #ffffff;
+  --color-on-strong-fill: #ffffff;
+  --color-on-toast: #ffffff;
+  --color-on-toast-warn: #1f1000;
+  --color-err-soft: #fbe6e6;
+  --color-on-err-soft: #8a1a19;
+  --color-neutral-fill: #595959;
+  --color-strong-fill: #564ba3;
+  --color-ok-soft: #e6f3d8;
+  --color-on-ok-soft: #245200;
+  --color-warn-soft: #fdf0d9;
+  --color-on-warn-soft: #6b3b00;
+  --color-toast-ok: #2a6100;
+  --color-toast-err: #a8201f;
+  --color-toast-warn: #ec8702;
+  --color-header-top: #ffffff;
+  --color-header: #ffffff;
+  --color-on-header: #333333;
+  --color-on-header-muted: #505050;
+  --color-on-header-subtle: #505050;
+  --color-header-ctl-line: rgba(68, 68, 68, 0.28);
+  --color-header-bar: #695eb8;
+  --color-header-link: #6030bf;
+  --color-header-link-hover: #48228f;
+  --color-tabs-top: #f8f7fc;
+  --color-tabs: #f8f7fc;
+  --color-tab: #f8f7fc;
+  --color-on-tab: #505050;
+  --color-tab-hover: #eeecf8;
+  --color-on-tab-hover: #222222;
+  --color-tab-divider: transparent;
+  --color-on-tab-aux: #505050;
+  --color-on-tab-aux-hover: #222222;
+  --color-tab-on-top: #ffffff;
+  --color-tab-on: #ffffff;
+  --color-on-tab-on: #222222;
+  --color-tab-on-icon: #695eb8;
+  --color-footer-top: #f8f7fc;
+  --color-footer: #f8f7fc;
+  --color-footer-bar: #cfcbe3;
+  --color-on-footer: #505050;
+  --color-footer-strong: #333333;
+  /* the current sidebar item, on the purple sidebar: a deeper purple with a light bar (white 11:1) */
+  --color-nav-on: #3a3080;
+  --color-on-nav-on: #ffffff;
+  --color-nav-on-line: transparent;
+  --color-card-head-top: #f8f7fc;
+  --color-card-head: #f8f7fc;
+  --color-card-head-bar: #695eb8;
+  --color-on-card-head: #333333;
+  --color-table-head-top: #eeecf8;
+  --color-table-head: #eeecf8;
+  --color-on-table-head: #333333;
+  --color-dialog-line: #8a86a3;
+  --color-on-dialog: #444444;
+  --color-dialog-head-top: #564ba3;
+  --color-dialog-head: #564ba3;
+  --color-dialog-head-bar: #d9ccff;
+  --color-on-dialog-head: #ffffff;
+  --color-backdrop: rgba(45, 36, 102, 0.4);
+  --color-pop-line: #8a86a3;
+  --color-tooltip: #2d2466;
+  --color-on-tooltip: #ffffff;
+  --color-tooltip-bar: #d9ccff;
+  --color-on-pop: #444444;
+  --color-on-selection-muted: #40377f;
+  --color-card-hover-line: #564ba3;
+  --color-subtab-line: #cfcbe3;
+  --color-cardtabs: #ffffff;
+  --color-cardtabs-line: #cfcbe3;
+  --color-cardtab: #ffffff;
+  --color-on-cardtab: #505050;
+  --color-cardtab-hover: #f0eef9;
+  --color-cardtab-on: #ffffff;
+  --color-on-cardtab-on: #222222;
+  --color-cardtab-bar: #695eb8;
+  --color-subtab: #ffffff;
+  --color-on-subtab: #505050;
+  --color-subtab-hover: #f0eef9;
+  --color-subtab-on: #ffffff;
+  --color-on-subtab-on: #222222;
+  --color-chart-1: #564ba3;
+  --color-decor-ok: #75ba24;
+  --color-decor-err: #e15251;
+  --color-decor-warn: #ec8702;
+  --color-decor-muted: #a09cb8;
+  --color-decor-strong: #695eb8;
+  --color-scroll-thumb: #b9b4d6;
+  --color-scroll-track: #f3f2fa;
+  --color-login-page: #564ba3;
+  --color-login-box: #ffffff;
+  --color-login-box-line: #cfcbe3;
+  --color-login-box-bar: #695eb8;
+  --color-on-login-box: #444444;
+  --color-on-login-box-strong: #222222;
+  --color-on-login-box-muted: #505050;
+  --color-on-login-box-faint: #505050;
+  --color-login-title: #3b3380;
+  --color-login-field-line: #8a86a3;
+  --color-login-focus: rgba(96, 48, 191, 0.4);
+  --color-logo-plate: transparent;
+  --bg-page: none;
+  --bg-header: none;
+  --bg-tabs: none;
+  --bg-tab-on: none;
+  --bg-action: linear-gradient(var(--color-action) 0%, var(--color-action) 100%);
+  --bg-action-hover: linear-gradient(var(--color-brand-action-hover) 0%, var(--color-brand-action-hover) 100%);
+  --bg-action-2: linear-gradient(var(--color-action-2) 0%, var(--color-action-2) 100%);
+  --bg-danger: linear-gradient(var(--color-danger) 0%, var(--color-danger) 100%);
+  --bg-brand-action: linear-gradient(var(--color-brand-action) 0%, var(--color-brand-action) 100%);
+  --bg-table-head: none;
+  --bg-card-head: none;
+  --bg-dialog-head: none;
+  --bg-dialog-foot: none;
+  --bg-footer: none;
+  --bg-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23505050' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-btn: none;
+  --shadow-btn-2: none;
+  --shadow-brand-action: none;
+  --shadow-btn-danger: none;
+  --shadow-field-focus: 0 0 0 2px rgba(96, 48, 191, 0.25);
+  --shadow-invalid: 0 0 0 2px rgba(168, 32, 31, 0.25);
+  --shadow-card: 0 1px 2px rgba(45, 36, 102, 0.08);
+  --shadow-field: none;
+  --shadow-table-head: inset 0 -1px 0 #cfcbe3;
+  --shadow-dialog: 0 12px 32px rgba(45, 36, 102, 0.25);
+  --shadow-pop: 0 6px 16px rgba(45, 36, 102, 0.2);
+  --shadow-tip: 0 3px 10px rgba(45, 36, 102, 0.25);
+  --shadow-app: none;
+  --shadow-tabs: inset 0 -1px #cfcbe3;
+  --shadow-tab-on: inset 0 -2px #695eb8;
+  --shadow-subtab-on: inset 0 -2px #695eb8;
+  --shadow-card-hover: 0 2px 6px rgba(45, 36, 102, 0.16);
+  --shadow-nav-on: inset 3px 0 0 #d9ccff;
+  --shadow-login-box: 0 8px 28px rgba(0, 0, 0, 0.3);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', system-ui, sans-serif;
+  --font-size-base: 13px;
+  --card-head-bar-w: 0px;
+  --card-head-size: 12px;
+  --card-head-weight: 600;
+  --card-head-transform: none;
+  --card-stripe: 2px;
+  --btn-hover-filter: none;
+  --shadow-btn-active: none;
+  --shadow-tab: none;
+  --tab-gap: 0px;
+  --tab-inset-top: 0px;
+  --tabs-pad: 6px;
+  --subtabs-line-w: 1px;
+  --subtabs-gap: 0px;
+  --subtabs-pad: 0px;
+  --shadow-subtab: none;
+  --subtab-inset-top: 0px;
+  --subtab-on-overlap: 1px;
+  --cardtabs-pad: 6px;
+  --cardtabs-gap: 0px;
+  --shadow-cardtab: none;
+  --shadow-cardtab-on: inset 0 -2px #695eb8;
+  --cardtab-inset-top: 0px;
+  --cardtab-on-overlap: 1px;
+  --cardtab-bar-w: 0px;
+  --cardtab-transform: none;
+  --placeholder-color: #757191;
+  --preview-logo-dark-ink: block;
+  --preview-logo-light-ink: none;
+  --dialog-line-w: 1px;
+  --dialog-head-bar-w: 0px;
+  --dialog-head-size: 14px;
+  --dialog-head-pad: 0.75rem 1rem;
+  --toast-head-mix: 0%;
+  --toast-line-w: 1px;
+  --toast-bar-w: 3px;
+  --logo-plate-pad: 0px;
+  --header-logo-dark-ink: block;
+  --header-logo-light-ink: none;
+  --login-logo-dark-ink: block;
+  --login-logo-light-ink: none;
+  /* JSON in the response viewer */
+  --json-key: #6030bf;
+  --json-str: #2a6100;
+  --json-num: #7a4300;
+  --json-bool: #005b9e;
+  --json-null: #a8201f;
+  --r: 3px;
+  --r-card: 4px;
+  --r-dialog: 6px;
+}
+
+/* sidebar: purple, white links, the current item a deeper purple with a light bar; group titles near white */
+:root[data-theme='purple-light'] .side {
+  background-color: #564ba3;
+  border-right-color: #453b8a;
+  color: #ffffff;
+  --color-focus: #ffffff;
+}
+:root[data-theme='purple-light'] .side-title {
+  color: #f4f1ff;
+}
+:root[data-theme='purple-light'] .side-link {
+  color: #ffffff;
+}
+:root[data-theme='purple-light'] .side-link .side-icon {
+  color: #e0d9ff;
+}
+:root[data-theme='purple-light'] .side-link:not(.is-on):hover {
+  background-color: #473d8f;
+  color: #ffffff;
+}
+:root[data-theme='purple-light'] .side-link:not(.is-on):hover .side-icon,
+:root[data-theme='purple-light'] .side-link.is-on .side-icon {
+  color: #ffffff;
+}
+:root[data-theme='purple-light'] .side-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+:root[data-theme='purple-light'] .side ::-webkit-scrollbar-thumb {
+  background-color: #8177c7;
+}
+:root[data-theme='purple-light'] .side-nav {
+  scrollbar-color: #8177c7 transparent;
+}
+
+/* API Client submenu: the guide line in the sidebar's light purple */
+:root[data-theme='purple-light'] .side-sub {
+  border-left-color: #8177c7;
+}
+:root[data-theme='purple-light'] .side-menu {
+  color: #ffffff;
+}
+
+/* flat buttons: no relief, a darker fill on hover */
+:root[data-theme='purple-light'] .btn-ghost:hover {
+  background: var(--color-surface-3);
+}
+
+/* empty state: the icon of its button takes the button's ink (the recipe paints every icon in the accent) */
+:root[data-theme='purple-light'] .empty .btn svg {
+  color: inherit;
+  opacity: 1;
+}

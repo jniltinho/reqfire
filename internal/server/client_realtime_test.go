@@ -56,7 +56,7 @@ type wsClient struct {
 
 func (e *env) ws(t *testing.T, base, session, origin string) (*wsClient, *http.Response, error) {
 	h := http.Header{}
-	h.Set("Cookie", cookieName+"="+session)
+	h.Set("Cookie", sessionCookie+"="+session)
 	if origin != "" {
 		h.Set("Origin", origin)
 	}
@@ -71,6 +71,7 @@ func (e *env) ws(t *testing.T, base, session, origin string) (*wsClient, *http.R
 }
 
 func (w *wsClient) send(v any) {
+	w.t.Helper()
 	b, _ := json.Marshal(v)
 	if err := w.c.Write(context.Background(), websocket.MessageText, b); err != nil {
 		w.t.Fatal(err)
@@ -289,7 +290,7 @@ func TestSSERelay(t *testing.T) {
 	req, _ := http.NewRequestWithContext(ctx, "POST", hs.URL+"/api/client/sse", strings.NewReader(`{"request":{"url":"`+fx.URL+`/hold"}}`))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("X-Requested-With", "x")
-	req.AddCookie(&http.Cookie{Name: cookieName, Value: op})
+	req.AddCookie(&http.Cookie{Name: sessionCookie, Value: op})
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatal(err)

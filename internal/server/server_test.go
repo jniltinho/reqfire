@@ -22,9 +22,10 @@ import (
 )
 
 type env struct {
-	t   *testing.T
-	srv *Server
-	s   *service.Service
+	t      *testing.T
+	srv    *Server
+	s      *service.Service
+	opened []string // what the desktop window asked the system's browser to open
 }
 
 func newEnv(t *testing.T) *env {
@@ -35,6 +36,12 @@ func newEnv(t *testing.T) *env {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Windows does not delete an open file: close the database before the temporary folder goes
+	t.Cleanup(func() {
+		if c, err := db.DB(); err == nil {
+			c.Close()
+		}
+	})
 	box, _ := secret.Load(filepath.Join(dir, "k"), true)
 	s := service.New(db, box, cfg, "web")
 	ctx, cancel := context.WithCancel(context.Background())
@@ -55,7 +62,7 @@ func (e *env) login(user string) string {
 		e.t.Fatalf("login %s: %d %s", user, rec.Code, rec.Body)
 	}
 	for _, c := range rec.Result().Cookies() {
-		if c.Name == cookieName {
+		if c.Name == sessionCookie {
 			return c.Value
 		}
 	}
@@ -75,7 +82,7 @@ func (e *env) do(session, method, path, body string, hdr ...string) *httptest.Re
 		}
 	}
 	if session != "" {
-		req.AddCookie(&http.Cookie{Name: cookieName, Value: session})
+		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: session})
 	}
 	rec := httptest.NewRecorder()
 	e.srv.E.ServeHTTP(rec, req)

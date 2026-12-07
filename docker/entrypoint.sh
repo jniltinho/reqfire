@@ -4,5 +4,5 @@ set -e
 if [ "$#" -gt 0 ]; then
   exec "$@"
 fi
-mkdir -p /data/redis
-exec supervisord -c /etc/reqfire/supervisord.conf
+# exec: the console is the container's main process and gets its stop signal, so a running test is stored
+exec reqfire serve

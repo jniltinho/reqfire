@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Reqfire
+GenericName=API load tests and API client
+GenericName[pt_BR]=Testes de carga e cliente de APIs
+Comment=Load tests and an API client for HTTP APIs
+Comment[pt_BR]=Testes de carga e cliente para APIs HTTP
+Exec=reqfire
+Icon=reqfire
+Terminal=false
+Categories=Development;Network;
+StartupWMClass=io.github.jniltinho.reqfire

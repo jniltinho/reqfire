@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="690" viewBox="0 0 1200 690">
-<title id="title">What happens in a run</title><desc id="subtitle">How the web server, queue and worker coordinate a load test.</desc>
+<title id="title">What happens in a run</title><desc id="subtitle">How the console, its queue and the load engine run a test, all in one process.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#2bb5b8"/></marker></defs>
 <rect width="1200" height="690" fill="#fff"/>
 <g font-family="Inter, Segoe UI, Arial, sans-serif">
 <text x="40" y="42" font-size="20" fill="#1d3a5c" font-weight="700">What happens in a run</text>
-<text x="40" y="68" font-size="13" fill="#4a5a6a">How the web server, queue and worker coordinate a load test.</text>
+<text x="40" y="68" font-size="13" fill="#4a5a6a">How the console, its queue and the load engine run a test, all in one process.</text>
 <path d="M290 142 H324" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M574 142 H608" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M858 142 H892" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
@@ -14,17 +14,17 @@
 <path d="M955 184 V204 H733 V232" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M324 163 H307 V210 H165 V232" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="40" y="100" width="250" height="84" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
-<text x="56" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Browser / API client</text>
-<text x="56" y="151" font-size="13" fill="#4a5a6a">Vue UI or client with token</text>
+<text x="56" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Window, browser or CLI</text>
+<text x="56" y="151" font-size="13" fill="#4a5a6a">Desktop window, web console, token</text>
 <rect x="324" y="100" width="250" height="84" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
-<text x="340" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Web server</text>
-<text x="340" y="151" font-size="13" fill="#4a5a6a">Go · REST API</text>
+<text x="340" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Console</text>
+<text x="340" y="151" font-size="13" fill="#4a5a6a">Go · REST API (desktop or serve)</text>
 <rect x="608" y="100" width="250" height="84" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
-<text x="624" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Redis queue</text>
-<text x="624" y="151" font-size="13" fill="#4a5a6a">Asynq</text>
+<text x="624" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Queue</text>
+<text x="624" y="151" font-size="13" fill="#4a5a6a">In-process, kept in SQLite</text>
 <rect x="892" y="100" width="250" height="84" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
-<text x="908" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Worker</text>
-<text x="908" y="151" font-size="13" fill="#4a5a6a">Load engine</text>
+<text x="908" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Load engine</text>
+<text x="908" y="151" font-size="13" fill="#4a5a6a">Sends the requests and measures</text>
 <rect x="40" y="232" width="250" height="92" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
 <text x="56" y="257" font-size="15" fill="#1d3a5c" font-weight="700">SQLite</text>
 <text x="56" y="283" font-size="13" fill="#4a5a6a">Runs, scenarios and plans</text>
@@ -41,9 +41,9 @@
 <path d="M733 324 V370 H165 V324" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="608" y="390" width="534" height="112" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
 <text x="624" y="415" font-size="15" fill="#1d3a5c" font-weight="700">Log console · OpenSearch/Kibana</text>
-<text x="624" y="441" font-size="13" fill="#4a5a6a">The worker reads server logs after the run and correlates by ID.</text>
+<text x="624" y="441" font-size="13" fill="#4a5a6a">The engine reads the server logs after the run and correlates by ID.</text>
 <text x="624" y="461" font-size="13" fill="#4a5a6a">Compare client time with server time.</text>
-<text x="175" y="364" font-size="13" fill="#1d3a5c">Worker writes to SQLite</text>
+<text x="175" y="364" font-size="13" fill="#1d3a5c">The engine writes to SQLite</text>
 <path d="M1087 184 V204 H1160 V446 H1142" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <text x="40" y="533" font-size="15" fill="#1d3a5c" font-weight="700">Timeline of one run</text>
 <rect x="40" y="550" width="126" height="52" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>

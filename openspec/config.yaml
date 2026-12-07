@@ -4,5 +4,6 @@ context: |
   The repository (github.com/jniltinho/reqfire) is public: push, tag and release only when the user asks. Releases come from a vX.Y.Z tag through .github/workflows (release.yml, docker.yml).
   base/ holds real request payloads and browser cookies with live tokens: never commit it or bake it into an image; it is read at run time by the importers and by `make bundle`, which seeds it (encrypted) into the bundle's SQLite copy at the user's request; the bundle is never committed.
   All code, identifiers, logs and source strings in English; user-facing text translated to pt-BR through the i18n catalogue.
-  Shape follows the author's go-webbackup and go-cmdb: Cobra + Echo v5, Vue 3 + Vite+ (vp) + Tailwind 4 embedded with go:embed, GORM on pure-Go SQLite, Asynq on Redis, all-in-one image under supervisord.
-  Single binary, CGO_ENABLED=0, release targets linux/amd64 and windows/amd64; builds run inside Docker so nothing else is installed on the host.
+  Shape follows the author's go-webbackup and go-cmdb: Cobra + Echo v5, Vue 3 + Vite+ (vp) + Tailwind 4 embedded with go:embed, GORM on pure-Go SQLite; runs execute inside the process, from a queue kept in the database (no other service); the container image is one process, `reqfire serve`.
+  Single binary, CGO_ENABLED=0, release targets linux/amd64, linux/arm64 and windows/amd64; builds run inside Docker so nothing else is installed on the host.
+  With no command the binary opens the console in a desktop window (Wails v3; build tag `desktop`, compiled into the linux/amd64 and windows/amd64 releases and the AppImage; only internal/desktop imports the toolkit). Text the window itself shows follows the same English-source, pt-BR-translated rule.

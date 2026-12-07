@@ -1,10 +1,12 @@
 <script setup>
 // Language and theme as icon buttons (go-cmdb header pattern): each opens a menu with the current choice checked.
-// Emits 'lang' with the picked language (the caller decides whether to save it on the account); themes apply here.
+// Emits 'lang' with the picked language (the caller decides whether to save it on the account); themes apply here
+// and, when somebody is signed in, are saved on the account.
 import { onMounted, onUnmounted, ref } from 'vue'
 import { Check, Languages, Moon, Palette } from 'lucide-vue-next'
 import { t, lang, languages } from '../i18n'
-import { themes, theme, setTheme } from '../themes'
+import { themes, theme, setTheme, flat, setFlat, themeChoice } from '../themes'
+import { api, session } from '../api'
 
 const emit = defineEmits(['lang'])
 const open = ref('') // '', 'lang' or 'theme'
@@ -17,9 +19,17 @@ function pickLang(id) {
   open.value = ''
   if (id !== lang.value) emit('lang', id)
 }
+// the account keeps the choice too: the desktop window has no storage that outlives it
+const saveTheme = () => session.user && api.put('/auth/theme', { theme: themeChoice() }).catch(() => {})
 function pickTheme(id) {
   open.value = ''
   setTheme(id)
+  saveTheme()
+}
+function pickFlat(on) {
+  open.value = ''
+  setFlat(on)
+  saveTheme()
 }
 function outside(e) {
   if (open.value && box.value && !box.value.contains(e.target)) open.value = ''
@@ -79,21 +89,41 @@ onUnmounted(() => {
       >
         <Palette :size="18" aria-hidden="true" />
       </button>
-      <div v-if="open === 'theme'" role="menu" class="pref-menu w-48">
+      <div v-if="open === 'theme'" role="menu" class="pref-menu w-52">
         <div class="pref-head">{{ t('Theme') }}</div>
-        <button
-          v-for="x in themes"
-          :key="x.id"
-          type="button"
-          role="menuitemradio"
-          :aria-checked="theme === x.id"
-          class="pref-item"
-          @click="pickTheme(x.id)"
-        >
-          <Check :size="14" :class="theme === x.id ? 'text-accent-strong' : 'invisible'" aria-hidden="true" />
-          <span class="flex-1" :class="theme === x.id ? 'font-semibold' : ''">{{ x.name }}</span>
-          <Moon v-if="x.scheme === 'dark'" :size="13" class="text-fg-muted" aria-hidden="true" />
-        </button>
+        <div role="group" :aria-label="t('Theme')">
+          <button
+            v-for="x in themes"
+            :key="x.id"
+            type="button"
+            role="menuitemradio"
+            :aria-checked="theme === x.id"
+            class="pref-item"
+            @click="pickTheme(x.id)"
+          >
+            <Check :size="14" :class="theme === x.id ? 'text-accent-strong' : 'invisible'" aria-hidden="true" />
+            <span class="flex-1" :class="theme === x.id ? 'font-semibold' : ''">{{ t(x.name) }}</span>
+            <Moon v-if="x.scheme === 'dark'" :size="13" class="text-fg-muted" aria-hidden="true" />
+          </button>
+        </div>
+        <div class="pref-head border-t border-line">{{ t('Look') }}</div>
+        <div role="group" :aria-label="t('Look')">
+          <button
+            v-for="[on, label] in [
+              [false, 'With volume'],
+              [true, 'Flat'],
+            ]"
+            :key="label"
+            type="button"
+            role="menuitemradio"
+            :aria-checked="flat === on"
+            class="pref-item"
+            @click="pickFlat(on)"
+          >
+            <Check :size="14" :class="flat === on ? 'text-accent-strong' : 'invisible'" aria-hidden="true" />
+            <span :class="flat === on ? 'font-semibold' : ''">{{ t(label) }}</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -110,7 +140,8 @@ onUnmounted(() => {
   color: var(--color-fg);
   box-shadow: var(--shadow-pop);
   border-radius: var(--r-card, 5px);
-  overflow: hidden;
+  max-height: calc(100vh - 64px); /* the list of themes is long: it scrolls inside the window */
+  overflow-y: auto;
   font-size: 13px;
 }
 .pref-head {
@@ -126,7 +157,7 @@ onUnmounted(() => {
   width: 100%;
   align-items: center;
   gap: 8px;
-  padding: 7px 12px;
+  padding: 5px 12px;
   text-align: left;
   cursor: pointer;
 }

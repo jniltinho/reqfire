@@ -7,6 +7,11 @@ import './charts.js'
 import './themes.js'
 import App from './App.vue'
 import { clientRoutes } from './clientPages'
+import { t } from './i18n'
+import { toast } from './toasts'
+
+// the desktop window saves a download without showing it (no download bar): say where it went
+window.addEventListener('reqfire:saved', (e) => toast.success(t('Saved in your downloads folder: {name}', { name: e.detail })))
 
 const pages = [
   ['/', 'Dashboard', () => import('./pages/Dashboard.vue')],

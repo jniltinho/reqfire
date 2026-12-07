@@ -2,7 +2,6 @@ base/
 config.toml
 data/
 data-local/
-redis/
 *.db
 *.db-wal
 *.db-shm
@@ -13,6 +12,8 @@ admin-password.txt
 bundle.env
 bin/
 dist/
+desktop/qa/windows/storage/
+desktop/qa/windows/shared/
 web/dist/*
 !web/dist/.gitkeep
 **/node_modules/

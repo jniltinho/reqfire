@@ -4,6 +4,18 @@
 @import './themes/matrix.css';
 @import './themes/graphite.css';
 @import './themes/macos-dark.css';
+@import './themes/orange-light.css';
+@import './themes/orange-dark.css';
+@import './themes/purple-light.css';
+@import './themes/purple-dark.css';
+@import './themes/windows-98.css';
+@import './themes/windows-vista.css';
+@import './themes/windows-10.css';
+@import './themes/windows-10-dark.css';
+@import './themes/windows-11.css';
+@import './themes/windows-11-dark.css';
+@import './themes/ubuntu.css';
+@import './themes/high-contrast.css';
 
 /* Ported from github.com/jniltinho/ad-manager (frontend/src/style.css): role contract + themes.
    Default theme — tokens of the original skin (site kit).
@@ -659,6 +671,27 @@ body {
   --shadow-btn-active: none; /* the 98's pressed relief */
   --footer-pane-relief: none; /* the 98's sunken status-bar panes */
   --footer-line: none;
+}
+
+/* with volume, for the themes drawn flat (themes.js: flat): a light edge on top and a darker one at the base of the
+   flat fills, a relief on buttons and a soft shadow under cards; the colours stay the theme's. The middle of each
+   fill (18%–80%, where the text and the icons are) is left untouched, so every pair keeps its contrast */
+:root[data-volume='true'][data-theme] {
+  --bg-header: linear-gradient(to bottom, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 18%, rgb(0 0 0 / 0) 80%, rgb(0 0 0 / 0.08) 100%);
+  --bg-tabs: var(--bg-header);
+  --bg-table-head: var(--bg-header);
+  --bg-card-head: var(--bg-header);
+  --bg-dialog-head: var(--bg-header);
+  --bg-footer: var(--bg-header);
+  --bg-action: linear-gradient(to bottom, rgb(255 255 255 / 0.24) 0%, rgb(255 255 255 / 0) 18%, rgb(0 0 0 / 0) 80%, rgb(0 0 0 / 0.16) 100%);
+  --bg-action-2: var(--bg-action);
+  --bg-brand-action: var(--bg-action);
+  --bg-danger: var(--bg-action);
+  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-btn-2: var(--shadow-btn);
+  --shadow-brand-action: var(--shadow-btn);
+  --shadow-btn-danger: var(--shadow-btn);
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.16), 0 3px 10px rgb(0 0 0 / 0.1);
 }
 
 /* themed select list (native.js, browsers without appearance: base-select): the same look as the base-select

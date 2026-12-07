@@ -1,4 +1,5 @@
-# reqfire, all in one container: the console, the worker and Redis, with the data in ./data beside this file.
+# reqfire in one container (one process: the console, which also runs the tests), with the data in ./data beside
+# this file.
 #
 #   docker compose up -d                                          # → http://localhost:8080
 #   docker compose exec reqfire cat /data/admin-password.txt     # the first administrator's password

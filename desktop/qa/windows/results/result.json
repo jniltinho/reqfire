@@ -1,0 +1,29 @@
+﻿{
+    "windows":  "Microsoft Windows 11 Pro 10.0.26200",
+    "checks":  {
+                   "version":  {
+                                   "ok":  true,
+                                   "detail":  "reqfire 0.5.0-dev windows/amd64 go1.27.4"
+                               },
+                   "paths":  {
+                                 "ok":  true,
+                                 "detail":  "reqfire 0.5.0-dev windows/amd64 go1.27.4 | data directory: C:\\Users\\Docker\\AppData\\Local\\Temp\\reqfire-qa\\data | database:       C:\\Users\\Docker\\AppData\\Local\\Temp\\reqfire-qa\\data\\reqfire.db"
+                             },
+                   "desktop --self-test":  {
+                                               "ok":  true,
+                                               "detail":  "exit 0 time=2026-12-07T13:49:22.660-08:00 level=INFO msg=\"first start: user admin created; its generated password is in a file readable by this account only\" file=C:\\Users\\Docker\\AppData\\Local\\Temp\\reqfire-qa\\data\\admin-password.txt | time=2026-12-07T13:49:22.660-08:00 level=INFO msg=\"console started\" addr=http://127.0.0.1:49619 data=C:\\Users\\Docker\\AppData\\Local\\Temp\\reqfire-qa\\data version=0.5.0-dev | time=2026-12-07T13:49:22.660-08:00 level=INFO msg=\"[WebView2] Environment created successfully\" | [1207/134922.983:ERROR:ui\\gfx\\win\\window_impl.cc:172] Failed to unregister class Chrome_WidgetWin_0. Error = 1412"
+                                           },
+                   "run exit code 2":  {
+                                           "ok":  true,
+                                           "detail":  "exit 2   FAIL  2 agents  p95: 314.4 ms (limit Γëñ 1.0 ms) | the test did not pass (failed SLO, aborted or cancelled)"
+                                       },
+                   "window from a terminal":  {
+                                                  "ok":  true,
+                                                  "detail":  "window opened; closed on request: True"
+                                              },
+                   "window from Explorer":  {
+                                                "ok":  true,
+                                                "detail":  "started by: explorer; console hosts left: 0; console seen for about 52 ms; window after about 753 ms; closed on request: True"
+                                            }
+               }
+}

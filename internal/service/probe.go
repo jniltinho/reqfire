@@ -131,13 +131,11 @@ func (s *Service) ProbeRequest(in *ProbeInput) (*engine.Request, error) {
 
 // Dashboard is the home page.
 type Dashboard struct {
-	Running   []model.Run    `json:"running"`
-	Queued    int64          `json:"queued"`
-	Recent    []model.Run    `json:"recent"`
-	Counts    map[string]int `json:"counts"`
-	Worker    bool           `json:"worker"`
-	WorkerErr string         `json:"worker_error,omitempty"`
-	Conns     []ConnState    `json:"connections"`
+	Running []model.Run    `json:"running"`
+	Queued  int64          `json:"queued"`
+	Recent  []model.Run    `json:"recent"`
+	Counts  map[string]int `json:"counts"`
+	Conns   []ConnState    `json:"connections"`
 }
 
 // ConnState is a log connection's last known state.
@@ -160,13 +158,6 @@ func (s *Service) Dashboard() Dashboard {
 		var n int64
 		s.DB.Model(t.m).Count(&n)
 		d.Counts[t.k] = int(n)
-	}
-	if s.Queue != nil {
-		ok, err := s.Queue.WorkerAlive()
-		d.Worker = ok
-		if err != nil {
-			d.WorkerErr = err.Error()
-		}
 	}
 	for _, c := range s.Connections() {
 		d.Conns = append(d.Conns, ConnState{Name: c.Name, State: c.State, CheckedAt: c.CheckedAt})

@@ -13,7 +13,7 @@ import (
 	"github.com/jniltinho/reqfire/internal/model"
 )
 
-// Open creates or upgrades the schema. WAL and a busy timeout let the web process, the worker and the CLI write
+// Open creates or upgrades the schema. WAL and a busy timeout let the web process and the CLI write
 // together.
 func Open(path string) (*gorm.DB, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {

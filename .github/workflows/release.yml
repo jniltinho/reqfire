@@ -38,7 +38,12 @@ jobs:
       - name: Check and Test
         run: make check
 
-      # the same Docker build anyone can run locally: Linux amd64/arm64 and Windows amd64
+      # the desktop window opens and signs in (a container with GTK, WebKitGTK and a virtual display), and the
+      # same binary serves where there is no GTK
+      - name: Check the Desktop Window
+        run: make check-desktop
+
+      # the same Docker build anyone can run locally: Linux amd64/arm64, Windows amd64 and the AppImage
       - name: Build Release Archives
         run: make dist VERSION=${GITHUB_REF_NAME}
 
@@ -49,6 +54,7 @@ jobs:
           files: |
             dist/*.tar.gz
             dist/*.zip
+            dist/*.AppImage
             dist/checksums.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

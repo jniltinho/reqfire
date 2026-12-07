@@ -8,10 +8,13 @@ import (
 	"fmt"
 	"log/slog"
 	"math/big"
+	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 	"time"
 
+	"github.com/gofrs/flock"
 	"gorm.io/gorm"
 
 	"github.com/jniltinho/reqfire/internal/engine"
@@ -574,11 +577,32 @@ func (s *Service) deleteRuns(ids []uint) error {
 	})
 }
 
-// Recover marks runs left running by a dead process as interrupted; it returns the queued ones.
+// runLock is the file a process holds locked while it executes a run, so another process starting on the same
+// data can tell a live run from one left behind by a dead process.
+func (s *Service) runLock(id uint) *flock.Flock {
+	return flock.New(filepath.Join(s.Cfg.DataDir, fmt.Sprintf("run-%d.lock", id)))
+}
+
+// Recover marks runs left running by a dead process as interrupted; it returns the queued ones. A run another
+// live process is executing (the CLI beside the console) holds its lock and is left alone.
 func (s *Service) Recover() []uint {
-	now := time.Now()
-	s.DB.Model(&model.Run{}).Where("status = ?", model.StatusRunning).Updates(map[string]any{"status": model.StatusInterrupted,
-		"reason": "the process executing it stopped; it was not restarted", "ended_at": now, "verdict": model.VerdictNotEvaluated})
+	var running []uint
+	s.DB.Model(&model.Run{}).Where("status = ?", model.StatusRunning).Pluck("id", &running)
+	for _, id := range running {
+		l := s.runLock(id)
+		ok, err := l.TryLock()
+		if err != nil {
+			slog.Error("run lock: the run is left as it is", "run", id, "err", err)
+			continue
+		}
+		if !ok {
+			continue
+		}
+		s.DB.Model(&model.Run{}).Where("id = ? AND status = ?", id, model.StatusRunning).Updates(map[string]any{"status": model.StatusInterrupted,
+			"reason": "the process executing it stopped; it was not restarted", "ended_at": time.Now(), "verdict": model.VerdictNotEvaluated})
+		_ = l.Unlock()
+		_ = os.Remove(l.Path())
+	}
 	var ids []uint
 	s.DB.Model(&model.Run{}).Where("status = ?", model.StatusQueued).Order("id").Pluck("id", &ids)
 	return ids
@@ -711,13 +735,28 @@ func (k *dbSink) Level(level, agents int, stats map[string]engine.Stats) {
 	}
 }
 
-// ExecuteRun runs a queued run to its end. It is called by the worker, the in-process queue or the CLI.
+// ExecuteRun runs a queued run to its end. It is called by the in-process queue or the CLI. When ctx ends (the
+// process is stopping) the run is stopped and stored, and its server logs are not read.
 func (s *Service) ExecuteRun(ctx context.Context, id uint) error {
+	stopping := ctx
+	l := s.runLock(id)
+	// held before the run shows as running: see Recover
+	ok, err := l.TryLock()
+	if err != nil {
+		return fmt.Errorf("run %d: lock: %w", id, err) // without the lock a second process could take it too
+	}
+	if !ok {
+		return nil // another process is executing it
+	}
+	defer func() {
+		_ = l.Unlock()
+		_ = os.Remove(l.Path())
+	}()
 	now := time.Now()
 	res := s.DB.Model(&model.Run{}).Where("id = ? AND status = ?", id, model.StatusQueued).
 		Updates(map[string]any{"status": model.StatusRunning, "started_at": now})
 	if res.RowsAffected == 0 {
-		return nil // cancelled while queued, or taken by another worker
+		return nil // cancelled while queued, or taken by another process
 	}
 	var run model.Run
 	s.DB.First(&run, id)
@@ -773,8 +812,8 @@ func (s *Service) ExecuteRun(ctx context.Context, id uint) error {
 		out.Warnings = append(out.Warnings, "some results could not be stored: "+sink.err.Error())
 	}
 	s.finish(&run, status, out.Reason, sink.levels, out.Warnings)
-	if run.LogConnection != "" && status != model.StatusFailed {
-		lctx, lcancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	if run.LogConnection != "" && status != model.StatusFailed && stopping.Err() == nil {
+		lctx, lcancel := context.WithTimeout(stopping, 2*time.Minute) // a stop does not wait for the log console
 		_ = s.FetchRunLogs(lctx, id)
 		lcancel()
 	}

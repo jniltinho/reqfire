@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"net"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -25,30 +26,66 @@ const MinPassword = 8
 
 var usernameRe = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{1,31}$`)
 
-// throttle counts failed sign-ins in memory (one web process).
+// throttle counts sign-in attempts in memory (one web process).
 type throttle struct {
 	mu   sync.Mutex
 	hits map[string][]time.Time
 }
 
-func (t *throttle) blocked(key string, max int) bool {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	cut := time.Now().Add(-time.Minute)
-	kept := t.hits[key][:0]
-	for _, h := range t.hits[key] {
-		if h.After(cut) {
-			kept = append(kept, h)
-		}
-	}
-	t.hits[key] = kept
-	return len(kept) >= max
+// limit is how many attempts a key may make in a minute.
+type limit struct {
+	key string
+	max int
 }
 
-func (t *throttle) fail(key string) {
+// admit counts one attempt against every key, unless one of them is at its limit: then nothing is counted and the
+// attempt is refused. Checking and counting under one lock, before the password is compared, keeps attempts that
+// arrive together from all passing before any of them is counted.
+func (t *throttle) admit(limits ...limit) bool {
 	t.mu.Lock()
-	t.hits[key] = append(t.hits[key], time.Now())
-	t.mu.Unlock()
+	defer t.mu.Unlock()
+	now := time.Now()
+	cut := now.Add(-time.Minute)
+	// keys are made of what the caller typed: the ones whose minute is over are dropped, so that made-up user
+	// names cannot grow the map
+	if len(t.hits) > 4096 {
+		for k, h := range t.hits {
+			if len(h) == 0 || !h[len(h)-1].After(cut) {
+				delete(t.hits, k)
+			}
+		}
+	}
+	for _, l := range limits {
+		kept := t.hits[l.key][:0]
+		for _, h := range t.hits[l.key] {
+			if h.After(cut) {
+				kept = append(kept, h)
+			}
+		}
+		if len(kept) == 0 {
+			delete(t.hits, l.key) // a refused attempt leaves nothing behind
+		} else {
+			t.hits[l.key] = kept
+		}
+		if len(kept) >= l.max {
+			return false
+		}
+	}
+	for _, l := range limits {
+		t.hits[l.key] = append(t.hits[l.key], now)
+	}
+	return true
+}
+
+// forgive takes back the attempt a successful sign-in counted: only failures stay.
+func (t *throttle) forgive(limits ...limit) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	for _, l := range limits {
+		if n := len(t.hits[l.key]); n > 0 {
+			t.hits[l.key] = t.hits[l.key][:n-1]
+		}
+	}
 }
 
 func tokenHash(token string) string {
@@ -64,7 +101,18 @@ var dummyHash, _ = bcrypt.GenerateFromPassword([]byte("reqfire"), bcrypt.Default
 // Login checks the credentials and opens a session; the token goes in the cookie.
 func (s *Service) Login(username, password, ip string) (string, *model.User, error) {
 	username = strings.ToLower(strings.TrimSpace(username))
-	if s.throttle.blocked("u:"+username, 5) || s.throttle.blocked("ip:"+ip, 20) {
+	// failures from the network must not lock out a sign-in made on this machine itself (the desktop window's
+	// owner), so the per-user count is kept apart for loopback
+	name := username
+	if len(name) > 32 { // longer than any user name: one count for all of them, and no key of the caller's size
+		name = name[:32]
+	}
+	user := limit{"u:" + name, 5}
+	if a := net.ParseIP(ip); a != nil && a.IsLoopback() {
+		user.key = "ul:" + name
+	}
+	limits := []limit{user, {"ip:" + ip, 20}}
+	if !s.throttle.admit(limits...) {
 		s.Audit(&Principal{Username: username, IP: ip}, "auth.login", "", "denied", "too many failed sign-ins")
 		return "", nil, &Error{Status: 429, Title: "Too many attempts", Detail: "too many failed sign-ins, wait a minute"}
 	}
@@ -75,25 +123,93 @@ func (s *Service) Login(username, password, ip string) (string, *model.User, err
 		hash = []byte(u.PasswordHash)
 	}
 	if bcrypt.CompareHashAndPassword(hash, []byte(password)) != nil || err != nil || !u.Enabled {
-		s.throttle.fail("u:" + username)
-		s.throttle.fail("ip:" + ip)
 		s.Audit(&Principal{Username: username, IP: ip}, "auth.login", "", "denied", "wrong username or password")
 		return "", nil, errLogin
 	}
+	s.throttle.forgive(limits...)
+	token, err := s.newSession(&u)
+	if err != nil {
+		return "", nil, err
+	}
+	s.Audit(&Principal{UserID: u.ID, Username: u.Username, Role: u.Role, IP: ip}, "auth.login", "", "ok", "")
+	return token, &u, nil
+}
+
+// newSession opens a session for u and returns its cookie token.
+func (s *Service) newSession(u *model.User) (string, error) {
 	b := make([]byte, 32)
 	if _, err := rand.Read(b); err != nil {
-		return "", nil, err
+		return "", err
 	}
 	token := base64.RawURLEncoding.EncodeToString(b)
 	now := time.Now()
 	if err := s.DB.Create(&model.Session{TokenHash: tokenHash(token), UserID: u.ID, CreatedAt: now,
 		ExpiresAt: now.Add(time.Duration(s.Cfg.SessionHours) * time.Hour)}).Error; err != nil {
-		return "", nil, err
+		return "", err
 	}
-	s.DB.Model(&u).Update("last_login_at", now)
+	s.DB.Model(u).Update("last_login_at", now)
 	s.DB.Where("expires_at < ?", now).Delete(&model.Session{})
-	s.Audit(&Principal{UserID: u.ID, Username: u.Username, Role: u.Role, IP: ip}, "auth.login", "", "ok", "")
-	return token, &u, nil
+	return token, nil
+}
+
+// DesktopLogin opens a session for u without a password: for a desktop window that has proved itself with the
+// start secret, while the first password is pending or the window is remembered. how says which, in the audit.
+func (s *Service) DesktopLogin(u *model.User, ip, how string) (string, error) {
+	token, err := s.newSession(u)
+	if err != nil {
+		return "", err
+	}
+	s.Audit(&Principal{UserID: u.ID, Username: u.Username, Role: u.Role, IP: ip}, "auth.desktop", "", "ok", how)
+	return token, nil
+}
+
+// generatedPassword is the file EnsureAdmin leaves the password it generated in.
+func (s *Service) generatedPassword() string {
+	return filepath.Join(s.Cfg.DataDir, "admin-password.txt")
+}
+
+// PendingAdmin is the first enabled administrator while its password is still the one generated at first start:
+// nobody has chosen one. It is nil once a password was chosen, configured or reset (the file is gone or stale).
+func (s *Service) PendingAdmin() *model.User {
+	b, err := os.ReadFile(s.generatedPassword())
+	if err != nil {
+		return nil
+	}
+	var u model.User
+	if s.DB.Where("role = ? AND enabled = ?", model.RoleAdmin, true).Order("id").Limit(1).Find(&u).Error != nil || u.ID == 0 ||
+		bcrypt.CompareHashAndPassword([]byte(u.PasswordHash), []byte(strings.TrimSpace(string(b)))) != nil {
+		return nil
+	}
+	return &u
+}
+
+// ChooseFirstPassword sets the password its owner chose for the administrator whose password was still the
+// generated one, ends that account's other sessions and removes the file that held the generated password.
+func (s *Service) ChooseFirstPassword(userID uint, password, keepToken string) error {
+	u := s.PendingAdmin()
+	if u == nil || u.ID != userID {
+		return Conflict("the administrator password was already chosen")
+	}
+	h, err := hashPassword(password)
+	if err != nil {
+		return err
+	}
+	err = s.DB.Transaction(func(tx *gorm.DB) error {
+		// only over the hash that was checked: a password chosen or reset meanwhile is not overwritten
+		r := tx.Model(&model.User{}).Where("id = ? AND password_hash = ?", u.ID, u.PasswordHash).Update("password_hash", h)
+		if r.Error != nil {
+			return r.Error
+		}
+		if r.RowsAffected == 0 {
+			return Conflict("the administrator password was already chosen")
+		}
+		return tx.Where("user_id = ? AND token_hash <> ?", u.ID, tokenHash(keepToken)).Delete(&model.Session{}).Error
+	})
+	if err != nil {
+		return err
+	}
+	_ = os.Remove(s.generatedPassword()) // left behind, it no longer matches: the password is not pending either way
+	return nil
 }
 
 // SessionUser resolves a cookie token; the idle expiry slides forward while the session is used.
@@ -208,7 +324,12 @@ func (s *Service) SaveUser(id uint, in UserInput) (*model.User, error) {
 		}
 		u.PasswordHash = h
 	}
-	if err := s.DB.Save(&u).Error; err != nil {
+	save := s.DB
+	if id != 0 {
+		// the theme is its owner's (SetTheme): an edit of the account must not write back the one it read
+		save = save.Omit("Theme")
+	}
+	if err := save.Save(&u).Error; err != nil {
 		if unique(err) {
 			return nil, Invalid(map[string]string{"username": "this username is already in use"})
 		}
@@ -216,6 +337,7 @@ func (s *Service) SaveUser(id uint, in UserInput) (*model.User, error) {
 	}
 	if end {
 		s.DB.Where("user_id = ?", u.ID).Delete(&model.Session{})
+		_ = s.ForgetWindow(u.ID)
 	}
 	return &u, nil
 }
@@ -253,7 +375,7 @@ func (s *Service) EnsureAdmin() (string, error) {
 			return "", err
 		}
 		pw = base64.RawURLEncoding.EncodeToString(b)
-		file = filepath.Join(s.Cfg.DataDir, "admin-password.txt")
+		file = s.generatedPassword()
 		if err := os.WriteFile(file, []byte(pw+"\n"), 0o600); err != nil {
 			return "", err
 		}
@@ -272,6 +394,17 @@ func (s *Service) SetLang(userID uint, lang string) error {
 		return Invalid(map[string]string{"lang": "en or pt-BR"})
 	}
 	return s.DB.Model(&model.User{}).Where("id = ?", userID).Update("lang", lang).Error
+}
+
+var themeRe = regexp.MustCompile(`^[a-z0-9:-]{0,64}$`)
+
+// SetTheme stores the look the user picked for the console. Which themes exist is the page's business: the server
+// only bounds what it keeps, and the page ignores a value it does not know.
+func (s *Service) SetTheme(userID uint, theme string) error {
+	if !themeRe.MatchString(theme) {
+		return Invalid(map[string]string{"theme": "lowercase letters, digits, - and :, up to 64 characters"})
+	}
+	return s.DB.Model(&model.User{}).Where("id = ?", userID).Update("theme", theme).Error
 }
 
 // APITokenPrefix starts every API token.

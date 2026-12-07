@@ -1,0 +1,322 @@
+/* "Ubuntu" theme (light): the light Yaru look of the Ubuntu desktop, recreated with this project's role contract from the
+ * ubuntu palette of painel-golang (no Canonical file, icon or font is used; Ubuntu is a trademark of Canonical Ltd and
+ * this theme is not affiliated with it). A jet top bar with the orange #e95420 line, an aubergine side panel (#421030)
+ * whose current item is the light orange #ee7a52 with dark ink, warm grey panels, aubergine titles and the brick
+ * #97310f for the primary action (white text at 8:1; the pure orange is never text). The Ubuntu font when the system
+ * has it. With volume: two-tone fills and soft aubergine shadows; the flat look removes them. Every text pair is WCAG
+ * AAA (7:1). Only role values and recipe parameters, plus the side-* hooks. */
+
+:root[data-theme='ubuntu'] {
+  --color-fg: #333333;
+  --color-on-page: #333333;
+  --color-fg-strong: #5e2750;
+  --color-fg-muted: #48474b;
+  --color-fg-subtle: #48474b;
+  --color-link: #7e2207;
+  --color-link-hover: #6b1d06;
+  --color-page: #f2f1f0;
+  --color-page-dots: transparent;
+  --color-surface: #ffffff;
+  --color-surface-2: #f6f6f5;
+  --color-surface-3: #eceae8;
+  --color-row-alt: #faf9f8;
+  --color-row-hover: #fdeee9;
+  --color-line: #cdc7c0;
+  --color-line-soft: #e3dfdb;
+  --color-field: #ffffff;
+  --color-on-field: #333333;
+  --color-field-line: #8f8780;
+  --color-field-focus: #c7401a;
+  --color-check-line: #8f8780;
+  --color-autofill: #333333;
+  --color-action: #8a2c0d;
+  --color-action-top: #97310f;
+  --color-action-line: #6b1d06;
+  --color-on-action: #ffffff;
+  --color-action-2: #f1efed;
+  --color-action-2-top: #ffffff;
+  --color-action-2-line: #928c86;
+  --color-action-2-hover-line: #6f6862;
+  --color-on-action-2: #333333;
+  --color-danger: #9c1620;
+  --color-danger-top: #a81924;
+  --color-danger-line: #9c1620;
+  --color-on-danger: #ffffff;
+  --color-brand-action: #8a2c0d;
+  --color-brand-action-top: #97310f;
+  --color-brand-action-hover: #7e2207;
+  --color-on-brand-action: #ffffff;
+  --color-accent: #e95420;
+  --color-accent-strong: #b83a12;
+  --color-selection: #fbd9cc;
+  --color-on-selection: #333333;
+  --color-focus: #c7401a;
+  --color-ok: #005c25;
+  --color-err: #8e1a10;
+  --color-warn: #6e4300;
+  --color-ok-fill: #00662a;
+  --color-err-fill: #a3211a;
+  --color-warn-fill: #ffb400;
+  --color-on-ok-fill: #ffffff;
+  --color-on-err-fill: #ffffff;
+  --color-on-warn-fill: #212121;
+  --color-on-neutral-fill: #ffffff;
+  --color-on-strong-fill: #ffffff;
+  --color-on-toast: #ffffff;
+  --color-on-toast-warn: #212121;
+  --color-err-soft: #fbe9e7;
+  --color-on-err-soft: #8e1a10;
+  --color-neutral-fill: #505050;
+  --color-strong-fill: #5e2750;
+  --color-ok-soft: #e3f3e8;
+  --color-on-ok-soft: #005223;
+  --color-warn-soft: #fff4d6;
+  --color-on-warn-soft: #6b4100;
+  --color-toast-ok: #00662a;
+  --color-toast-err: #a3211a;
+  --color-toast-warn: #ffb400;
+  --color-header-top: #2a2a2a;
+  --color-header: #181818;
+  --color-on-header: #ffffff;
+  --color-on-header-muted: #e0e0e0;
+  --color-on-header-subtle: #e0e0e0;
+  --color-header-ctl-line: rgba(255, 255, 255, 0.35);
+  --color-header-bar: #e95420;
+  --color-header-link: #ffffff;
+  --color-header-link-hover: #ffffff;
+  --color-tabs-top: #efedec;
+  --color-tabs: #e7e4e1;
+  --color-tab: #e7e4e1;
+  --color-on-tab: #333333;
+  --color-tab-hover: #fdeee9;
+  --color-on-tab-hover: #333333;
+  --color-tab-divider: transparent;
+  --color-on-tab-aux: #333333;
+  --color-on-tab-aux-hover: #333333;
+  --color-tab-on-top: #ffffff;
+  --color-tab-on: #ffffff;
+  --color-on-tab-on: #5e2750;
+  --color-tab-on-icon: #b83a12;
+  --color-footer-top: #faf9f8;
+  --color-footer: #efedec;
+  --color-footer-bar: #cdc7c0;
+  --color-on-footer: #48474b;
+  --color-footer-strong: #333333;
+  --color-nav-on: #ee7a52;
+  --color-on-nav-on: #000000;
+  --color-nav-on-line: transparent;
+  --color-card-head-top: #faf9f8;
+  --color-card-head: #eceae8;
+  --color-card-head-bar: #e95420;
+  --color-on-card-head: #5e2750;
+  --color-table-head-top: #faf9f8;
+  --color-table-head: #eceae8;
+  --color-on-table-head: #333333;
+  --color-dialog-line: #aea79f;
+  --color-on-dialog: #333333;
+  --color-dialog-head-top: #faf9f8;
+  --color-dialog-head: #efedec;
+  --color-dialog-head-bar: #e95420;
+  --color-on-dialog-head: #5e2750;
+  --color-backdrop: rgba(0, 0, 0, 0.45);
+  --color-pop-line: #aea79f;
+  --color-tooltip: #2c001e;
+  --color-on-tooltip: #ffffff;
+  --color-tooltip-bar: #e95420;
+  --color-on-pop: #333333;
+  --color-on-selection-muted: #3d3c40;
+  --color-card-hover-line: #8f8780;
+  --color-subtab-line: #cdc7c0;
+  --color-cardtabs: #ffffff;
+  --color-cardtabs-line: #cdc7c0;
+  --color-cardtab: #ffffff;
+  --color-on-cardtab: #48474b;
+  --color-cardtab-hover: #eceae8;
+  --color-cardtab-on: #ffffff;
+  --color-on-cardtab-on: #5e2750;
+  --color-cardtab-bar: #e95420;
+  --color-subtab: #ffffff;
+  --color-on-subtab: #48474b;
+  --color-subtab-hover: #eceae8;
+  --color-subtab-on: #ffffff;
+  --color-on-subtab-on: #5e2750;
+  --color-chart-1: #8a2c0d;
+  --color-decor-ok: #0cbb52;
+  --color-decor-err: #eb2013;
+  --color-decor-warn: #ffb400;
+  --color-decor-muted: #a6a6a6;
+  --color-decor-strong: #e95420;
+  --color-scroll-thumb: #a8a6a2;
+  --color-scroll-track: #f2f1f0;
+  --color-login-page: #f2f1f0;
+  --color-login-box: #ffffff;
+  --color-login-box-line: #aea79f;
+  --color-login-box-bar: #e95420;
+  --color-on-login-box: #333333;
+  --color-on-login-box-strong: #5e2750;
+  --color-on-login-box-muted: #48474b;
+  --color-on-login-box-faint: #48474b;
+  --color-login-title: #5e2750;
+  --color-login-field-line: #8f8780;
+  --color-login-focus: color-mix(in srgb, var(--color-focus) 40%, transparent);
+  --color-logo-plate: transparent;
+  --bg-page: none;
+  --bg-header: linear-gradient(to bottom in oklab, var(--color-header-top) 0%, var(--color-header) 100%);
+  --bg-tabs: linear-gradient(to bottom in oklab, var(--color-tabs-top) 0%, var(--color-tabs) 100%);
+  --bg-tab-on: none;
+  --bg-action: linear-gradient(to bottom in oklab, var(--color-action-top) 0%, var(--color-action) 100%);
+  --bg-action-hover: linear-gradient(#7e2207 0%, #7e2207 100%);
+  --bg-action-2: linear-gradient(to bottom in oklab, var(--color-action-2-top) 0%, var(--color-action-2) 100%);
+  --bg-danger: linear-gradient(to bottom in oklab, var(--color-danger-top) 0%, var(--color-danger) 100%);
+  --bg-brand-action: linear-gradient(to bottom in oklab, var(--color-brand-action-top) 0%, var(--color-brand-action) 100%);
+  --bg-table-head: linear-gradient(to bottom in oklab, var(--color-table-head-top) 0%, var(--color-table-head) 100%);
+  --bg-card-head: linear-gradient(to bottom in oklab, var(--color-card-head-top) 0%, var(--color-card-head) 100%);
+  --bg-dialog-head: linear-gradient(to bottom in oklab, var(--color-dialog-head-top) 0%, var(--color-dialog-head) 100%);
+  --bg-dialog-foot: none;
+  --bg-footer: linear-gradient(to bottom in oklab, var(--color-footer-top) 0%, var(--color-footer) 100%);
+  --bg-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%2348474b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(44, 0, 30, 0.3);
+  --shadow-btn-2: inset 0 1px 0 #ffffff, 0 1px 2px rgba(44, 0, 30, 0.14);
+  --shadow-brand-action: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(44, 0, 30, 0.3);
+  --shadow-btn-danger: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(44, 0, 30, 0.3);
+  --shadow-field-focus: 0 0 0 2px color-mix(in srgb, var(--color-field-focus) 32%, transparent);
+  --shadow-invalid: 0 0 0 2px color-mix(in srgb, var(--color-err) 30%, transparent);
+  --shadow-card: 0 1px 2px rgba(44, 0, 30, 0.1), 0 2px 6px rgba(44, 0, 30, 0.07);
+  --shadow-field: inset 0 1px 1px rgba(44, 0, 30, 0.08);
+  --shadow-table-head: inset 0 -1px 0 var(--color-line);
+  --shadow-dialog: 0 0 0 1px rgba(44, 0, 30, 0.3), 0 12px 32px rgba(44, 0, 30, 0.4);
+  --shadow-pop: 0 6px 16px rgba(0, 0, 0, 0.16);
+  --shadow-tip: 0 3px 10px rgba(0, 0, 0, 0.2);
+  --shadow-app: 0 1px 4px rgba(44, 0, 30, 0.2);
+  --shadow-tabs: inset 0 -1px var(--color-line);
+  --shadow-tab-on: inset 0 -2px var(--color-accent);
+  --shadow-subtab-on: inset 0 -2px var(--color-accent);
+  --shadow-card-hover: 0 0 0 1px var(--color-field-line);
+  --shadow-nav-on: none;
+  --shadow-login-box: 0 0 0 1px rgba(44, 0, 30, 0.25), 0 14px 36px rgba(44, 0, 30, 0.3);
+  --font-sans: 'Ubuntu', 'Ubuntu Sans', 'Cantarell', 'Noto Sans', 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-size-base: 13px;
+  --card-head-bar-w: 0px;
+  --card-head-size: 12px;
+  --card-head-weight: 600;
+  --card-head-transform: none;
+  --card-stripe: 2px;
+  --btn-hover-filter: none;
+  --shadow-btn-active: none;
+  --shadow-tab: none;
+  --tab-gap: 0px;
+  --tab-inset-top: 0px;
+  --tabs-pad: 6px;
+  --subtabs-line-w: 1px;
+  --subtabs-gap: 0px;
+  --subtabs-pad: 0px;
+  --shadow-subtab: none;
+  --subtab-inset-top: 0px;
+  --subtab-on-overlap: 1px;
+  --cardtabs-pad: 6px;
+  --cardtabs-gap: 0px;
+  --shadow-cardtab: none;
+  --shadow-cardtab-on: inset 0 -2px var(--color-accent);
+  --cardtab-inset-top: 0px;
+  --cardtab-on-overlap: 1px;
+  --cardtab-bar-w: 0px;
+  --cardtab-transform: none;
+  --placeholder-color: #767676;
+  --preview-logo-dark-ink: block;
+  --preview-logo-light-ink: none;
+  --dialog-line-w: 1px;
+  --dialog-head-bar-w: 0px;
+  --dialog-head-size: 14px;
+  --dialog-head-pad: 0.75rem 1rem;
+  --toast-head-mix: 0%;
+  --toast-line-w: 1px;
+  --toast-bar-w: 3px;
+  --logo-plate-pad: 0px;
+  --header-logo-dark-ink: none;
+  --header-logo-light-ink: block;
+  --login-logo-dark-ink: block;
+  --login-logo-light-ink: none;
+  /* JSON in the response viewer */
+  --json-key: #8e1a10;
+  --json-str: #004a9f;
+  --json-num: #005c25;
+  --json-bool: #623497;
+  --json-null: #505050;
+  --r: 5px;
+  --r-card: 8px;
+  --r-dialog: 10px;
+}
+
+/* controls inside the jet top bar keep light ink and an orange focus ring (#ee7a52 on #181818: 6.6:1, a component) */
+:root[data-theme='ubuntu'] .app-header {
+  --color-focus: #ee7a52;
+}
+:root[data-theme='ubuntu'] .app-header .btn-ghost {
+  color: #ffffff;
+}
+:root[data-theme='ubuntu'] .app-header .btn-ghost:hover {
+  background-color: #3a3a3a;
+}
+
+/* side panel: aubergine, white links (15:1), group titles in the light orange tint (11:1); the current item is the
+   light orange with dark ink (7:1), hover a lighter aubergine */
+:root[data-theme='ubuntu'] .side {
+  background-color: #421030;
+  border-right-color: #2c001e;
+  color: #ffffff;
+  --color-focus: #ee7a52;
+}
+:root[data-theme='ubuntu'] .side-title {
+  color: #f6d5c9;
+}
+:root[data-theme='ubuntu'] .side-link:not(.is-on),
+:root[data-theme='ubuntu'] .side-menu {
+  color: #ffffff;
+}
+:root[data-theme='ubuntu'] .side-link.is-on {
+  color: var(--color-on-nav-on);
+}
+:root[data-theme='ubuntu'] .side-link .side-icon {
+  color: #f6d5c9;
+}
+:root[data-theme='ubuntu'] .side-link:not(.is-on):hover {
+  background-color: #5e2750;
+  color: #ffffff;
+}
+:root[data-theme='ubuntu'] .side-link:not(.is-on):hover .side-icon {
+  color: #ffffff;
+}
+:root[data-theme='ubuntu'] .side-link.is-on .side-icon {
+  color: #000000;
+}
+:root[data-theme='ubuntu'] .side-link:focus-visible {
+  outline: 2px solid #ee7a52;
+  outline-offset: -2px;
+}
+:root[data-theme='ubuntu'] .side ::-webkit-scrollbar-thumb {
+  background-color: #7a4463;
+}
+:root[data-theme='ubuntu'] .side-nav {
+  scrollbar-color: #7a4463 transparent;
+}
+:root[data-theme='ubuntu'] .side-sub {
+  border-left-color: #7a4463;
+}
+
+/* header icon buttons: the hover ink is the accent, which is dark on this bar; they turn white instead */
+:root[data-theme='ubuntu'] .app-header .hdr-icon:hover,
+:root[data-theme='ubuntu'] .app-header .hdr-icon[aria-expanded='true'] {
+  color: #ffffff;
+}
+
+/* empty state: the icon of its button takes the button's ink (the recipe paints every icon in the accent) */
+:root[data-theme='ubuntu'] .empty .btn svg {
+  color: inherit;
+  opacity: 1;
+}
+
+/* the avatar of the header: the header bar's colour is only a line in this theme, so it takes its own pair */
+:root[data-theme='ubuntu'] .user-btn .user-av {
+  background: #ee7a52;
+  color: #000000;
+}

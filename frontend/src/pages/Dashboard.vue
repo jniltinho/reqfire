@@ -49,10 +49,6 @@ const live = (r) => r.status === 'queued' || r.status === 'running'
         <div class="k">{{ t('Scenarios') }}</div>
         <div class="v">{{ d.counts.scenarios }}</div>
       </div>
-      <div class="kpi">
-        <div class="k">{{ t('Test engine') }}</div>
-        <div class="v text-base!" :class="d.worker ? 'text-ok' : 'text-err'">{{ d.worker ? t('active') : t('stopped') }}</div>
-      </div>
       <div v-if="d.connections?.length" class="kpi conns" :title="t('Consoles where the server logs of each run are read')">
         <div class="k flex items-center gap-1"><Plug :size="12" />{{ t('Log connections') }}</div>
         <div class="flex flex-wrap gap-1.5 pt-1">

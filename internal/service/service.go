@@ -16,11 +16,10 @@ import (
 	"github.com/jniltinho/reqfire/internal/secret"
 )
 
-// Queue runs tests in the background (internal/jobs): Asynq on Redis or in-process.
+// Queue runs tests in the background, in this process (internal/jobs). The CLI's local run leaves it nil and
+// executes the run itself.
 type Queue interface {
 	Enqueue(runID uint) error
-	// WorkerAlive tells whether something will execute queued runs.
-	WorkerAlive() (bool, error)
 }
 
 // Service is the application.
@@ -29,7 +28,7 @@ type Service struct {
 	Box   *secret.Box
 	Cfg   config.Config
 	Queue Queue
-	// Proc names the process in system events ("web", "worker", "cli").
+	// Proc names the process in system events ("web", "cli").
 	Proc     string
 	throttle throttle
 	setMu    sync.Mutex

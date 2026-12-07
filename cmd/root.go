@@ -3,6 +3,7 @@ package cmd
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log/slog"
 	"os"
@@ -13,6 +14,7 @@ import (
 	"github.com/jniltinho/reqfire/internal/client"
 	"github.com/jniltinho/reqfire/internal/config"
 	"github.com/jniltinho/reqfire/internal/database"
+	"github.com/jniltinho/reqfire/internal/desktop"
 	"github.com/jniltinho/reqfire/internal/model"
 	"github.com/jniltinho/reqfire/internal/service"
 )
@@ -29,6 +31,14 @@ var root = &cobra.Command{
 	Short:         "Load, latency and jitter tests of HTTP APIs, from the command line or the web console",
 	SilenceUsage:  true,
 	SilenceErrors: true,
+	Args:          cobra.NoArgs,
+	// no command: the desktop window, or the help where no window can be opened
+	RunE: func(c *cobra.Command, _ []string) error {
+		if err := desktop.Available(); errors.Is(err, desktop.ErrNoWindow) || errors.Is(err, desktop.ErrNoDisplay) {
+			return c.Help()
+		}
+		return runDesktop(false)
+	},
 }
 
 // exitCode lets a command end with a code other than 1 (a failed SLO ends with 2).
@@ -45,6 +55,8 @@ func Execute() {
 	root.PersistentFlags().StringVar(&serverURL, "server", os.Getenv(config.Prefix+"SERVER"), "console URL: act on a running console through its API instead of the local database")
 	root.PersistentFlags().StringVar(&apiToken, "token", "", "API token for --server (default: "+config.Prefix+"TOKEN)")
 	root.PersistentFlags().BoolVar(&jsonOut, "json", false, "print JSON")
+	// a double click on Windows opens the window: Cobra would refuse a start from Explorer
+	cobra.MousetrapHelpText = ""
 	if err := root.Execute(); err != nil {
 		if e, ok := err.(exitCode); ok {
 			if e.msg != "" {
@@ -72,7 +84,7 @@ func loadConfig() (config.Config, error) {
 	return cfg, nil
 }
 
-// open loads the configuration, the database and the secret key. proc names the process ("web", "worker", "cli").
+// open loads the configuration, the database and the secret key. proc names the process ("web", "cli").
 func open(proc string) (*service.Service, config.Config, error) {
 	restrictUmask()
 	cfg, err := loadConfig()
