@@ -1,0 +1,11 @@
+https://httpbin.org/get
+
+https://httpbin.org/post
+{ "name": "reqfire", "tags": ["load", "api"] }
+
+https://jsonplaceholder.typicode.com/posts
+{ "title": "hello", "body": "created by a test", "userId": 1 }
+
+https://jsonplaceholder.typicode.com/todos/1
+
+https://httpbin.org/delay/1

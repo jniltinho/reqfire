@@ -1,0 +1,54 @@
+name: Release
+
+# A tag vX.Y.Z builds the binaries and creates the GitHub Release. The notes are written afterwards with the
+# create-release skill (.claude/skills/create-release).
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Project Dependencies
+        run: make deps
+
+      - name: Build Frontend
+        run: make frontend
+
+      - name: Check and Test
+        run: make check
+
+      # the same Docker build anyone can run locally: Linux amd64/arm64 and Windows amd64
+      - name: Build Release Archives
+        run: make dist VERSION=${GITHUB_REF_NAME}
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/checksums.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

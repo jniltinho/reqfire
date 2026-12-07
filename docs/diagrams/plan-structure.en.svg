@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="638" viewBox="0 0 1200 638">
+<title id="title">Structure of a plan</title><desc id="subtitle">A plan is a JSON document with name, description, version, defaults and entries.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#2bb5b8"/></marker></defs>
+<rect width="1200" height="638" fill="#fff"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<text x="40" y="42" font-size="20" fill="#1d3a5c" font-weight="700">Structure of a plan</text>
+<text x="40" y="68" font-size="13" fill="#4a5a6a">A plan is a JSON document with name, description, version, defaults and entries.</text>
+<path d="M600 157 V174 H225 V194" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 157 V174 H835 V194" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M835 268 V285 H589 V302" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M835 268 V302" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M835 268 V285 H1081 V302" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="408" y="94" width="384" height="63" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="424" y="119" font-size="15" fill="#1d3a5c" font-weight="700">Plan “sandbox”</text>
+<text x="424" y="145" font-size="13" fill="#4a5a6a">Version 2</text>
+<rect x="40" y="194" width="370" height="257" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="56" y="219" font-size="15" fill="#1d3a5c" font-weight="700">defaults · Shared settings</text>
+<text x="56" y="245" font-size="13" fill="#4a5a6a">levels [10, 20, 50] users</text>
+<text x="56" y="265" font-size="13" fill="#4a5a6a">duration 2m per level</text>
+<text x="56" y="285" font-size="13" fill="#4a5a6a">rampUp 10s</text>
+<text x="56" y="305" font-size="13" fill="#4a5a6a">timeout 120s</text>
+<text x="56" y="325" font-size="13" fill="#4a5a6a">abortErrorRate 0.5</text>
+<text x="56" y="345" font-size="13" fill="#4a5a6a">logConnection</text>
+<text x="56" y="365" font-size="13" fill="#4a5a6a">slo { p50 30s, p95 50s, errorRate 5% }</text>
+<rect x="510" y="194" width="650" height="74" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="526" y="219" font-size="15" fill="#1d3a5c" font-weight="700">entries · Plan entries</text>
+<text x="526" y="245" font-size="13" fill="#4a5a6a">Each entry becomes one run.</text>
+<rect x="430" y="302" width="318" height="149" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="446" y="327" font-size="15" fill="#1d3a5c" font-weight="700">Mix “mix”</text>
+<text x="446" y="353" font-size="13" fill="#4a5a6a">Weighted scenarios</text>
+<text x="446" y="373" font-size="13" fill="#4a5a6a">orders 10 · search 40</text>
+<text x="446" y="393" font-size="13" fill="#4a5a6a">auth 30 · extension 20</text>
+<rect x="762" y="302" width="146" height="149" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="778" y="327" font-size="15" fill="#1d3a5c" font-weight="700">Single</text>
+<text x="778" y="353" font-size="13" fill="#4a5a6a">“search”</text>
+<text x="778" y="373" font-size="13" fill="#4a5a6a">“auth”</text>
+<text x="778" y="393" font-size="13" fill="#4a5a6a">…</text>
+<rect x="922" y="302" width="238" height="149" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="938" y="327" font-size="15" fill="#1d3a5c" font-weight="700">“search-latency”</text>
+<text x="938" y="353" font-size="13" fill="#4a5a6a">mode latency · levels [1]</text>
+<text x="938" y="373" font-size="13" fill="#4a5a6a">interval 2s · duration 5m</text>
+<text x="938" y="393" font-size="13" fill="#4a5a6a">slo { jitter 15s }</text>
+<rect x="40" y="474" width="1120" height="38" rx="8" fill="#eef6f8" stroke="#2bb5b8" stroke-width="1.5"/>
+<text x="56" y="498" font-size="13" fill="#1d3a5c">An entry inherits the defaults and may override any setting.</text>
+<rect x="40" y="532" width="1120" height="76" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="56" y="557" font-size="15" fill="#1d3a5c" font-weight="700">SLO keys</text>
+<text x="56" y="583" font-size="13" fill="#4a5a6a">p50  ·  p95  ·  p99  ·  jitter  ·  errorRate  ·  minRps  ·  byScenario</text>
+</g></svg>

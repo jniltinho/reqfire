@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="628" viewBox="0 0 1200 628">
+<title id="title">From request to report</title><desc id="subtitle">Eight steps from defining a request to comparing load test runs.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#2bb5b8"/></marker></defs>
+<rect width="1200" height="628" fill="#fff"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<text x="40" y="42" font-size="20" fill="#1d3a5c" font-weight="700">From request to report</text>
+<text x="40" y="68" font-size="13" fill="#4a5a6a">Eight steps from defining a request to comparing load test runs.</text>
+<path d="M296 207 H328" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M584 207 H616" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M872 207 H904" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M296 445 H328" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M584 445 H616" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M872 445 H904" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1160 207 H1178 V306 H22 V445 H40" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="40" y="140" width="256" height="134" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<circle cx="68" cy="169" r="13" fill="#1d3a5c"/>
+<text x="68" y="174" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="90" y="174" font-size="15" fill="#1d3a5c" font-weight="700">Import requests</text>
+<text x="56" y="210" font-size="13" fill="#4a5a6a">cURL / JSON or New scenario</text>
+<rect x="328" y="140" width="256" height="134" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<circle cx="356" cy="169" r="13" fill="#1d3a5c"/>
+<text x="356" y="174" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="378" y="174" font-size="15" fill="#1d3a5c" font-weight="700">Edit scenario</text>
+<text x="344" y="210" font-size="13" fill="#4a5a6a">Configure the five tabs</text>
+<rect x="616" y="140" width="256" height="134" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<circle cx="644" cy="169" r="13" fill="#1d3a5c"/>
+<text x="644" y="174" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="666" y="174" font-size="15" fill="#1d3a5c" font-weight="700">Probe</text>
+<text x="632" y="210" font-size="13" fill="#4a5a6a">Send one request</text>
+<rect x="904" y="140" width="256" height="134" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<circle cx="932" cy="169" r="13" fill="#1d3a5c"/>
+<text x="932" y="174" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="954" y="174" font-size="15" fill="#1d3a5c" font-weight="700">Create plan</text>
+<text x="920" y="210" font-size="13" fill="#4a5a6a">JSON with validation</text>
+<text x="920" y="230" font-size="13" fill="#4a5a6a">Errors shown per field</text>
+<rect x="40" y="378" width="256" height="134" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<circle cx="68" cy="407" r="13" fill="#1d3a5c"/>
+<text x="68" y="412" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="90" y="412" font-size="15" fill="#1d3a5c" font-weight="700">Run</text>
+<text x="56" y="448" font-size="13" fill="#4a5a6a">Wizard, Advanced form</text>
+<text x="56" y="468" font-size="13" fill="#4a5a6a">or Plans → Run</text>
+<rect x="328" y="378" width="256" height="134" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<circle cx="356" cy="407" r="13" fill="#1d3a5c"/>
+<text x="356" y="412" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+<text x="378" y="412" font-size="15" fill="#1d3a5c" font-weight="700">Watch live</text>
+<text x="344" y="448" font-size="13" fill="#4a5a6a">Latency over time</text>
+<text x="344" y="468" font-size="13" fill="#4a5a6a">and load levels</text>
+<rect x="616" y="378" width="256" height="134" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<circle cx="644" cy="407" r="13" fill="#1d3a5c"/>
+<text x="644" y="412" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">7</text>
+<text x="666" y="412" font-size="15" fill="#1d3a5c" font-weight="700">Verdict</text>
+<text x="632" y="448" font-size="13" fill="#4a5a6a">PASSED or FAILED</text>
+<text x="632" y="468" font-size="13" fill="#4a5a6a">Based on pass criteria</text>
+<rect x="904" y="378" width="256" height="134" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<circle cx="932" cy="407" r="13" fill="#1d3a5c"/>
+<text x="932" y="412" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">8</text>
+<text x="954" y="412" font-size="15" fill="#1d3a5c" font-weight="700">Reports</text>
+<text x="920" y="448" font-size="13" fill="#4a5a6a">PDF / CSV</text>
+<text x="920" y="468" font-size="13" fill="#4a5a6a">Compare runs</text>
+<rect x="616" y="528" width="340" height="30" rx="8" fill="#fff" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="628" y="548" font-size="13" fill="#1f8a4c" font-weight="700">PASSED: every criterion met</text>
+<rect x="616" y="566" width="340" height="30" rx="8" fill="#fff" stroke="#b42318" stroke-width="1.5"/>
+<text x="628" y="586" font-size="13" fill="#b42318" font-weight="700">FAILED: at least one criterion broken</text>
+</g></svg>

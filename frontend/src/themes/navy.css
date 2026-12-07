@@ -1,0 +1,303 @@
+/* "Navy" theme (the default). Navy #1d3c55 for text, the header,
+ * the sidebar and the primary buttons; blue (#244f78, a shade darker than #285783 so links stay AAA on the
+ * hover surfaces) for links and the focus ring; teal #34cdd7 only for highlight surfaces and bars, never as text on
+ * white (1.9:1). Light page tinted with the navy, white cards. Every text pair is WCAG AAA (7:1).
+ * Only role values and recipe parameters of the contract in style.css, plus the side-* hooks; square corners. */
+:root[data-theme='navy'] {
+  --color-fg: #1d3c55;
+  --color-on-page: #1d3c55;
+  --color-fg-strong: #142b3e;
+  --color-fg-muted: #34516a;
+  --color-fg-subtle: #34516a;
+  --color-link: #244f78;
+  --color-link-hover: #1a3a59;
+  --color-page: #f3f9fb;
+  --color-page-dots: rgba(29, 60, 85, 0.14);
+  --color-surface: #ffffff;
+  --color-surface-2: #f8fbfc;
+  --color-surface-3: #e1f4f6;
+  --color-row-alt: #f6fafc;
+  --color-row-hover: #eef7fa;
+  --color-line: #bbcdd8;
+  --color-line-soft: #dde8ee;
+  --color-field: #ffffff;
+  --color-on-field: #1d3c55;
+  --color-field-line: #6f8aa0;
+  --color-field-focus: #244f78;
+  --color-check-line: #6f8aa0;
+  --color-autofill: #1d3c55;
+  --color-action: #1d3c55;
+  --color-action-top: #285783;
+  --color-action-line: #1d3c55;
+  --color-on-action: #ffffff;
+  --color-action-2: #eaf2f6;
+  --color-action-2-top: #ffffff;
+  --color-action-2-line: #8fa6b8;
+  --color-action-2-hover-line: #244f78;
+  --color-on-action-2: #1d3c55;
+  --color-danger: #8c1c16;
+  --color-danger-top: #a3211a;
+  --color-danger-line: #8c1c16;
+  --color-on-danger: #ffffff;
+  --color-brand-action: #2cb7c0;
+  --color-brand-action-top: #34cdd7;
+  --color-brand-action-hover: #5ad8e0;
+  --color-on-brand-action: #12283a;
+  --color-accent: #34cdd7;
+  --color-accent-strong: #2cb7c0;
+  --color-selection: #d6f3f5;
+  --color-on-selection: #1d3c55;
+  --color-focus: #244f78;
+  --color-ok: #00561f;
+  --color-err: #a3211a;
+  --color-warn: #7a3a00;
+  --color-ok-fill: #00662a;
+  --color-err-fill: #a3211a;
+  --color-warn-fill: #f5a524;
+  --color-on-ok-fill: #ffffff;
+  --color-on-err-fill: #ffffff;
+  --color-on-warn-fill: #12283a;
+  --color-on-neutral-fill: #ffffff;
+  --color-on-strong-fill: #ffffff;
+  --color-on-toast: #ffffff;
+  --color-on-toast-warn: #12283a;
+  --color-err-soft: #fbe9e8;
+  --color-on-err-soft: #93241d;
+  --color-neutral-fill: #3e5a72;
+  --color-strong-fill: #1d3c55;
+  --color-ok-soft: #e3f2e8;
+  --color-on-ok-soft: #00561f;
+  --color-warn-soft: #fff1e0;
+  --color-on-warn-soft: #7a3a00;
+  --color-toast-ok: #00662a;
+  --color-toast-err: #a3211a;
+  --color-toast-warn: #f5a524;
+
+  /* navy header with the teal bar; controls inside it are redefined below */
+  --color-header-top: #1d3c55;
+  --color-header: #1d3c55;
+  --color-on-header: #ffffff;
+  --color-on-header-muted: #c8dbe6;
+  --color-on-header-subtle: #c8dbe6;
+  --color-header-bar: #34cdd7;
+  --color-header-ctl-line: rgba(200, 219, 230, 0.45);
+  --color-header-link: #c8f1f4;
+  --color-header-link-hover: #ffffff;
+
+  /* top tabs */
+  --color-tab: #e6eff4;
+  --color-on-tab: #1d3c55;
+  --color-tab-hover: #f1f7fa;
+  --color-on-tab-hover: #1d3c55;
+  --color-tab-divider: transparent;
+  --color-on-tab-aux: #1d3c55;
+  --color-on-tab-aux-hover: #244f78;
+  --color-tab-on-top: #ffffff;
+  --color-tab-on: #ffffff;
+  --color-on-tab-on: #1d3c55;
+  --color-tab-on-icon: #244f78;
+
+  --color-footer-top: #f3f9fb;
+  --color-footer: #e6eff4;
+  --color-footer-bar: #bbcdd8;
+  --color-on-footer: #34516a;
+  --color-footer-strong: #1d3c55;
+
+  /* sidebar current item: brand blue with a teal bar (white 7.6:1) */
+  --color-nav-on: #285783;
+  --color-on-nav-on: #ffffff;
+  --color-nav-on-line: transparent;
+
+  --color-card-head-top: #ffffff;
+  --color-card-head: #f1f7fa;
+  --color-card-head-bar: #34cdd7;
+  --color-on-card-head: #1d3c55;
+  --color-table-head-top: #eef5f8;
+  --color-table-head: #dfeaf0;
+  --color-on-table-head: #1d3c55;
+  --color-dialog-line: #8fa6b8;
+  --color-on-dialog: #1d3c55;
+  --color-dialog-head-top: #1d3c55;
+  --color-dialog-head: #1d3c55;
+  --color-dialog-head-bar: #34cdd7;
+  --color-on-dialog-head: #ffffff;
+  --color-backdrop: rgba(18, 40, 58, 0.45);
+  --color-pop-line: #8fa6b8;
+  --color-tooltip: #1d3c55;
+  --color-on-tooltip: #ffffff;
+  --color-tooltip-bar: #34cdd7;
+  --color-on-pop: #1d3c55;
+  --color-on-selection-muted: #2c4861;
+  --color-card-hover-line: #244f78;
+
+  /* inner, card and modal tabs: the current one white with the teal bar, open into the content */
+  --color-subtab-line: #bbcdd8;
+  --color-cardtabs: #f1f7fa;
+  --color-cardtabs-line: #bbcdd8;
+  --color-cardtab: #e6eff4;
+  --color-on-cardtab: #1d3c55;
+  --color-cardtab-hover: #f6fafc;
+  --color-cardtab-on: #ffffff;
+  --color-on-cardtab-on: #1d3c55;
+  --color-cardtab-bar: #34cdd7;
+  --color-subtab: #e6eff4;
+  --color-on-subtab: #1d3c55;
+  --color-subtab-hover: #f6fafc;
+  --color-subtab-on: #ffffff;
+  --color-on-subtab-on: #1d3c55;
+
+  --color-chart-1: #285783;
+  --color-decor-ok: #1e9e52;
+  --color-decor-err: #d64541;
+  --color-decor-warn: #f5a524;
+  --color-decor-muted: #859eb0;
+  --color-decor-strong: #34cdd7;
+  --color-scroll-thumb: #8fa6b8;
+  --color-scroll-track: #f3f9fb;
+
+  --color-login-page: #1d3c55;
+  --color-login-box: #ffffff;
+  --color-login-box-line: #bbcdd8;
+  --color-login-box-bar: #34cdd7;
+  --color-on-login-box: #1d3c55;
+  --color-on-login-box-strong: #142b3e;
+  --color-on-login-box-muted: #34516a;
+  --color-on-login-box-faint: #34516a;
+  --color-login-title: #1d3c55;
+  --color-login-field-line: #6f8aa0;
+  --color-login-focus: rgba(36, 79, 120, 0.4);
+  --color-logo-plate: transparent;
+
+  --bg-page: none;
+  --bg-header: none;
+  --bg-tabs: none;
+  --bg-tab-on: none;
+  --bg-action: linear-gradient(to bottom in oklab, var(--color-action-top) 0%, var(--color-action) 100%);
+  --bg-action-hover: linear-gradient(var(--color-action-top) 0%, var(--color-action-top) 100%);
+  --bg-action-2: linear-gradient(to bottom in oklab, var(--color-action-2-top) 0%, var(--color-action-2) 100%);
+  --bg-danger: linear-gradient(to bottom in oklab, var(--color-danger-top) 0%, var(--color-danger) 100%);
+  --bg-brand-action: linear-gradient(to bottom in oklab, var(--color-brand-action-top) 0%, var(--color-brand-action) 100%);
+  --bg-table-head: linear-gradient(to bottom in oklab, var(--color-table-head-top) 0%, var(--color-table-head) 100%);
+  --bg-card-head: linear-gradient(to bottom in oklab, var(--color-card-head-top) 0%, var(--color-card-head) 100%);
+  --bg-dialog-head: none;
+  --bg-dialog-foot: linear-gradient(to bottom in oklab, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  --bg-footer: linear-gradient(to bottom in oklab, var(--color-footer-top) 0%, var(--color-footer) 100%);
+  --bg-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%2334516a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  --shadow-btn: var(--bevel-raised), 0 1px 2px rgba(18, 40, 58, 0.25);
+  --shadow-btn-2: var(--bevel-raised), 0 1px 2px rgba(18, 40, 58, 0.1);
+  --shadow-brand-action: var(--bevel-raised), 0 1px 2px rgba(18, 40, 58, 0.25);
+  --shadow-btn-danger: var(--bevel-raised), 0 1px 2px rgba(18, 40, 58, 0.25);
+  --shadow-field-focus: 0 0 0 2px rgba(36, 79, 120, 0.28);
+  --shadow-invalid: 0 0 0 2px rgba(163, 33, 26, 0.25);
+  --shadow-card: var(--bevel-raised), 0 1px 3px rgba(29, 60, 85, 0.1);
+  --shadow-field: var(--bevel-sunken), inset 0 1px 2px rgba(29, 60, 85, 0.06);
+  --shadow-table-head: var(--bevel-raised), inset 0 -1px 0 rgba(29, 60, 85, 0.12);
+  --shadow-dialog: 0 4px 18px rgba(18, 40, 58, 0.22);
+  --shadow-pop: 0 6px 16px rgba(18, 40, 58, 0.22);
+  --shadow-tip: 0 3px 10px rgba(18, 40, 58, 0.25);
+  --shadow-app: 0 1px 4px rgba(18, 40, 58, 0.16);
+  --shadow-tabs: inset 0 -1px #bbcdd8;
+  --shadow-tab: inset 1px 0 #bbcdd8, inset -1px 0 #bbcdd8, inset 0 1px #bbcdd8, inset 0 -1px #bbcdd8;
+  --shadow-tab-on: inset 1px 0 #bbcdd8, inset -1px 0 #bbcdd8, inset 0 3px #34cdd7;
+  --shadow-subtab: inset 1px 0 #bbcdd8, inset -1px 0 #bbcdd8, inset 0 1px #bbcdd8;
+  --shadow-subtab-on: inset 1px 0 #bbcdd8, inset -1px 0 #bbcdd8, inset 0 3px #34cdd7;
+  --shadow-cardtab: inset 1px 0 #bbcdd8, inset -1px 0 #bbcdd8, inset 0 1px #bbcdd8;
+  --shadow-cardtab-on: inset 1px 0 #bbcdd8, inset -1px 0 #bbcdd8, inset 0 3px #34cdd7;
+  --shadow-card-hover: 0 2px 6px rgba(18, 40, 58, 0.16);
+  --shadow-nav-on: inset 3px 0 0 #34cdd7;
+  --shadow-login-box: 0 4px 24px rgba(0, 0, 0, 0.3);
+
+  --card-head-bar-w: 0px;
+  --card-head-size: 13px;
+  --card-head-weight: 600;
+  --card-head-transform: none;
+  --card-stripe: 3px;
+  --btn-hover-filter: none;
+  --shadow-btn-active: none;
+  --tab-gap: 2px;
+  --tab-inset-top: 3px;
+  --tabs-pad: 6px;
+  --subtabs-line-w: 1px;
+  --subtabs-gap: 2px;
+  --subtabs-pad: 0px;
+  --subtab-inset-top: 3px;
+  --subtab-on-overlap: 1px;
+  --cardtabs-pad: 6px;
+  --cardtabs-gap: 2px;
+  --cardtab-inset-top: 3px;
+  --cardtab-on-overlap: 1px;
+  --cardtab-bar-w: 0px;
+  --cardtab-transform: none;
+  --placeholder-color: color-mix(in srgb, var(--color-fg-muted) 60%, transparent);
+  --dialog-line-w: 1px;
+  --dialog-head-bar-w: 3px;
+  --dialog-head-size: 15px;
+  --dialog-head-pad: 0.75rem 1rem;
+  --toast-head-mix: 0%;
+  --toast-line-w: 1px;
+  --toast-bar-w: 4px;
+  --logo-plate-pad: 0px;
+  /* dark surfaces (header, login page): the light ink of the logo */
+  --header-logo-dark-ink: none;
+  --header-logo-light-ink: block;
+  --preview-logo-dark-ink: block;
+  --preview-logo-light-ink: none;
+  --login-logo-dark-ink: block;
+  --login-logo-light-ink: none;
+}
+
+/* Inside the navy header, controls keep light-on-dark contrast: fields stay white (navy ink); ghost buttons, icon
+   buttons and the focus ring use the light ink and the teal ring (5.9:1 on navy, UI component). */
+:root[data-theme='navy'] .app-header {
+  --color-focus: #34cdd7;
+}
+:root[data-theme='navy'] .app-header .btn-ghost {
+  color: #ffffff;
+}
+:root[data-theme='navy'] .app-header .btn-ghost:hover {
+  background-color: #2a5270;
+}
+
+/* sidebar: navy, white links, the current item brand blue with a teal bar; group titles light navy (8:1) */
+:root[data-theme='navy'] .side {
+  background-color: #1d3c55;
+  border-right-color: #12283a;
+  color: #ffffff;
+  --color-focus: #34cdd7;
+}
+:root[data-theme='navy'] .side-title {
+  color: #c8dbe6;
+}
+:root[data-theme='navy'] .side-link {
+  color: #ffffff;
+}
+:root[data-theme='navy'] .side-link .side-icon {
+  color: #c8dbe6;
+}
+:root[data-theme='navy'] .side-link:not(.is-on):hover {
+  background-color: #2a5270;
+  color: #ffffff;
+}
+:root[data-theme='navy'] .side-link:not(.is-on):hover .side-icon,
+:root[data-theme='navy'] .side-link.is-on .side-icon {
+  color: #ffffff;
+}
+:root[data-theme='navy'] .side-link:focus-visible {
+  outline: 2px solid #34cdd7;
+  outline-offset: -2px;
+}
+:root[data-theme='navy'] .side ::-webkit-scrollbar-thumb {
+  background-color: #4b6b85;
+}
+:root[data-theme='navy'] .side-nav {
+  scrollbar-color: #4b6b85 transparent;
+}
+
+/* API Client submenu: the guide line in the sidebar's light navy */
+:root[data-theme='navy'] .side-sub {
+  border-left-color: #4b6b85;
+}
+:root[data-theme='navy'] .side-menu {
+  color: #ffffff;
+}

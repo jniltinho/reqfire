@@ -1,0 +1,28 @@
+# syntax=docker/dockerfile:1
+# Builds the release archives with nothing but Docker on the machine (no Go, no Node):
+#
+#   make dist  →  dist/reqfire_<version>_linux_{amd64,arm64}.tar.gz, dist/reqfire_<version>_windows_amd64.zip
+#                 and dist/checksums.txt
+#
+# which is: docker build -f Dockerfile.build --build-arg VERSION=<version> --output dist .
+
+FROM node:24-bookworm-slim AS frontend
+WORKDIR /src/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN mkdir -p ../web/dist && npx vp build
+
+FROM golang:1.27-bookworm AS build
+RUN apt-get update && apt-get install -y --no-install-recommends zip && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+COPY --from=frontend /src/web/dist ./web/dist
+ARG VERSION=dev
+RUN make archives VERSION=${VERSION}
+
+# only the archives leave the build
+FROM scratch
+COPY --from=build /src/dist/ /

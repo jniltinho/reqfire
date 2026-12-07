@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="690" viewBox="0 0 1200 690">
+<title id="title">O que acontece em uma execução</title><desc id="subtitle">Como o servidor web, a fila e o worker coordenam um teste de carga.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#2bb5b8"/></marker></defs>
+<rect width="1200" height="690" fill="#fff"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<text x="40" y="42" font-size="20" fill="#1d3a5c" font-weight="700">O que acontece em uma execução</text>
+<text x="40" y="68" font-size="13" fill="#4a5a6a">Como o servidor web, a fila e o worker coordenam um teste de carga.</text>
+<path d="M290 142 H324" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M574 142 H608" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858 142 H892" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M449 184 V232" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1017 184 V232" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M955 184 V204 H733 V232" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M324 163 H307 V210 H165 V232" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="40" y="100" width="250" height="84" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="56" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Navegador / cliente API</text>
+<text x="56" y="151" font-size="13" fill="#4a5a6a">UI Vue ou cliente com token</text>
+<rect x="324" y="100" width="250" height="84" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="340" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Servidor web</text>
+<text x="340" y="151" font-size="13" fill="#4a5a6a">Go · REST API</text>
+<rect x="608" y="100" width="250" height="84" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="624" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Fila Redis</text>
+<text x="624" y="151" font-size="13" fill="#4a5a6a">Asynq</text>
+<rect x="892" y="100" width="250" height="84" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="908" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Worker</text>
+<text x="908" y="151" font-size="13" fill="#4a5a6a">Motor de carga</text>
+<rect x="40" y="232" width="250" height="92" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="56" y="257" font-size="15" fill="#1d3a5c" font-weight="700">SQLite</text>
+<text x="56" y="283" font-size="13" fill="#4a5a6a">Execuções, cenários e planos</text>
+<text x="56" y="303" font-size="13" fill="#4a5a6a">Segredos criptografados</text>
+<rect x="324" y="232" width="250" height="92" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="340" y="257" font-size="15" fill="#1d3a5c" font-weight="700">Relatórios</text>
+<text x="340" y="283" font-size="13" fill="#4a5a6a">PDF / CSV</text>
+<rect x="608" y="232" width="250" height="92" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="624" y="257" font-size="15" fill="#1d3a5c" font-weight="700">Dados da execução</text>
+<text x="624" y="283" font-size="13" fill="#4a5a6a">Linhas por segundo + amostras</text>
+<rect x="892" y="232" width="250" height="92" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="908" y="257" font-size="15" fill="#1d3a5c" font-weight="700">API alvo</text>
+<text x="908" y="283" font-size="13" fill="#4a5a6a">https://api.example.com</text>
+<path d="M733 324 V370 H165 V324" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="608" y="390" width="534" height="112" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="624" y="415" font-size="15" fill="#1d3a5c" font-weight="700">Console de logs · OpenSearch/Kibana</text>
+<text x="624" y="441" font-size="13" fill="#4a5a6a">O worker lê os logs após a execução e correlaciona por ID.</text>
+<text x="624" y="461" font-size="13" fill="#4a5a6a">Compare o tempo do cliente com o do servidor.</text>
+<text x="175" y="364" font-size="13" fill="#1d3a5c">O worker grava no SQLite</text>
+<path d="M1087 184 V204 H1160 V446 H1142" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="40" y="533" font-size="15" fill="#1d3a5c" font-weight="700">Linha do tempo de uma execução</text>
+<rect x="40" y="550" width="126" height="52" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="103.0" y="581" font-size="13" fill="#1d3a5c" font-weight="700" text-anchor="middle">Na fila</text>
+<path d="M166 576 H190" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="190" y="550" width="166" height="52" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="273.0" y="572" font-size="13" fill="#1d3a5c" font-weight="700" text-anchor="middle">Aquecimento</text>
+<text x="273.0" y="590" font-size="13" fill="#4a5a6a" text-anchor="middle">Não contabilizado</text>
+<path d="M356 576 H380" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="380" y="550" width="156" height="52" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="458.0" y="572" font-size="13" fill="#1d3a5c" font-weight="700" text-anchor="middle">Nível 1</text>
+<text x="458.0" y="590" font-size="13" fill="#4a5a6a" text-anchor="middle">Ex.: 20 usuários</text>
+<path d="M536 576 H560" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="560" y="550" width="148" height="52" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="634.0" y="572" font-size="13" fill="#1d3a5c" font-weight="700" text-anchor="middle">Nível 2</text>
+<text x="634.0" y="590" font-size="13" fill="#4a5a6a" text-anchor="middle">30 usuários</text>
+<path d="M708 576 H732" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="732" y="550" width="74" height="52" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="769.0" y="581" font-size="13" fill="#1d3a5c" font-weight="700" text-anchor="middle">…</text>
+<path d="M806 576 H830" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="830" y="550" width="174" height="52" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="917.0" y="581" font-size="13" fill="#1d3a5c" font-weight="700" text-anchor="middle">Leitura dos logs</text>
+<path d="M1004 576 H1028" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1028" y="550" width="132" height="52" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="1094.0" y="581" font-size="13" fill="#1d3a5c" font-weight="700" text-anchor="middle">Veredito</text>
+<rect x="40" y="624" width="1120" height="38" rx="8" fill="#eef6f8" stroke="#2bb5b8" stroke-width="1.5"/>
+<text x="56" y="648" font-size="13" fill="#1d3a5c">A execução para antes se a taxa de erros passar de abortErrorRate.</text>
+</g></svg>

@@ -1,0 +1,33 @@
+{
+  "name": "public-apis",
+  "description": "A gentle tour of public test APIs. Keep the levels low: these services are shared",
+  "version": 1,
+  "defaults": {
+    "levels": [1, 2],
+    "duration": "20s",
+    "rampUp": "2s",
+    "timeout": "15s",
+    "abortErrorRate": 0.5,
+    "slo": { "p95": "3s", "errorRate": 0.05 }
+  },
+  "entries": [
+    { "name": "get", "scenario": "get" },
+    {
+      "name": "read-write-mix",
+      "scenarios": [
+        { "scenario": "todos-1", "weight": 70 },
+        { "scenario": "posts", "weight": 30 }
+      ]
+    },
+    {
+      "name": "latency",
+      "scenario": "delay-1",
+      "mode": "latency",
+      "levels": [1],
+      "interval": "2s",
+      "duration": "30s",
+      "slo": { "p95": "3s", "jitter": "500ms", "errorRate": 0.05 }
+    },
+    { "name": "health", "request": { "name": "status-200", "url": "https://httpbin.org/status/200", "expect": "200" }, "levels": [1], "duration": "10s" }
+  ]
+}

@@ -1,0 +1,30 @@
+# reqfire, all in one container: the console, the worker and Redis, with the data in ./data beside this file.
+#
+#   docker compose up -d                                          # → http://localhost:8080
+#   docker compose exec reqfire cat /data/admin-password.txt     # the first administrator's password
+services:
+  reqfire:
+    image: ghcr.io/jniltinho/reqfire:latest
+    container_name: reqfire
+    restart: unless-stopped
+    ports:
+      # loopback only: put a reverse proxy in front, or publish "8080:8080"
+      - "127.0.0.1:${REQFIRE_PORT:-8080}:8080"
+    environment:
+      # first start only; without it a password is generated into /data/admin-password.txt
+      REQFIRE_ADMIN_PASSWORD: ${REQFIRE_ADMIN_PASSWORD:-}
+      # 1 when HTTPS is in front of the console
+      REQFIRE_SECURE_COOKIE: ${REQFIRE_SECURE_COOKIE:-0}
+    volumes:
+      - ./data:/data
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  # ./data is made by Docker as root; the console runs as an unprivileged user (uid 10001) and must own it
+  init:
+    image: ghcr.io/jniltinho/reqfire:latest
+    user: root
+    entrypoint: ["chown", "reqfire:reqfire", "/data"]
+    volumes:
+      - ./data:/data

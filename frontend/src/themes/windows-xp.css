@@ -1,0 +1,413 @@
+/* "Windows XP" theme (light): Luna blue title bars and taskbar, the cream dialog face #ece9d8, the green of the
+ * Start button for the main action, Tahoma. Based on the classic-blue theme of go-cmdb (same role contract) and the
+ * windows-xp palette of go-webbackup. Only role values and recipe parameters, plus the side-* hooks. */
+
+/* "Classic" themes: Windows XP (Luna, blue) and Windows 98 (gray), approximate values adapted for contrast
+ *. Title bars with gradients, the 98 3D relief through the
+ * --bevel-* shadows, Tahoma 11px. Only role values and recipe parameters; square corners. */
+
+/* Classic blue (XP Luna): dialog face #ece9d8, Luna title bar and taskbar gradients (thin light top band, the text
+   area dark enough for 7:1), Start-green action, task-pane card heads, listview headers, orange tab tops */
+:root[data-theme='windows-xp'] {
+  --color-fg: #000000;
+  --color-on-page: #000000;
+  --color-fg-strong: #0b2a6b;
+  --color-fg-muted: #404040;
+  --color-fg-subtle: #404040;
+  --color-link: #00408a;
+  --color-link-hover: #002f66;
+  --color-page: #ece9d8;
+  --color-page-dots: rgba(0, 0, 0, 0.25);
+  --color-surface: #ffffff;
+  --color-surface-2: #dde6fb;
+  --color-surface-3: #e8eefc;
+  --color-row-alt: #f6f5ee;
+  --color-row-hover: #e8eefc;
+  --color-line: #d6d2c2;
+  --color-line-soft: #ebeadb;
+  --color-field: #ffffff;
+  --color-on-field: #000000;
+  --color-field-line: #6e8ba8;
+  --color-field-focus: #2f7d2f;
+  --color-check-line: #6e8ba8;
+  --color-autofill: #000000;
+  --color-action: #1a5c1e;
+  --color-action-top: #1f6421;
+  --color-action-line: #0f3d12;
+  --color-on-action: #ffffff;
+  --color-action-2: #ecebe5;
+  --color-action-2-top: #ffffff;
+  --color-action-2-line: #003c74;
+  --color-action-2-hover-line: #e68b2c;
+  --color-on-action-2: #000000;
+  --color-danger: #7b0000;
+  --color-danger-top: #b00000;
+  --color-danger-line: #b00000;
+  --color-on-danger: #ffffff;
+  --color-brand-action: #1a5c1e;
+  --color-brand-action-top: #1f6421;
+  --color-brand-action-hover: #1d6422;
+  --color-on-brand-action: #ffffff;
+  --color-accent: #3c9a3c;
+  --color-accent-strong: #3c9a3c;
+  --color-selection: #1d50bb;
+  --color-on-selection: #ffffff;
+  --color-focus: #000000;
+  --color-ok: #1b561b;
+  --color-err: #a00000;
+  --color-warn: #6b4500;
+  --color-ok-fill: #1b561b;
+  --color-err-fill: #b00000;
+  --color-warn-fill: #ffcc00;
+  --color-on-ok-fill: #ffffff;
+  --color-on-err-fill: #ffffff;
+  --color-on-warn-fill: #000000;
+  --color-on-neutral-fill: #ffffff;
+  --color-on-strong-fill: #ffffff;
+  --color-on-toast: #ffffff;
+  --color-on-toast-warn: #ffffff;
+  --color-err-soft: #f6e0e0;
+  --color-on-err-soft: #840000;
+  --color-neutral-fill: #555555;
+  --color-strong-fill: #0846c8;
+  --color-ok-soft: #e5eee5;
+  --color-on-ok-soft: #205420;
+  --color-warn-soft: #fff9e0;
+  --color-on-warn-soft: #5c3b00;
+  --color-toast-ok: #1b561b;
+  --color-toast-err: #b00000;
+  --color-toast-warn: #6b4500;
+  --color-header-top: #0048cf;
+  --color-header: #0143cf;
+  --color-on-header: #ffffff;
+  --color-on-header-muted: #ffffff;
+  --color-on-header-subtle: #ffffff;
+  --color-header-bar: #8cb4f0;
+  --color-header-link: #ffffff;
+  --color-header-link-hover: #ffffff;
+  --color-tabs-top: #fbfaf6;
+  --color-tabs: #e3dfcc;
+  --color-tab: #f9f9f6;
+  --color-on-tab: #000000;
+  --color-tab-hover: #ffffff;
+  --color-on-tab-hover: #000000;
+  --color-tab-divider: transparent;
+  --color-on-tab-aux: #000000;
+  --color-on-tab-aux-hover: #00408a;
+  --color-tab-on-top: #ffffff;
+  --color-tab-on: #ffffff;
+  --color-on-tab-on: #000000;
+  --color-tab-on-icon: #0846c8;
+  --color-footer-top: #1c4fbb;
+  --color-footer: #1941a5;
+  --color-footer-bar: #3168d5;
+  --color-on-footer: #ffffff;
+  --color-footer-strong: #ffffff;
+  --color-nav-on: #c1d2ee;
+  --color-on-nav-on: #000000;
+  --color-nav-on-line: #d6d2c2;
+  --color-card-head-top: #ffffff;
+  --color-card-head: #ccd8f7;
+  --color-card-head-bar: #3c9a3c;
+  --color-on-card-head: #0c327d;
+  --color-table-head-top: #fcfbf8;
+  --color-table-head: #ece9d8;
+  --color-on-table-head: #000000;
+  --color-dialog-line: #0831d9;
+  --color-on-dialog: #000000;
+  --color-dialog-head-top: #0048cf;
+  --color-dialog-head: #0143cf;
+  --color-dialog-head-bar: #0143cf;
+  --color-on-dialog-head: #ffffff;
+  --color-backdrop: rgba(0, 0, 0, 0.4);
+  --color-pop-line: #6e8ba8;
+  --color-tooltip: #ffffe1;
+  --color-on-tooltip: #000000;
+  --color-tooltip-bar: #3c9a3c;
+  --color-on-pop: #000000;
+  --color-on-selection-muted: #ffffff;
+  --color-card-hover-line: #2f7d2f;
+  --color-subtab-line: #919b9c;
+  --color-cardtabs: #ffffff;
+  --color-cardtabs-line: #919b9c;
+  --color-cardtab: #f9f9f6;
+  --color-on-cardtab: #000000;
+  --color-cardtab-hover: #ffffff;
+  --color-cardtab-on: #ffffff;
+  --color-on-cardtab-on: #000000;
+  --color-cardtab-bar: #3c9a3c;
+  --color-subtab: #f9f9f6;
+  --color-on-subtab: #000000;
+  --color-subtab-hover: #ffffff;
+  --color-subtab-on: #ffffff;
+  --color-on-subtab-on: #000000;
+  --color-chart-1: #0846c8;
+  --color-decor-ok: #3c9a3c;
+  --color-decor-err: #e81123;
+  --color-decor-warn: #ffcc00;
+  --color-decor-muted: #808080;
+  --color-decor-strong: #0846c8;
+  --color-scroll-thumb: #6e8ba8;
+  --color-scroll-track: #dde6fb;
+  --color-login-page: #ece9d8;
+  --color-login-box: #ffffff;
+  --color-login-box-line: #0831d9;
+  --color-login-box-bar: #0048cf;
+  --color-on-login-box: #000000;
+  --color-on-login-box-strong: #000000;
+  --color-on-login-box-muted: #404040;
+  --color-on-login-box-faint: #404040;
+  --color-login-title: #00408a;
+  --color-login-field-line: #6e8ba8;
+  --color-login-focus: rgba(0, 0, 0, 0.5);
+  --color-logo-plate: #f4f5f5;
+  --bg-page: radial-gradient(var(--color-page-dots) 1px, transparent 1px);
+  --bg-header: linear-gradient(
+    to bottom in oklab,
+    #005ce9 0%,
+    #3f97ff 2%,
+    #2b90ff 4%,
+    #0774fe 6%,
+    var(--color-header-top) 9%,
+    #0046c7 45%,
+    #004bd0 79%,
+    #0048cf 93%,
+    var(--color-header) 100%
+  );
+  --bg-tabs: linear-gradient(to bottom in oklab, var(--color-tabs-top) 0%, var(--color-tabs) 100%);
+  --bg-tab-on: none;
+  --bg-action: linear-gradient(
+    to bottom in oklab,
+    #5fa860 0%,
+    #3f923f 8%,
+    #2b7a2b 15%,
+    var(--color-action-top) 30%,
+    #1d6020 65%,
+    var(--color-action) 90%,
+    #144a17 100%
+  );
+  --bg-action-hover: linear-gradient(var(--color-action-top) 0%, var(--color-action-top) 100%);
+  --bg-action-2: linear-gradient(
+    to bottom in oklab,
+    var(--color-action-2-top) 0%,
+    #fafaf8 20%,
+    #f1f0ea 50%,
+    var(--color-action-2) 72%,
+    #dcd8cc 90%,
+    #cbc5b6 100%
+  );
+  --bg-danger: linear-gradient(to bottom in oklab, #e05050 0%, #c81e1e 10%, var(--color-danger-top) 30%, var(--color-danger) 100%);
+  --bg-brand-action: linear-gradient(
+    to bottom in oklab,
+    #5fa860 0%,
+    #3f923f 8%,
+    #2b7a2b 15%,
+    var(--color-brand-action-top) 30%,
+    #1d6020 65%,
+    var(--color-brand-action) 90%,
+    #144a17 100%
+  );
+  --bg-table-head: linear-gradient(
+    to bottom in oklab,
+    var(--color-table-head-top) 0%,
+    #f6f4ec 40%,
+    var(--color-table-head) 75%,
+    #e2dec9 100%
+  );
+  --bg-card-head: linear-gradient(to right in oklab, var(--color-card-head-top) 0%, var(--color-card-head) 100%);
+  --bg-dialog-head: linear-gradient(
+    to bottom in oklab,
+    #005ce9 0%,
+    #3f97ff 4%,
+    #2b90ff 8%,
+    #0774fe 12%,
+    var(--color-dialog-head-top) 18%,
+    #0046c7 50%,
+    #004bd0 80%,
+    #0048cf 93%,
+    var(--color-dialog-head) 100%
+  );
+  --bg-dialog-foot: linear-gradient(to bottom in oklab, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  --bg-footer: linear-gradient(
+    to bottom in oklab,
+    #3168d5 0%,
+    #3888e9 4%,
+    #4993e6 8%,
+    #2c66d6 14%,
+    var(--color-footer-top) 26%,
+    #1a4ab6 62%,
+    #1c4fbb 86%,
+    var(--color-footer) 100%
+  );
+  --bg-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%234f4f4f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-btn:
+    var(--bevel-raised), 0 2px 5px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+  --shadow-btn-2: var(--bevel-raised), 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+  --shadow-brand-action:
+    var(--bevel-raised), 0 2px 5px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+  --shadow-btn-danger:
+    var(--bevel-raised), 0 2px 5px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+  --shadow-field-focus: 0 0 0 2px rgba(47, 125, 47, 0.25);
+  --shadow-invalid: 0 0 0 2px rgba(176, 0, 0, 0.25);
+  --shadow-card: var(--bevel-raised), 0 3px 8px rgba(0, 0, 0, 0.22);
+  --shadow-field: var(--bevel-sunken), inset 0 1px 2px rgba(0, 0, 0, 0.14);
+  --shadow-table-head: var(--bevel-raised), inset 0 -1px 0 #cbc7b8, inset 0 -2px 0 #d6d2c2, inset 0 -3px 0 #e2decd;
+  --shadow-dialog: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --shadow-tip: 0 3px 10px rgba(0, 0, 0, 0.35);
+  --shadow-app: 0 3px 14px rgba(0, 0, 0, 0.3);
+  --shadow-tabs: inset 0 -1px #919b9c;
+  --shadow-tab-on: inset 1px 0 #91a7b4, inset -1px 0 #91a7b4, inset 0 1px #a65e00, inset 0 2px #e68b2c, inset 0 3px #ffc73c;
+  --shadow-subtab-on: inset 1px 0 #91a7b4, inset -1px 0 #91a7b4, inset 0 1px #a65e00, inset 0 2px #e68b2c, inset 0 3px #ffc73c;
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-nav-on: inset 3px 0 0 #a65e00;
+  --shadow-login-box: 0 0 0 1px #166aee, 0 0 0 3px #0831d9, 0 8px 24px rgba(0, 0, 0, 0.35);
+  --font-sans: Tahoma, Verdana, 'Segoe UI', Arial, sans-serif;
+  --font-size-base: 11px;
+  --card-head-bar-w: 0px;
+  --card-head-size: 12px;
+  --card-head-weight: 600;
+  --card-head-transform: none;
+  --card-stripe: 3px;
+  --btn-hover-filter: none;
+  --shadow-btn-active: none;
+  --shadow-tab: inset 1px 0 #91a7b4, inset -1px 0 #91a7b4, inset 0 1px #91a7b4, inset 0 -1px #91a7b4, inset 0 -7px 7px rgba(0, 0, 0, 0.06);
+  --tab-gap: 2px;
+  --tab-inset-top: 3px;
+  --tabs-pad: 6px;
+  --subtabs-line-w: 1px;
+  --subtabs-gap: 2px;
+  --subtabs-pad: 0px;
+  --shadow-subtab: inset 1px 0 #91a7b4, inset -1px 0 #91a7b4, inset 0 1px #91a7b4, inset 0 -7px 7px rgba(0, 0, 0, 0.06);
+  --subtab-inset-top: 3px;
+  --subtab-on-overlap: 1px;
+  --cardtabs-pad: 6px;
+  --cardtabs-gap: 2px;
+  --shadow-cardtab: inset 1px 0 #91a7b4, inset -1px 0 #91a7b4, inset 0 1px #91a7b4, inset 0 -7px 7px rgba(0, 0, 0, 0.06);
+  --shadow-cardtab-on: inset 1px 0 #91a7b4, inset -1px 0 #91a7b4, inset 0 1px #a65e00, inset 0 2px #e68b2c, inset 0 3px #ffc73c;
+  --cardtab-inset-top: 3px;
+  --cardtab-on-overlap: 1px;
+  --cardtab-bar-w: 0px;
+  --cardtab-transform: none;
+  --placeholder-color: color-mix(in srgb, var(--color-fg-muted) 60%, transparent);
+  --preview-logo-dark-ink: block;
+  --preview-logo-light-ink: none;
+  --dialog-line-w: 2px;
+  --dialog-head-bar-w: 3px;
+  --dialog-head-size: 13px;
+  --dialog-head-pad: 0.5rem 0.75rem;
+  --toast-head-mix: 100%;
+  --toast-line-w: 2px;
+  --toast-bar-w: 2px;
+  --logo-plate-pad: 4px 6px;
+  --header-logo-dark-ink: none;
+  --header-logo-light-ink: block;
+  --login-shadow-y: 4px; /* below the 3 px window frame of the box shadow */
+  --login-logo-dark-ink: block;
+  --login-logo-light-ink: none;
+}
+
+/* ── Sidebar, Windows XP (Luna): the Explorer task pane ─────────────────────────────────────────────────────────
+   Blue pane gradient with "task boxes": a header bar fading white → #c6d3f7 with the group title, and a light body
+   with the links. No text sits directly on the pane blue (white on #6375d6 is only 4.2:1); every text/background pair
+   below is WCAG AAA (≥ 7:1): #0c327d on #fff 11.9, on #c6d3f7 7.9, on #d6dff7 8.9; hover #002a7a on #eef3ff 11.7;
+   current item white on #1f4fa8 7.7. */
+:root[data-theme='windows-xp'] .side {
+  background: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);
+  border-right: 1px solid #3b4fb0;
+}
+
+:root[data-theme='windows-xp'] .side-nav {
+  padding: 10px 10px 12px;
+  scrollbar-color: #9db3ec #6375d6;
+}
+
+:root[data-theme='windows-xp'] .side-group {
+  margin-bottom: 12px;
+  background: #d6dff7;
+  border: 1px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(10, 30, 90, 0.35);
+}
+
+:root[data-theme='windows-xp'] .side-title {
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0c327d;
+  text-transform: none;
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 35%, #c6d3f7 100%);
+  border-bottom: 1px solid #b4c6f0;
+}
+
+:root[data-theme='windows-xp'] .side-link {
+  margin: 1px 4px;
+  padding: 4px 8px;
+  color: #0c327d;
+  border: 1px solid transparent;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+:root[data-theme='windows-xp'] .side-group > .side-link:first-of-type {
+  margin-top: 5px;
+}
+
+:root[data-theme='windows-xp'] .side-group > .side-link:last-child {
+  margin-bottom: 5px;
+}
+
+:root[data-theme='windows-xp'] .side-link .side-icon {
+  color: #1f4fa8;
+}
+
+/* hover: the XP task link — underlined, a lighter hot track with a thin Luna-blue frame */
+:root[data-theme='windows-xp'] .side-link:not(.is-on):hover {
+  color: #002a7a;
+  background: #eef3ff;
+  border-color: #7da2ce;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:root[data-theme='windows-xp'] .side-link:not(.is-on):hover .side-icon {
+  color: #002a7a;
+}
+
+/* current page: Luna selection blue with a light inner edge */
+:root[data-theme='windows-xp'] .side-link.is-on,
+:root[data-theme='windows-xp'] .side-link.is-on:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #2250a6 0%, #1f4ba0 55%, #1a4496 100%);
+  border-color: #123a86;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:root[data-theme='windows-xp'] .side-link.is-on .side-icon {
+  color: #ffffff;
+}
+
+:root[data-theme='windows-xp'] .side-link:focus-visible {
+  outline: 1px dotted #0c327d;
+  outline-offset: -3px;
+}
+
+/* XP: title-bar text carries the Luna drop shadow */
+:root[data-theme='windows-xp'] .app-header,
+:root[data-theme='windows-xp'] .side > .side-brand {
+  text-shadow: 1px 1px 0 rgba(0, 0, 40, 0.55);
+}
+
+/* API Client submenu: an XP task pane sub-list, dotted guide in Luna blue */
+:root[data-theme='windows-xp'] .side-sub {
+  margin-left: 20px;
+  border-left: 1px dotted #7da2ce;
+}
+:root[data-theme='windows-xp'] .side-menu {
+  width: calc(100% - 8px);
+  font-size: 13px; /* XP buttons are 11px; this one reads as a link */
+}

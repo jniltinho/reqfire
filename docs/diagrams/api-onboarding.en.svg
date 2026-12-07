@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440" role="img" aria-labelledby="title subtitle">
+<title id="title">How to add a new API for load testing</title><desc id="subtitle">From the API URL to your first report in 7 steps</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#2bb5b8"/></marker><marker id="retry" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#a16207"/></marker></defs>
+<rect x="0" y="0" width="2560" height="1440" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="64" y="51" width="116" height="8" rx="4" fill="#2bb5b8" stroke="none" stroke-width="2"/>
+<text x="64" y="124" font-size="56" fill="#1f2937" font-weight="800">How to add a new API for load testing</text>
+<text x="64" y="175" font-size="34" fill="#6b7280" font-weight="400">From the API URL to your first report in 7 steps</text>
+<rect x="1740" y="43" width="752" height="172" rx="18" fill="#eef6f8" stroke="#c7dce2" stroke-width="2"/>
+<text x="1770" y="85" font-size="30" fill="#1f2937" font-weight="750">Before you start</text>
+<text x="1770" y="122" font-size="24" fill="#1f2937" font-weight="400"><tspan x="1770" dy="0">API URL and a sample JSON body</tspan><tspan x="1770" dy="32">Permission to generate load on that host</tspan><tspan x="1770" dy="32">Operator role (or Admin for steps 1 and 2)</tspan></text>
+<path d="M492 475 H540" fill="none" stroke="#2bb5b8" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M968 475 H1016" fill="none" stroke="#2bb5b8" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1864 475 H1912" fill="none" stroke="#2bb5b8" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1960 726 V760 H32 V1030 H64" fill="none" stroke="#2bb5b8" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M524 1030 H546" fill="none" stroke="#2bb5b8" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M846 1030 H924" fill="none" stroke="#2bb5b8" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1614 1030 H1670" fill="none" stroke="#2bb5b8" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M696 922 V804 H2070 V726" fill="none" stroke="#a16207" stroke-width="4" stroke-linejoin="round" marker-end="url(#retry)"/>
+<text x="724" y="794" font-size="24" fill="#854d0e" font-weight="700">No → fix it in step 4</text>
+<text x="885" y="1008" font-size="24" fill="#1f2937" font-weight="700" text-anchor="middle">Yes</text>
+<g id="step-1">
+<rect x="64" y="260" width="428" height="466" rx="18" fill="#eef6f8" stroke="#c7dce2" stroke-width="2"/>
+<circle cx="119" cy="315" r="32" fill="#2bb5b8"/>
+<text x="119" y="327" font-size="36" fill="#1f2937" font-weight="800" text-anchor="middle">1</text>
+<text x="166" y="307" font-size="36" fill="#1f2937" font-weight="750"><tspan x="166" dy="0">Authorize</tspan><tspan x="166" dy="38">the host</tspan></text>
+<rect x="88" y="360" width="110" height="38" rx="12" fill="#7c3aed" stroke="none" stroke-width="2"/>
+<text x="143.0" y="387" font-size="24" fill="#fff" font-weight="600" text-anchor="middle">Admin</text>
+<text x="88" y="449" font-size="26" fill="#1f2937" font-weight="400"><tspan x="88" dy="0">Settings → Authorized</tspan><tspan x="88" dy="34">targets → Authorize host</tspan></text>
+<rect x="88" y="509" width="380" height="74" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="278" y="540" font-size="22" fill="#1f2937" font-weight="600" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace"><tspan x="278" dy="0">reqfire target add</tspan><tspan x="278" dy="28">api.example.com</tspan></text>
+<text x="88" y="628" font-size="26" fill="#1f2937" font-weight="400"><tspan x="88" dy="0">Without this, probe requests</tspan><tspan x="88" dy="34">and tests are rejected</tspan></text>
+</g>
+<g id="step-2">
+<rect x="540" y="260" width="428" height="466" rx="18" fill="#eef6f8" stroke="#c7dce2" stroke-width="2"/>
+<circle cx="595" cy="315" r="32" fill="#2bb5b8"/>
+<text x="595" y="327" font-size="36" fill="#1f2937" font-weight="800" text-anchor="middle">2</text>
+<text x="642" y="327" font-size="36" fill="#1f2937" font-weight="750">Connect logs</text>
+<rect x="564" y="360" width="110" height="38" rx="12" fill="#7c3aed" stroke="none" stroke-width="2"/>
+<text x="619.0" y="387" font-size="24" fill="#fff" font-weight="600" text-anchor="middle">Admin</text>
+<rect x="684" y="360" width="145" height="38" rx="12" fill="#e5e7eb" stroke="none" stroke-width="2"/>
+<text x="756.5" y="387" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">Optional</text>
+<text x="564" y="437" font-size="24" fill="#1f2937" font-weight="400">Settings → Log connections</text>
+<text x="564" y="485" font-size="24" fill="#1f2937" font-weight="400"><tspan x="564" dy="0">The environment’s Kibana or</tspan><tspan x="564" dy="34">OpenSearch</tspan></text>
+<text x="564" y="567" font-size="24" fill="#1f2937" font-weight="400"><tspan x="564" dy="0">logs-sandbox (sandbox)</tspan><tspan x="564" dy="34">logs-prod (production)</tspan></text>
+<text x="564" y="649" font-size="24" fill="#1f2937" font-weight="400"><tspan x="564" dy="0">Compares client</tspan><tspan x="564" dy="34">and server timing</tspan></text>
+</g>
+<g id="step-3">
+<rect x="1016" y="260" width="848" height="466" rx="18" fill="#eef6f8" stroke="#c7dce2" stroke-width="2"/>
+<circle cx="1071" cy="315" r="32" fill="#2bb5b8"/>
+<text x="1071" y="327" font-size="36" fill="#1f2937" font-weight="800" text-anchor="middle">3</text>
+<text x="1118" y="327" font-size="36" fill="#1f2937" font-weight="750">Add the scenario</text>
+<rect x="1695" y="297" width="145" height="38" rx="12" fill="#2bb5b8" stroke="none" stroke-width="2"/>
+<text x="1767.5" y="324" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">Operator</text>
+<rect x="1040" y="358" width="420" height="292" rx="18" fill="#f9fdfd" stroke="#addddf" stroke-width="2"/>
+<rect x="1476" y="358" width="364" height="292" rx="18" fill="#fff" stroke="#c7dce2" stroke-width="2"/>
+<rect x="1054" y="368" width="38" height="38" rx="12" fill="#ccefee" stroke="none" stroke-width="2"/>
+<text x="1073.0" y="395" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">A</text>
+<rect x="1100" y="368" width="192" height="38" rx="12" fill="#ccefee" stroke="none" stroke-width="2"/>
+<text x="1196.0" y="395" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">Recommended</text>
+<rect x="1490" y="368" width="38" height="38" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="1509.0" y="395" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">B</text>
+<text x="1054" y="435" font-size="24" fill="#1f2937" font-weight="750">Scenarios → Import requests</text>
+<text x="1490" y="435" font-size="26" fill="#1f2937" font-weight="750">New scenario (manual)</text>
+<text x="1054" y="465" font-size="24" fill="#1f2937" font-weight="400"><tspan x="1054" dy="0">Paste the URL, then</tspan><tspan x="1054" dy="32">the JSON body</tspan><tspan x="1054" dy="38">The scenario is named</tspan><tspan x="1054" dy="32">after the URL path</tspan><tspan x="1054" dy="38">Existing URL + new body</tspan><tspan x="1054" dy="32">= new variant</tspan></text>
+<text x="1490" y="465" font-size="24" fill="#1f2937" font-weight="400"><tspan x="1490" dy="0">Tabs: Request,</tspan><tspan x="1490" dy="32">Authentication,</tspan><tspan x="1490" dy="32">Body, Checks, Logs</tspan></text>
+<rect x="1040" y="657" width="800" height="62" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="1054" y="682" font-size="24" fill="#1f2937" font-weight="400" font-family="Consolas, Liberation Mono, monospace"><tspan x="1054" dy="0">https://api.example.com/search/v1</tspan><tspan x="1054" dy="27">{ &quot;...&quot;: &quot;request body&quot; }</tspan></text>
+</g>
+<g id="step-4">
+<rect x="1912" y="260" width="580" height="466" rx="18" fill="#eef6f8" stroke="#c7dce2" stroke-width="2"/>
+<circle cx="1967" cy="315" r="32" fill="#2bb5b8"/>
+<text x="1967" y="327" font-size="36" fill="#1f2937" font-weight="800" text-anchor="middle">4</text>
+<text x="2014" y="327" font-size="36" fill="#1f2937" font-weight="750">Name and review</text>
+<rect x="1936" y="360" width="145" height="38" rx="12" fill="#2bb5b8" stroke="none" stroke-width="2"/>
+<text x="2008.5" y="387" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">Operator</text>
+<text x="1936" y="448" font-size="26" fill="#1f2937" font-weight="400">Scenarios → Edit</text>
+<text x="1936" y="489" font-size="26" fill="#1f2937" font-weight="400">Include the environment in the name:</text>
+<rect x="1936" y="504" width="154" height="38" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="2013.0" y="531" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace">search-prod</text>
+<rect x="2102" y="504" width="270" height="38" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="2237.0" y="531" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace">search-sandbox-aws</text>
+<text x="1936" y="582" font-size="26" fill="#1f2937" font-weight="400"><tspan x="1936" dy="0">Set the timeout above the slowest</tspan><tspan x="1936" dy="34">response time (120 s)</tspan></text>
+<text x="1936" y="657" font-size="24" fill="#1f2937" font-weight="400">Mark tokens and cookies as secret</text>
+</g>
+<g id="step-5">
+<rect x="64" y="850" width="460" height="390" rx="18" fill="#eef6f8" stroke="#c7dce2" stroke-width="2"/>
+<circle cx="119" cy="905" r="32" fill="#2bb5b8"/>
+<text x="119" y="917" font-size="36" fill="#1f2937" font-weight="800" text-anchor="middle">5</text>
+<text x="166" y="897" font-size="36" fill="#1f2937" font-weight="750"><tspan x="166" dy="0">Check with</tspan><tspan x="166" dy="38">the probe</tspan></text>
+<rect x="88" y="950" width="145" height="38" rx="12" fill="#2bb5b8" stroke="none" stroke-width="2"/>
+<text x="160.5" y="977" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">Operator</text>
+<text x="88" y="1042" font-size="26" fill="#1f2937" font-weight="400">Probe → sends 1 request</text>
+<text x="88" y="1090" font-size="24" fill="#1f2937" font-weight="400"><tspan x="88" dy="0">Status, DNS, connection, TLS,</tspan><tspan x="88" dy="34">time to first byte</tspan></text>
+<text x="88" y="1172" font-size="24" fill="#1f2937" font-weight="400">Checks and result fields</text>
+</g>
+<path d="M696 922 L846 1030 L696 1138 L546 1030 Z" fill="#e4f7f7" stroke="#2bb5b8" stroke-width="2"/>
+<text x="696" y="1022" font-size="30" fill="#1f2937" font-weight="750" text-anchor="middle"><tspan x="696" dy="0">Did the</tspan><tspan x="696" dy="34">probe pass?</tspan></text>
+<g id="step-6">
+<rect x="924" y="850" width="690" height="390" rx="18" fill="#eef6f8" stroke="#c7dce2" stroke-width="2"/>
+<circle cx="979" cy="905" r="32" fill="#2bb5b8"/>
+<text x="979" y="917" font-size="36" fill="#1f2937" font-weight="800" text-anchor="middle">6</text>
+<text x="1026" y="917" font-size="36" fill="#1f2937" font-weight="750">Add it to a plan</text>
+<rect x="948" y="950" width="145" height="38" rx="12" fill="#2bb5b8" stroke="none" stroke-width="2"/>
+<text x="1020.5" y="977" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">Operator</text>
+<text x="948" y="1035" font-size="26" fill="#1f2937" font-weight="400">Plans → Edit (or New plan)</text>
+<rect x="948" y="1052" width="624" height="38" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="1260.0" y="1079" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace">{ &quot;name&quot;: &quot;search&quot;, &quot;scenario&quot;: &quot;search-prod&quot; }</text>
+<text x="948" y="1128" font-size="26" fill="#1f2937" font-weight="400"><tspan x="948" dy="0">Load levels, duration, and criteria:</tspan><tspan x="948" dy="34">p50 ≤ 500 ms · p95 ≤ 2 s · errors ≤ 5%</tspan></text>
+<text x="948" y="1209" font-size="24" fill="#1f2937" font-weight="400">Shortcut: Scenarios → Run (no plan)</text>
+</g>
+<g id="step-7">
+<rect x="1670" y="850" width="822" height="390" rx="18" fill="#eef6f8" stroke="#c7dce2" stroke-width="2"/>
+<circle cx="1725" cy="905" r="32" fill="#2bb5b8"/>
+<text x="1725" y="917" font-size="36" fill="#1f2937" font-weight="800" text-anchor="middle">7</text>
+<text x="1772" y="917" font-size="36" fill="#1f2937" font-weight="750">Run and read the results</text>
+<rect x="1694" y="950" width="145" height="38" rx="12" fill="#2bb5b8" stroke="none" stroke-width="2"/>
+<text x="1766.5" y="977" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">Operator</text>
+<text x="1694" y="1035" font-size="26" fill="#1f2937" font-weight="400">Plans → Run</text>
+<rect x="1694" y="1052" width="540" height="38" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="1964.0" y="1079" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace">reqfire run --plan production</text>
+<rect x="1694" y="1110" width="774" height="106" rx="18" fill="#fff" stroke="#c7dce2" stroke-width="2"/>
+<rect x="1708" y="1122" width="354" height="38" rx="12" fill="#ccefee" stroke="none" stroke-width="2"/>
+<text x="1885.0" y="1149" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">PASSED / FAILED</text>
+<rect x="2074" y="1122" width="360" height="38" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="2254.0" y="1149" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">Summary and full PDF</text>
+<rect x="1708" y="1168" width="86" height="38" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="1751.0" y="1195" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">CSV</text>
+<rect x="1806" y="1168" width="105" height="38" rx="12" fill="#e9edf1" stroke="none" stroke-width="2"/>
+<text x="1858.5" y="1195" font-size="24" fill="#1f2937" font-weight="600" text-anchor="middle">JUnit</text>
+</g>
+<rect x="64" y="1290" width="2428" height="82" rx="18" fill="#fffbeb" stroke="#fde3a7" stroke-width="2"/>
+<rect x="65" y="1291" width="10" height="80" rx="5" fill="#f59e0b" stroke="none" stroke-width="2"/>
+<text x="94" y="1341" font-size="28" fill="#78350f" font-weight="600">Production: start with the latency entry or with low levels. Test only systems you have permission to load.</text>
+<text x="2492" y="1410" font-size="24" fill="#6b7280" font-weight="400" text-anchor="end">Reqfire · docs/diagrams/api-onboarding</text>
+</g></svg>

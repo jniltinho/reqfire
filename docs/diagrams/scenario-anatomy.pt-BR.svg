@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="652" viewBox="0 0 1200 652">
+<title id="title">Anatomia de um cenário</title><desc id="subtitle">Um cenário é uma requisição HTTP que o teste de carga repete.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#2bb5b8"/></marker></defs>
+<rect width="1200" height="652" fill="#fff"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<text x="40" y="42" font-size="20" fill="#1d3a5c" font-weight="700">Anatomia de um cenário</text>
+<text x="40" y="68" font-size="13" fill="#4a5a6a">Um cenário é uma requisição HTTP que o teste de carga repete.</text>
+<path d="M600 284 V266 H220 V248" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 284 V266 H600 V248" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 284 V266 H980 V248" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M555 334 V357 H380 V382" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M645 334 V357 H965 V382" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="40" y="100" width="360" height="148" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="56" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Requisição</text>
+<text x="56" y="151" font-size="13" fill="#4a5a6a">Nome e descrição</text>
+<text x="56" y="171" font-size="13" fill="#4a5a6a">Método + URL, tipo, timeout (segundos)</text>
+<text x="56" y="191" font-size="13" fill="#4a5a6a">Seguir redirecionamentos</text>
+<text x="56" y="211" font-size="13" fill="#4a5a6a">Cabeçalhos (os secretos são criptografados)</text>
+<rect x="420" y="100" width="360" height="148" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="436" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Autenticação</text>
+<text x="436" y="151" font-size="13" fill="#4a5a6a">Nenhuma, bearer token, básica ou cookie</text>
+<text x="436" y="171" font-size="13" fill="#4a5a6a">A básica usa usuário + senha</text>
+<text x="436" y="191" font-size="13" fill="#4a5a6a">Segredos criptografados em repouso</text>
+<text x="436" y="211" font-size="13" fill="#4a5a6a">Os valores secretos não são mais exibidos</text>
+<rect x="800" y="100" width="360" height="148" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="816" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Corpo da requisição</text>
+<text x="816" y="151" font-size="13" fill="#4a5a6a">Uma ou mais variantes de corpo</text>
+<text x="816" y="171" font-size="13" fill="#4a5a6a">Modo alternado (rotate) ou aleatório</text>
+<rect x="460" y="284" width="280" height="50" rx="8" fill="#1d3a5c" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="600" y="315" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Cenário (ex.: auth)</text>
+<rect x="40" y="382" width="690" height="181" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="56" y="407" font-size="15" fill="#1d3a5c" font-weight="700">Verificações da resposta</text>
+<text x="56" y="433" font-size="13" fill="#4a5a6a">Status esperado (2xx, 200–299) e texto que o corpo deve conter</text>
+<text x="56" y="453" font-size="13" fill="#4a5a6a">Regras JSON usam caminho, operador e valor quando aplicável</text>
+<text x="56" y="473" font-size="13" fill="#4a5a6a">Operadores: igual, diferente, existe, contém. Violar uma regra conta como erro.</text>
+<text x="56" y="493" font-size="13" fill="#4a5a6a">O campo de ID de correlação liga a requisição ao log do servidor</text>
+<text x="56" y="513" font-size="13" fill="#4a5a6a">Os campos de resultado são contados por valor (ex.: AUTORIZADO, NEGADO)</text>
+<rect x="750" y="382" width="410" height="181" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="766" y="407" font-size="15" fill="#1d3a5c" font-weight="700">Logs</text>
+<text x="766" y="433" font-size="13" fill="#4a5a6a">Conexão de logs (OpenSearch/Kibana) e consulta</text>
+<text x="766" y="453" font-size="13" fill="#4a5a6a">Campo de tempo do servidor</text>
+<text x="766" y="473" font-size="13" fill="#4a5a6a">duration_seconds</text>
+<rect x="40" y="586" width="1120" height="38" rx="8" fill="#eef6f8" stroke="#2bb5b8" stroke-width="1.5"/>
+<text x="56" y="610" font-size="13" fill="#1d3a5c">A Sonda envia UMA requisição para conferir o cenário antes de qualquer carga.</text>
+</g></svg>

@@ -1,0 +1,27 @@
+# real request payloads and browser cookies with live tokens: never in the repository
+base/
+
+# local configuration, data and secrets
+config.toml
+data/
+data-local/
+redis/
+*.db
+*.db-wal
+*.db-shm
+*.key
+*.pem
+admin-password.txt
+.env
+bundle.env
+
+# build output
+bin/
+/dist/
+web/dist/*
+!web/dist/.gitkeep
+node_modules/
+
+# local tool settings and logs
+.claude/settings.local.json
+*.log

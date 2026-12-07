@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Public test APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "httpbin", "value": "https://httpbin.org" },
+    { "key": "placeholder", "value": "https://jsonplaceholder.typicode.com" }
+  ],
+  "item": [
+    {
+      "name": "httpbin",
+      "item": [
+        {
+          "name": "Echo query and headers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{httpbin}}/get?page=1&q=reqfire", "query": [{ "key": "page", "value": "1" }, { "key": "q", "value": "reqfire" }] }
+          }
+        },
+        {
+          "name": "Post JSON",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"name\": \"reqfire\", \"tags\": [\"load\", \"api\"] }", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{httpbin}}/post" }
+          }
+        },
+        {
+          "name": "Bearer token",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}" }] },
+            "url": { "raw": "{{httpbin}}/bearer" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "JSONPlaceholder",
+      "item": [
+        { "name": "List posts of a user", "request": { "method": "GET", "url": { "raw": "{{placeholder}}/posts?userId=1", "query": [{ "key": "userId", "value": "1" }] } } },
+        {
+          "name": "Create a post",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"title\": \"hello\", \"body\": \"created by a test\", \"userId\": 1 }", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{placeholder}}/posts" }
+          }
+        }
+      ]
+    }
+  ]
+}

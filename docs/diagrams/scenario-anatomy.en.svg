@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="652" viewBox="0 0 1200 652">
+<title id="title">Anatomy of a scenario</title><desc id="subtitle">A scenario is one HTTP request that the load test repeats.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#2bb5b8"/></marker></defs>
+<rect width="1200" height="652" fill="#fff"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<text x="40" y="42" font-size="20" fill="#1d3a5c" font-weight="700">Anatomy of a scenario</text>
+<text x="40" y="68" font-size="13" fill="#4a5a6a">A scenario is one HTTP request that the load test repeats.</text>
+<path d="M600 284 V266 H220 V248" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 284 V266 H600 V248" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 284 V266 H980 V248" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M555 334 V357 H380 V382" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M645 334 V357 H965 V382" fill="none" stroke="#2bb5b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="40" y="100" width="360" height="148" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="56" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Request</text>
+<text x="56" y="151" font-size="13" fill="#4a5a6a">Name and description</text>
+<text x="56" y="171" font-size="13" fill="#4a5a6a">Method + URL, type, timeout (seconds)</text>
+<text x="56" y="191" font-size="13" fill="#4a5a6a">Follow redirects</text>
+<text x="56" y="211" font-size="13" fill="#4a5a6a">Headers (secret headers are encrypted)</text>
+<rect x="420" y="100" width="360" height="148" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="436" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Authentication</text>
+<text x="436" y="151" font-size="13" fill="#4a5a6a">None, bearer token, basic or cookie</text>
+<text x="436" y="171" font-size="13" fill="#4a5a6a">Basic uses a user + password</text>
+<text x="436" y="191" font-size="13" fill="#4a5a6a">Secrets are encrypted at rest</text>
+<text x="436" y="211" font-size="13" fill="#4a5a6a">Secret values are never shown again</text>
+<rect x="800" y="100" width="360" height="148" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="816" y="125" font-size="15" fill="#1d3a5c" font-weight="700">Request body</text>
+<text x="816" y="151" font-size="13" fill="#4a5a6a">One or more body variants</text>
+<text x="816" y="171" font-size="13" fill="#4a5a6a">Rotate (in turn) or random</text>
+<rect x="460" y="284" width="280" height="50" rx="8" fill="#1d3a5c" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="600" y="315" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Scenario (e.g. auth)</text>
+<rect x="40" y="382" width="690" height="181" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="56" y="407" font-size="15" fill="#1d3a5c" font-weight="700">Response checks</text>
+<text x="56" y="433" font-size="13" fill="#4a5a6a">Expected status (2xx, 200–299) and text the body must contain</text>
+<text x="56" y="453" font-size="13" fill="#4a5a6a">JSON rules use a path, operator and value when applicable</text>
+<text x="56" y="473" font-size="13" fill="#4a5a6a">Operators: equals, not equals, exists, contains. A broken rule counts as an error.</text>
+<text x="56" y="493" font-size="13" fill="#4a5a6a">Correlation ID field links the request to its server log</text>
+<text x="56" y="513" font-size="13" fill="#4a5a6a">Outcome fields are counted per value (e.g. AUTORIZADO, NEGADO)</text>
+<rect x="750" y="382" width="410" height="181" rx="8" fill="#eef6f8" stroke="#1d3a5c" stroke-width="1.5"/>
+<text x="766" y="407" font-size="15" fill="#1d3a5c" font-weight="700">Logs</text>
+<text x="766" y="433" font-size="13" fill="#4a5a6a">Log connection (OpenSearch/Kibana) and query</text>
+<text x="766" y="453" font-size="13" fill="#4a5a6a">Server time field</text>
+<text x="766" y="473" font-size="13" fill="#4a5a6a">duration_seconds</text>
+<rect x="40" y="586" width="1120" height="38" rx="8" fill="#eef6f8" stroke="#2bb5b8" stroke-width="1.5"/>
+<text x="56" y="610" font-size="13" fill="#1d3a5c">A probe (Probe page) sends ONE request to check the scenario before any load.</text>
+</g></svg>
