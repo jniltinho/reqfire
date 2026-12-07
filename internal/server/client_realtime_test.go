@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -170,13 +171,15 @@ func TestWebSocketRelay(t *testing.T) {
 	}
 	c5.c.CloseNow()
 
-	// a connect frame over 64 KiB is not read: the browser connection closes with 1009
+	// a connect frame over 64 KiB is not read: the browser connection closes with 1009. The server stops reading
+	// mid-frame, so the write can be reset before it ends and the reset can overtake the close frame
 	c6, _, _ := e.ws(t, hs.URL, op, origin)
-	c6.send(map[string]any{"type": "connect", "request": map[string]any{"url": fxWS + "/echo", "headers": []map[string]string{{"name": "X-Pad", "value": strings.Repeat("z", 100<<10)}}}})
+	b6, _ := json.Marshal(map[string]any{"type": "connect", "request": map[string]any{"url": fxWS + "/echo", "headers": []map[string]string{{"name": "X-Pad", "value": strings.Repeat("z", 100<<10)}}}})
+	_ = c6.c.Write(context.Background(), websocket.MessageText, b6)
 	ctx6, cancel6 := context.WithTimeout(context.Background(), 5*time.Second)
 	_, _, err6 := c6.c.Read(ctx6)
 	cancel6()
-	if websocket.CloseStatus(err6) != websocket.StatusMessageTooBig {
+	if st := websocket.CloseStatus(err6); err6 == nil || errors.Is(err6, context.DeadlineExceeded) || (st != -1 && st != websocket.StatusMessageTooBig) {
 		t.Fatalf("connect frame: %v", err6)
 	}
 
