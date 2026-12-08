@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420"
+     role="img" aria-labelledby="cover-title cover-description">
+  <title id="cover-title">Reqfire</title>
+  <desc id="cover-description">Load tests &amp; API client for HTTP APIs — one Go binary. Desktop, web console and CLI, with a flame and a latency sparkline.</desc>
+
+  <defs>
+    <linearGradient id="flame" x1="0" y1="1" x2="0.8" y2="0">
+      <stop offset="0" stop-color="#ff6a2b"/>
+      <stop offset="1" stop-color="#ffb020"/>
+    </linearGradient>
+    <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00ADD8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#00ADD8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="warm-glow">
+      <stop offset="0" stop-color="#ff6a2b" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool-glow">
+      <stop offset="0" stop-color="#00ADD8" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#00ADD8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="420" fill="#0b0f17"/>
+  <ellipse cx="125" cy="165" rx="310" ry="245" fill="url(#warm-glow)"/>
+  <ellipse cx="1110" cy="230" rx="350" ry="270" fill="url(#cool-glow)"/>
+  <path d="M64 380 H1216" stroke="#202936"/>
+  <path d="M64 380 H160" stroke="#ff6a2b" stroke-width="2"/>
+
+  <g font-family="sans-serif">
+    <text x="64" y="65" fill="#9eacbf" font-size="13" font-weight="700" letter-spacing="2.8">HTTP PERFORMANCE. IGNITED.</text>
+
+    <g transform="translate(64 106)">
+      <path d="M47 0 C51 28 83 39 83 68 C83 94 66 111 43 111 C18 111 0 94 0 70 C0 50 13 38 22 20 C22 39 31 47 37 39 C45 29 38 16 47 0Z"
+            fill="url(#flame)"/>
+      <path d="M45 56 C48 69 62 73 62 87 C62 100 54 108 43 108 C31 108 23 100 23 88 C23 78 30 70 34 63 C34 76 42 78 45 56Z"
+            fill="#0b0f17"/>
+    </g>
+
+    <text x="170" y="208" fill="#f3f6fc" font-size="112" font-weight="800" letter-spacing="-5">Req<tspan fill="#ff6a2b">fire</tspan></text>
+    <text x="64" y="264" fill="#c5cedb" font-size="24">Load tests &amp; API client for HTTP APIs — <tspan fill="#f3f6fc" font-weight="700">one Go binary</tspan></text>
+
+    <g fill="#9eacbf" font-size="15" font-weight="600">
+      <g transform="translate(64 307)">
+        <rect x="0.75" y="0.75" width="19.5" height="14.5" rx="2" fill="none" stroke="#00ADD8" stroke-width="1.5"/>
+        <path d="M11 16 V21 M6 21 H16" fill="none" stroke="#00ADD8" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="33" y="16">Desktop</text>
+      </g>
+      <g transform="translate(223 307)">
+        <rect x="0.75" y="0.75" width="21.5" height="20.5" rx="2" fill="none" stroke="#00ADD8" stroke-width="1.5"/>
+        <path d="M1 7 H22" stroke="#00ADD8" stroke-width="1.5"/>
+        <text x="35" y="16">Web console</text>
+      </g>
+      <g transform="translate(422 307)">
+        <path d="M1 3 L7 9 L1 15 M12 16 H22" fill="none" stroke="#00ADD8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="35" y="16">CLI</text>
+      </g>
+    </g>
+
+    <g transform="translate(858 68)">
+      <rect width="358" height="284" rx="18" fill="#0e1520" stroke="#263244"/>
+      <text x="24" y="38" fill="#9eacbf" font-size="11" font-weight="700" letter-spacing="2">LATENCY / LOAD</text>
+
+      <g transform="translate(237 19)">
+        <rect width="97" height="28" rx="14" fill="#00ADD8" fill-opacity="0.08" stroke="#00ADD8" stroke-opacity="0.3"/>
+        <path d="M13 14 L17 18 L24 10" fill="none" stroke="#52cbe9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="33" y="18" fill="#9bdced" font-size="11" font-weight="700" letter-spacing="1">PASSED</text>
+      </g>
+
+      <g stroke="#233042" stroke-width="1">
+        <path d="M24 88 H334 M24 132 H334 M24 176 H334 M24 220 H334"/>
+        <path d="M86 72 V220 M148 72 V220 M210 72 V220 M272 72 V220" stroke-opacity="0.5"/>
+      </g>
+      <path d="M24 187 L48 183 L69 191 L91 166 L113 173 L136 118 L157 151 L180 143 L202 158 L224 130 L246 140 L268 120 L290 133 L312 114 L334 121 V220 H24Z"
+            fill="url(#chart-fill)"/>
+      <path d="M24 187 L48 183 L69 191 L91 166 L113 173 L136 118 L157 151 L180 143 L202 158 L224 130 L246 140 L268 120 L290 133 L312 114 L334 121"
+            fill="none" stroke="#00ADD8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 112 H334" stroke="#ffb020" stroke-opacity="0.6" stroke-dasharray="4 6"/>
+      <circle cx="334" cy="121" r="8" fill="#00ADD8" fill-opacity="0.15"/>
+      <circle cx="334" cy="121" r="4" fill="#81def5"/>
+
+      <g font-family="monospace" font-size="13">
+        <path d="M25 253 H43" stroke="#ffb020" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="52" y="257" fill="#c5cedb">p95</text>
+        <path d="M242 253 H260" stroke="#00ADD8" stroke-width="3" stroke-linecap="round"/>
+        <text x="270" y="257" fill="#c5cedb">req/s</text>
+      </g>
+    </g>
+  </g>
+</svg>
