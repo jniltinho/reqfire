@@ -8,6 +8,7 @@
   <a href="https://github.com/jniltinho/reqfire/pkgs/container/reqfire"><img alt="Imagem" src="https://img.shields.io/badge/ghcr.io-reqfire-blue?logo=docker&logoColor=white"></a>
   <img alt="Go" src="https://img.shields.io/badge/go-1.27-00ADD8?logo=go&logoColor=white">
   <img alt="Vue" src="https://img.shields.io/badge/vue-3-42b883?logo=vuedotjs&logoColor=white">
+  <a href="LICENSE"><img alt="Licença: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <a href="https://github.com/jniltinho/reqfire/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/jniltinho/reqfire?style=social"></a>
 </p>
 
@@ -27,7 +28,8 @@ de comando.** Envie uma requisição como no Postman ou no HTTPie, coloque carga
 com os logs do servidor e relatórios PDF/CSV.
 
 Para quem cansou dos laços de `curl` improvisados e não quer mais uma assinatura SaaS: roda numa máquina que é sua,
-com o console compilado dentro do binário — nada a instalar, sem conta, sem cobrança por usuário.
+com o console compilado dentro do binário — nada a instalar, sem conta, sem cobrança por usuário. Código aberto
+sob a licença MIT.
 
 <p align="center">
   <img src="docs/img/pt-BR/run-detail.png" alt="Uma execução no Reqfire: tempo de resposta durante o teste, vazão e erros por segundo, e o veredito APROVADO/REPROVADO por nível" width="900">

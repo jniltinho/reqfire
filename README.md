@@ -8,6 +8,7 @@
   <a href="https://github.com/jniltinho/reqfire/pkgs/container/reqfire"><img alt="Container image" src="https://img.shields.io/badge/ghcr.io-reqfire-blue?logo=docker&logoColor=white"></a>
   <img alt="Go" src="https://img.shields.io/badge/go-1.27-00ADD8?logo=go&logoColor=white">
   <img alt="Vue" src="https://img.shields.io/badge/vue-3-42b883?logo=vuedotjs&logoColor=white">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <a href="https://github.com/jniltinho/reqfire/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/jniltinho/reqfire?style=social"></a>
 </p>
 
@@ -26,7 +27,8 @@ line.** Send a request like Postman or HTTPie, then load it, and get a verdict: 
 the limits you set. Latency, jitter, pass/fail criteria, server-log correlation and PDF/CSV reports.
 
 For the teams who outgrew ad-hoc `curl` loops and don't want another SaaS seat: it runs on a machine you control,
-and the console is compiled into the binary — nothing to install, no account, no per-seat bill.
+and the console is compiled into the binary — nothing to install, no account, no per-seat bill. Open source
+under the MIT license.
 
 <p align="center">
   <img src="docs/img/en/run-detail.png" alt="A run in Reqfire: response time over the test, throughput and errors per second, and the PASSED/FAILED verdict per level" width="900">
