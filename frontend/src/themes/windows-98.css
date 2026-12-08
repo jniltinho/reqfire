@@ -44,6 +44,11 @@
   --color-brand-action-top: #c0c0c0;
   --color-brand-action-hover: #d4d4d4;
   --color-on-brand-action: #000000;
+  --json-key: #8e1a10;
+  --json-str: #004a9f;
+  --json-num: #005c25;
+  --json-bool: #623497;
+  --json-null: #333333;
   --color-accent: #000080;
   --color-accent-strong: #000080;
   --color-selection: #000080;

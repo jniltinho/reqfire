@@ -161,6 +161,11 @@
   --color-login-field-line: #6e8ba8;
   --color-login-focus: rgba(0, 0, 0, 0.5);
   --color-logo-plate: #f4f5f5;
+  --json-key: #8e1a10;
+  --json-str: #004a9f;
+  --json-num: #005c25;
+  --json-bool: #623497;
+  --json-null: #505050;
   --bg-page: radial-gradient(var(--color-page-dots) 1px, transparent 1px);
   --bg-header: linear-gradient(
     to bottom in oklab,
