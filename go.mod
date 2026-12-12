@@ -1,6 +1,6 @@
 module github.com/jniltinho/reqfire
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/HdrHistogram/hdrhistogram-go v1.4.0
@@ -9,7 +9,7 @@ require (
 	github.com/go-pdf/fpdf v0.9.0
 	github.com/godbus/dbus/v5 v5.2.2
 	github.com/gofrs/flock v0.13.2
-	github.com/labstack/echo/v5 v5.4.7
+	github.com/labstack/echo/v5 v5.5.0
 	github.com/libtnb/sqlite v1.3.0
 	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/spf13/cobra v1.10.2
